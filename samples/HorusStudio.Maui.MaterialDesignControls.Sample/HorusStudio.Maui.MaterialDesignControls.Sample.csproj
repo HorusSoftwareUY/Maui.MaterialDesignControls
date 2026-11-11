@@ -6,8 +6,8 @@
 		<RootNamespace>HorusStudio.Maui.MaterialDesignControls.Sample</RootNamespace>
 		<SingleProject>true</SingleProject>
 
-		<!-- Runtime switch. net10 benchmark baseline: Mono is the .NET 10 default. -->
-		<UseMono Condition="'$(UseMono)' == ''">true</UseMono>
+		<!-- Runtime switch. net11 side of the benchmark: CoreCLR is the .NET 11 default. -->
+		<UseMono Condition="'$(UseMono)' == ''">false</UseMono>
 
 		<!-- Separate intermediate and output dirs per runtime so icon/asset caches
 		     never collide between a CoreCLR build and a Mono build. Without this,
@@ -64,8 +64,8 @@
 	<!-- Startup PGO: custom MIBC profile captured on-device (see Profiling/).
 	     Partial R2R precompiles the app's hot startup path on top of the
 	     default MIBC profiles the MAUI workload already ships for CoreCLR.
-	     Override with -p:DisableStartupPgo=true for A/B measurements. -->
-	<ItemGroup Condition="'$(Configuration)' == 'Release' and $(TargetFramework.Contains('-android')) and '$(UseMono)' != 'true' and '$(DisableStartupPgo)' != 'true'">
+	     Off by default in the net10 vs net11 benchmark (defaults only): opt in with -p:EnableStartupPgo=true. -->
+	<ItemGroup Condition="'$(Configuration)' == 'Release' and $(TargetFramework.Contains('-android')) and '$(UseMono)' != 'true' and '$(EnableStartupPgo)' == 'true'">
 		<_ReadyToRunPgoFiles Include="Profiling\android-startup.mibc" />
 	</ItemGroup>
 
@@ -122,7 +122,6 @@
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui" />
 		<PackageReference Include="Microsoft.Maui.Controls" />
-		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" />
 		<PackageReference Include="Microsoft.Maui.Core" />
 		<PackageReference Include="Microsoft.Maui.ProfilingHelper" />

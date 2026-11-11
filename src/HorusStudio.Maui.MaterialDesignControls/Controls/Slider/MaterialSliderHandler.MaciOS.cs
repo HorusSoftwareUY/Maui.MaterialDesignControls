@@ -41,7 +41,7 @@ public partial class MaterialSliderHandler : ISliderHandler
             }
             else
             {
-                var image = await customSlider.ThumbImageSource.ToUIImageAsync();
+                var image = await customSlider.ThumbImageSource.ToUIImageAsync(handler.MauiContext!);
 
                 if(image is not null)
                 {

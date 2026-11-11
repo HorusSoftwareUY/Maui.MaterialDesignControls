@@ -1,34 +1,15 @@
-﻿using Microsoft.Maui.Controls.Compatibility.Platform.iOS;
-using UIKit;
+﻿using UIKit;
 
 namespace Microsoft.Maui.Controls;
 static partial class ImageSourceExtensions
 {
-    public static async Task<UIImage> ToUIImageAsync(this ImageSource source)
+    // MAUI 11 no longer ships Microsoft.Maui.Controls.Compatibility, so the
+    // Compatibility image handlers are gone; use MAUI's image source services.
+    public static async Task<UIImage?> ToUIImageAsync(this ImageSource source, IMauiContext mauiContext)
     {
-        var handler = source?.GetHandler();
-        if (handler is null) return null;
+        if (source is null) return null;
 
-        return await handler.LoadImageAsync(source);
-    }
-
-    public static IImageSourceHandler GetHandler(this ImageSource source)
-    {
-        IImageSourceHandler returnValue = null;
-
-        if (source is UriImageSource)
-        {
-            returnValue = new ImageLoaderSourceHandler();
-        }
-        else if (source is FileImageSource)
-        {
-            returnValue = new FileImageSourceHandler();
-        }
-        else if (source is StreamImageSource)
-        {
-            returnValue = new StreamImagesourceHandler();
-        }
-
-        return returnValue;
+        var result = await source.GetPlatformImageAsync(mauiContext);
+        return result?.Value;
     }
 }

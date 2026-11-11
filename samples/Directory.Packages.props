@@ -2,17 +2,16 @@
   <!-- Import root Directory.Packages.props -->
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)../'))" />
   <ItemGroup Condition=" $(MSBuildProjectName.Contains('Maui')) ">
-    <PackageVersion Update="Microsoft.Maui.Controls" Version="10.0.130" />
-    <PackageVersion Update="Microsoft.Maui.Controls.Compatibility" Version="10.0.130" />
-    <PackageVersion Update="Microsoft.Maui.Core" Version="10.0.130" />
-    <!-- CommunityToolkit.Maui 14.2.0 targets net10.0 -->
+    <PackageVersion Update="Microsoft.Maui.Controls" Version="11.0.10" />
+    <PackageVersion Update="Microsoft.Maui.Core" Version="11.0.10" />
+    <!-- CommunityToolkit.Maui 14.2.0 targets net10.0; kept identical on both sides (works on net11 via TFM fallback) -->
     <PackageVersion Update="CommunityToolkit.Maui" Version="14.2.0" />
     <!-- Startup profiling helper (maui profile startup): no-op unless running under the profiler -->
     <PackageVersion Include="Microsoft.Maui.ProfilingHelper" Version="0.1.0-preview.12.26368.2" />
     <PackageVersion Include="SkiaSharp.Views.Maui.Controls" Version="4.148.0" />
   </ItemGroup>
   <ItemGroup>
-    <PackageVersion Update="Microsoft.Extensions.Logging.Debug" Version="10.0.15" />
+    <PackageVersion Update="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
     <!-- Same on both sides of the net10 vs net11 benchmark -->
     <PackageVersion Update="Xamarin.AndroidX.Lifecycle.LiveData.Ktx" Version="2.11.0.1" />
   </ItemGroup>
