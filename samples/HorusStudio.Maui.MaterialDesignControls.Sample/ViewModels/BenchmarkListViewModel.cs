@@ -257,6 +257,11 @@ public partial class BenchmarkListViewModel : BaseViewModel
         _runCount++;
         RunLabel = _runCount == 1 ? "cold" : $"warm #{_runCount}";
 
+        // One log line per run (prefix LISTBENCH) so runs can be harvested on iOS,
+        // where the screen can't be read with uiautomator like on Android.
+        Console.WriteLine(FormattableString.Invariant(
+            $"LISTBENCH result run={_runCount} label={RunLabel.Replace(' ', '_')} total={totalMs} json={p1} linq={p2} dates={p3} bind={p4}"));
+
         _previousPhases = new[] { p1, p2, p3, p4 };
         _previousTotal = totalMs;
     }

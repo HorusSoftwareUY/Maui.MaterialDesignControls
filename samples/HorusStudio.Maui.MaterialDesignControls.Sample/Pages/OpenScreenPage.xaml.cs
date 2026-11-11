@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using HorusStudio.Maui.MaterialDesignControls.Sample.Benchmarks;
 using HorusStudio.Maui.MaterialDesignControls.Sample.Benchmarks.OpenScreen;
 using HorusStudio.Maui.MaterialDesignControls.Sample.ViewModels;
 
@@ -90,6 +91,26 @@ public partial class OpenScreenPage : BaseContentPage<OpenScreenViewModel>
 
         ScreenHost.Content = screen;
         ScreenHost.IsVisible = true;
+    }
+
+    private static bool _autoRunDone;
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        // BENCH_AUTORUN=openscreen:<inflator>: press that button once, after a
+        // human-like pause. Same handler as the tap, so T0 is taken the same way.
+        if (_autoRunDone || BenchAutoRun.OpenScreenInflator is not { } inflator)
+            return;
+        _autoRunDone = true;
+
+        Dispatcher.Dispatch(async () =>
+        {
+            await Task.Delay(BenchAutoRun.HumanPause);
+            if (inflator == "XamlC") OnOpenXamlC(null, EventArgs.Empty);
+            else OnOpenSourceGen(null, EventArgs.Empty);
+        });
     }
 
     protected override bool OnBackButtonPressed() => CloseScreen() || base.OnBackButtonPressed();

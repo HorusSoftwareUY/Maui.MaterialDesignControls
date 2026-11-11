@@ -7,9 +7,15 @@ namespace HorusStudio.Maui.MaterialDesignControls.Sample.Benchmarks.OpenScreen;
 ///
 /// Android: a ViewTreeObserver draw listener on the view's native peer, so the
 /// end point is the native draw pass itself, not a MAUI event (Loaded fires
-/// before anything is on screen). Other platforms fall back to the first
-/// SizeChanged plus one dispatch, which is good enough for a sample but is not
-/// what the numbers in the docs are measured with.
+/// before anything is on screen).
+///
+/// iOS: a CADisplayLink on the main run loop. It fires once per screen refresh;
+/// the first tick where the view's native peer is in a window with a real size
+/// is the refresh that renders the layout Core Animation just committed, which
+/// is the iOS counterpart of Android's draw pass.
+///
+/// Other platforms fall back to the first SizeChanged plus one dispatch, which
+/// is good enough for a sample but is not what the numbers are measured with.
 /// </summary>
 public static class FirstFrame
 {
@@ -24,6 +30,34 @@ public static class FirstFrame
             var listener = new DrawListener(native, onFirstFrame);
             native.ViewTreeObserver?.AddOnDrawListener(listener);
             native.Invalidate();
+        }
+
+        if (view.Handler is not null)
+            Attach();
+        else
+            view.HandlerChanged += OnHandlerChanged;
+
+        void OnHandlerChanged(object? sender, EventArgs e)
+        {
+            view.HandlerChanged -= OnHandlerChanged;
+            Attach();
+        }
+#elif IOS || MACCATALYST
+        void Attach()
+        {
+            if (view.Handler?.PlatformView is not UIKit.UIView native)
+                return;
+
+            CoreAnimation.CADisplayLink? link = null;
+            link = CoreAnimation.CADisplayLink.Create(() =>
+            {
+                if (native.Window is null || native.Bounds.Width <= 0 || native.Bounds.Height <= 0)
+                    return;
+                link?.Invalidate();
+                link = null;
+                onFirstFrame();
+            });
+            link.AddToRunLoop(Foundation.NSRunLoop.Main, Foundation.NSRunLoopMode.Common);
         }
 
         if (view.Handler is not null)

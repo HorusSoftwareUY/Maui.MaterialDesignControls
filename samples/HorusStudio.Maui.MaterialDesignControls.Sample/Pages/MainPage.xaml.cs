@@ -1,3 +1,4 @@
+using HorusStudio.Maui.MaterialDesignControls.Sample.Benchmarks;
 using HorusStudio.Maui.MaterialDesignControls.Sample.ViewModels;
 using HorusStudio.Maui.MaterialDesignControls.Sample.Views;
 
@@ -6,9 +7,11 @@ namespace HorusStudio.Maui.MaterialDesignControls.Sample.Pages;
 public partial class MainPage
 {
     private bool _lazyCardsLoadStarted;
+    private readonly MainViewModel _viewModel;
 
     public MainPage(MainViewModel viewModel) : base(viewModel)
     {
+        _viewModel = viewModel;
         InitializeComponent();
 
 #if USE_MONO
@@ -20,6 +23,16 @@ public partial class MainPage
     protected override void OnNavigatedTo(NavigatedToEventArgs args)
     {
         base.OnNavigatedTo(args);
+
+        // Hands-free benchmark runs (BENCH_AUTORUN): go to the target page the way the menu does.
+        if (BenchAutoRun.TryTakeNavigation(out var autoRunPage))
+        {
+            Dispatcher.Dispatch(async () =>
+            {
+                await Task.Delay(BenchAutoRun.HomeSettle);
+                _viewModel.CardClickCommand.Execute(autoRunPage);
+            });
+        }
 
         // Defer the inflation of cards 6+ until after the first frame.
         // The first 5 cards are eager and give the page enough scrollable content;
