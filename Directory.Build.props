@@ -2,7 +2,7 @@
   <Import Project="nuget.props" />
 
   <PropertyGroup>
-    <NetVersion>net11.0</NetVersion>
+    <NetVersion>net10.0</NetVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
@@ -13,9 +13,9 @@
 
   <PropertyGroup Condition=" $(MSBuildProjectName.Contains('Maui')) ">
     <UseMaui>true</UseMaui>
-    <!-- Must match the installed MAUI workload version and NetVersion (net11.0).
-         MAUI 10.x packages only ship net10.0-* assets; targeting net11.0-* requires MAUI 11.x. -->
-    <MauiVersion>11.0.0-preview.5.26304.4</MauiVersion>
+    <!-- Benchmark baseline: latest stable .NET 10 + MAUI 10 (2026-11-10), defaults only.
+         The net11 side branches off this one and changes only SDK/TFM/MAUI. -->
+    <MauiVersion>10.0.130</MauiVersion>
     <XamlCompilationOptions>Compile</XamlCompilationOptions>
     <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
   </PropertyGroup>

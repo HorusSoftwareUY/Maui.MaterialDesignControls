@@ -6,8 +6,8 @@
 		<RootNamespace>HorusStudio.Maui.MaterialDesignControls.Sample</RootNamespace>
 		<SingleProject>true</SingleProject>
 
-		<!-- Runtime switch: set UseMono=true to compile with Mono runtime -->
-		<UseMono Condition="'$(UseMono)' == ''">false</UseMono>
+		<!-- Runtime switch. net10 benchmark baseline: Mono is the .NET 10 default. -->
+		<UseMono Condition="'$(UseMono)' == ''">true</UseMono>
 
 		<!-- Separate intermediate and output dirs per runtime so icon/asset caches
 		     never collide between a CoreCLR build and a Mono build. Without this,
@@ -55,27 +55,11 @@
         <UseMonoRuntime>$(UseMono)</UseMonoRuntime>
     </PropertyGroup>
 
-    <PropertyGroup Condition="'$(Configuration)' == 'Release' and $(TargetFramework.Contains('-android'))">
-		<AndroidLinkMode Condition="'$(UseMono)' == 'true'">Full</AndroidLinkMode>
-		<AndroidLinkMode Condition="'$(UseMono)' != 'true'">Full</AndroidLinkMode>
-		
-        <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
-        <AndroidUseAssemblyStore>false</AndroidUseAssemblyStore>
-        <!-- AOT: Mono only. RunAOTCompilation is the Mono AOT pipeline trigger — applying it to
-             CoreCLR builds in MAUI 11 preview causes build failures (it attempts to run Mono's
-             AOT compiler over CoreCLR assemblies). CoreCLR gets pre-compilation via R2R below.
-             Override with -p:RunAOTCompilation=false for faster Mono iteration builds. -->
-        <RunAOTCompilation Condition="'$(UseMono)' == 'true'">true</RunAOTCompilation>
-        <RunAOTCompilation Condition="'$(UseMono)' != 'true'">false</RunAOTCompilation>
-        <!-- R2R (ReadyToRun) — CoreCLR only: pre-JITs assemblies at build time for faster startup
-             and better sustained throughput. Disabled for Mono because R2R assemblies clear the
-             ILOnly PE flag, which causes Mono.Cecil to fail in _LinkAssembliesNoShrink. -->
-        <PublishReadyToRun Condition="'$(UseMono)' != 'true'">true</PublishReadyToRun>
-        <PublishReadyToRun Condition="'$(UseMono)' == 'true'">false</PublishReadyToRun>
-
-		<AndroidEnableMarshalMethods Condition="'$(UseMono)' == 'true'">false</AndroidEnableMarshalMethods>
-
-	</PropertyGroup>
+    <!-- net10 vs net11 benchmark: Release uses each version's DEFAULTS. No trimming,
+         AOT/R2R, marshal-method or assembly-store overrides here: the table measures
+         what an app gets by upgrading without touching its csproj. The Round 1-5
+         overrides (AndroidLinkMode=Full, EmbedAssembliesIntoApk, no assembly store,
+         Mono marshal methods off, explicit AOT/R2R) live on the preview-5 branches. -->
 
 	<!-- Startup PGO: custom MIBC profile captured on-device (see Profiling/).
 	     Partial R2R precompiles the app's hot startup path on top of the
