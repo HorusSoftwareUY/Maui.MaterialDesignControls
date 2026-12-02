@@ -5,8 +5,9 @@ using HorusStudio.Maui.MaterialDesignControls.Utils;
 namespace HorusStudio.Maui.MaterialDesignControls
 {
     /// <summary>
-    /// Represents the model for a segmented button to be rendered inside the MaterialSegmentedButton control.
+    /// Represents the model for a segment rendered inside the <see cref="MaterialSegmentedButton">MaterialSegmentedButton</see> control.
     /// </summary>
+    /// <remarks>Two items are considered equal when their <see cref="Text">Text</see> values match, ignoring case.</remarks>
     public class MaterialSegmentedButtonItem : INotifyPropertyChanged
     {
         #region Attributes
@@ -23,7 +24,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         #region Properties
 
         /// <summary>
-        /// Gets or sets the text displayed as the content of the button.
+        /// Gets or sets the text displayed on the segment.
         /// </summary>
         public string? Text
         {
@@ -32,10 +33,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets selected icon in segmented button.
+        /// Gets or sets the icon displayed on the segment when it's selected.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public ImageSource? SelectedIcon
         {
@@ -44,10 +45,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets unselected icon in segmented button.
+        /// Gets or sets the icon displayed on the segment when it isn't selected.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public ImageSource? UnselectedIcon
         {
@@ -56,10 +57,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets if the icon applies the tint color.
+        /// Gets or sets whether the icon applies the tint color.
         /// </summary>
         /// <default>
-        /// <see langword="true">True</see>
+        /// <see langword="true"/>
         /// </default>
         public bool ApplyIconTintColor
         {
@@ -68,22 +69,22 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets if segmented button is selected.
+        /// Gets whether the segment is selected.
         /// </summary>
         /// <default>
-        /// <see langword="false">False</see>
+        /// <see langword="false"/>
         /// </default>
         public bool IsSelected
         {
             get => _isSelected;
             internal set => SetProperty(ref _isSelected, value);
         }
-        
+
         /// <summary>
-        /// Gets or sets a value that allows the automation framework to find and interact with this element.
+        /// Gets or sets a value that allows the automation framework to find and interact with this segment.
         /// </summary>
         /// <remarks>
-        /// This value may only be set once on an element.
+        /// With the default item template, it's applied to the segment's label.
         /// </remarks>
         public string AutomationId
         {
@@ -96,6 +97,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         #endregion Properties
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaterialSegmentedButtonItem"/> class.
+        /// </summary>
+        /// <param name="text">The text displayed on the segment. It should be non-empty and unique, since items are compared by text.</param>
         public MaterialSegmentedButtonItem(string text)
         {
             Text = text;
@@ -104,6 +109,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
                 Logger.Debug($"The {nameof(MaterialSegmentedButtonItem)} has no assigned text. It is recommended to set a non-null and non-empty value.");
         }
 
+        /// <summary>
+        /// Determines whether the specified object is a <see cref="MaterialSegmentedButtonItem"/> with the same <see cref="Text">Text</see>, ignoring case.
+        /// </summary>
+        /// <param name="obj">The object to compare with this item.</param>
+        /// <returns><see langword="true"/> if both items have the same text; otherwise, <see langword="false"/>.</returns>
         public override bool Equals(object? obj)
         {
             if (obj is not MaterialSegmentedButtonItem toCompare)
@@ -114,11 +124,16 @@ namespace HorusStudio.Maui.MaterialDesignControls
             return key.Equals(keyToCompare, System.StringComparison.InvariantCultureIgnoreCase);
         }
 
+        /// <inheritdoc />
         public override int GetHashCode()
         {
             return HashCode.Combine(Text);
         }
 
+        /// <summary>
+        /// Returns the item <see cref="Text">Text</see>, or "No defined text" when it's empty.
+        /// </summary>
+        /// <returns>The text of the item.</returns>
         public override string ToString() =>
             string.IsNullOrWhiteSpace(Text) ? "No defined text" : Text;
 

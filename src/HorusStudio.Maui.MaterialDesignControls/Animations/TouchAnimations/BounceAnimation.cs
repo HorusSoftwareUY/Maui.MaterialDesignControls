@@ -1,12 +1,12 @@
 ﻿namespace HorusStudio.Maui.MaterialDesignControls
 {
     /// <summary>
-    /// Represents an animation that simulates a "sink" or "sunken" effect with a "bounce" effect when the user releases the target element.
+    /// Represents an animation that scales the target element down when it is pressed and bounces it back when it is released.
     /// </summary>
 	public class BounceAnimation : ITouchAnimation
     {
         /// <summary>
-        /// Gets or sets the target scale of the animation.
+        /// Gets or sets the scale the target element shrinks to while it is pressed.
         /// </summary>
         public double Scale { get; set; } = 0.95;
 
@@ -21,9 +21,10 @@
         public int ReleaseAnimationDuration { get; set; } = 500;
 
         /// <summary>
-        /// Run the press animation on the target element
+        /// Runs the press animation on the target element, scaling it to <see cref="Scale"/>.
         /// </summary>
-        /// <param name="view">Target element</param>
+        /// <param name="view">Target element.</param>
+        /// <returns>A task that completes when the animation ends or is replaced by the release animation.</returns>
         public Task BeginPressAnimation(View view)
         {
             if (view == null)
@@ -31,19 +32,21 @@
                 throw new NullReferenceException("The view parameter is required.");
             }
 
-            return Task.Run(() =>
+            // Runs inline on the UI thread (where touch events arrive) so press and release start in order
+            // and the release replaces the press animation. Queuing it with Task.Run could run them reversed.
+            return MainThread.InvokeOnMainThreadAsync(() =>
             {
-                MainThreadExtensions.SafeRunOnUiThreadAsync(async () =>
-                {
-                    await view.ScaleTo(Scale, (uint)PressAnimationDuration);
-                });
+                TouchAnimationBaseline.CaptureScale(view);
+                return view.ScaleToAsync(Scale, (uint)PressAnimationDuration);
             });
         }
 
         /// <summary>
-        /// Run the release animation on the target element
+        /// Runs the release animation on the target element. It returns the view to the Scale it had before the
+        /// press (rather than to a fixed 1), and does nothing when the view wasn't pressed with a scale animation.
         /// </summary>
-        /// <param name="view">Target element</param>
+        /// <param name="view">Target element.</param>
+        /// <returns>A task that completes when the animation ends, or immediately when there was no previous press.</returns>
         public Task BeginReleaseAnimation(View view)
         {
             if (view == null)
@@ -51,13 +54,10 @@
                 throw new NullReferenceException("The view parameter is required.");
             }
 
-            return Task.Run(() =>
-            {
-                MainThreadExtensions.SafeRunOnUiThreadAsync(async () =>
-                {
-                    await view.ScaleTo(1, (uint)ReleaseAnimationDuration, Easing.BounceOut);
-                });
-            });
+            // Runs inline on the UI thread (where touch events arrive) so press and release start in order
+            // and the release replaces the press animation. Queuing it with Task.Run could run them reversed.
+            // Back to the value the view had before the press, not to a hardcoded 1.
+            return MainThread.InvokeOnMainThreadAsync(() => TouchAnimationBaseline.RestoreScale(view, target => view.ScaleToAsync(target, (uint)ReleaseAnimationDuration, Easing.BounceOut)));
         }
     }
 }

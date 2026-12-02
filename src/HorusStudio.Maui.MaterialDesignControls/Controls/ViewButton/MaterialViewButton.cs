@@ -5,7 +5,7 @@ using System.Windows.Input;
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// View buttons are <see cref="View">Views</see> that react to touch events.
+/// View buttons wrap any <see cref="View">View</see> so it reacts to touch events like a button.
 /// </summary>
 public class MaterialViewButton : ContentView, ITouchableView
 {
@@ -48,12 +48,17 @@ public class MaterialViewButton : ContentView, ITouchableView
     #region Properties
 
     /// <summary>
-    /// Gets or sets the command to invoke when the button is activated.
+    /// Gets or sets the command to invoke when the view button is tapped.
+    /// The command runs only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>; it doesn't change <see cref="VisualElement.IsEnabled">IsEnabled</see>.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     /// <remarks>
-    /// This property is used to associate a command with an instance of a button.
-    /// <para>This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel. <see cref="VisualElement.IsEnabled">VisualElement.IsEnabled</see> is controlled by the <see cref="Command.CanExecute(object)">Command.CanExecute(object)</see> if set.</para>
+    /// The command runs when the finger is lifted inside the view button without scrolling. It doesn't run when the touch is cancelled.
+    /// <para>The view button reacts to touches only when this command or a touch event handler (<see cref="Clicked">Clicked</see>, <see cref="Pressed">Pressed</see>, <see cref="Released">Released</see> or <see cref="Touch">Touch</see>) is set.</para>
+    /// <para>This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.</para>
     /// </remarks>
     public ICommand Command
     {
@@ -66,7 +71,7 @@ public class MaterialViewButton : ContentView, ITouchableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>.
+    /// <see langword="null"/>
     /// </default>
     public object CommandParameter
     {
@@ -75,11 +80,12 @@ public class MaterialViewButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets an animation to be executed when an icon is clicked
+    /// Gets or sets the animation to be executed when the view button is touched.
+    /// The animation runs when the view button is pressed and reverts when it's released.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see>
+    /// <see cref="MaterialAnimation.TouchAnimationType">MaterialAnimation.TouchAnimationType</see> (<see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see> unless configured)
     /// </default>
     public TouchAnimationTypes TouchAnimationType
     {
@@ -88,11 +94,12 @@ public class MaterialViewButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets a custom animation to be executed when a icon is clicked.
+    /// Gets or sets a custom animation to be executed when the view button is touched.
+    /// When set, it overrides <see cref="TouchAnimationType">TouchAnimationType</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>.
+    /// <see langword="null"/>
     /// </default>
     public ITouchAnimation TouchAnimation
     {
@@ -111,7 +118,8 @@ public class MaterialViewButton : ContentView, ITouchableView
     private readonly object _objectLock = new();
 
     /// <summary>
-    /// Occurs when the card is clicked/tapped.
+    /// Occurs when the view button is tapped: the finger is lifted inside the view button without scrolling.
+    /// It's raised after <see cref="Command">Command</see> runs, together with <see cref="Released">Released</see>.
     /// </summary>
     public event EventHandler Clicked
     {
@@ -134,7 +142,7 @@ public class MaterialViewButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Occurs when the card is pressed.
+    /// Occurs when the view button is pressed.
     /// </summary>
     public event EventHandler Pressed
     {
@@ -157,7 +165,8 @@ public class MaterialViewButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Occurs when the card is released.
+    /// Occurs when the view button is released: the finger is lifted inside the view button without scrolling.
+    /// It's raised after <see cref="Command">Command</see> runs, together with <see cref="Clicked">Clicked</see>. A cancelled touch doesn't raise it.
     /// </summary>
     public event EventHandler Released
     {
@@ -180,7 +189,7 @@ public class MaterialViewButton : ContentView, ITouchableView
     }
     
     /// <summary>
-    /// Occurs when the card is touched.
+    /// Occurs when the view button is touched: pressed, released, cancelled or ignored.
     /// </summary>
     public event EventHandler<TouchEventArgs>? Touch
     {
@@ -207,12 +216,16 @@ public class MaterialViewButton : ContentView, ITouchableView
     
     #region ITouchable
 
-    public async void OnTouch(TouchEventType gestureType)
+    /// <inheritdoc />
+    public void OnTouch(TouchEventType gestureType)
     {
         Utils.Logger.Debug($"Gesture: {gestureType}");
 
+        // Animate before the IsEnabled check: a control disabled while pressed must still come back from the
+        // press animation. The manager skips the press animation when disabled, and a release without a press
+        // does nothing.
+        TouchAnimationManager.Animate(this, gestureType);
         if (!IsEnabled) return;
-        await TouchAnimationManager.AnimateAsync(this, gestureType);
         
         _touch?.Invoke(this, new TouchEventArgs(gestureType));
         
@@ -227,14 +240,9 @@ public class MaterialViewButton : ContentView, ITouchableView
                 {
                     Command.Execute(CommandParameter);
                 }
-                if (_released != null)
-                {
-                    _released.Invoke(this, EventArgs.Empty);
-                }
-                else if (_clicked != null)
-                {
-                    _clicked.Invoke(this, EventArgs.Empty);
-                }
+                // Released and Clicked are independent events: subscribing to one must not silence the other.
+                _released?.Invoke(this, EventArgs.Empty);
+                _clicked?.Invoke(this, EventArgs.Empty);
                 
                 break;
         }

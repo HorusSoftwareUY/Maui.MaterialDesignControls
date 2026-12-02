@@ -211,6 +211,27 @@
             CustomCircleAnimationA();
         }
 
+        private void ContinueCircleAnimation(bool cancelled, Action next)
+        {
+            // Each half of the animation starts the other one when it finishes. An aborted animation (stopped or
+            // replaced by a restart) must not start the next half.
+            if (cancelled || !IsRunning)
+            {
+                return;
+            }
+
+            try
+            {
+                next();
+            }
+            catch (ObjectDisposedException)
+            {
+                // The window closed while the indicator was spinning: MAUI disposed its services and committing the
+                // next half threw from the animation ticker, crashing the app (seen when quitting on Mac Catalyst).
+                // There is nothing left to animate.
+            }
+        }
+
         private void CustomCircleAnimationA()
         {
             var animationManager = Application.Current?.Handler?.MauiContext?.Services.GetService<Microsoft.Maui.Animations.IAnimationManager>();
@@ -226,13 +247,7 @@
                 Progress = (int)v;
             }, CircleAnimationMinimumProgress, CircleAnimationMaximumProgress, Easing.SinIn));
             mainAnimation.Commit(this, CircularAnimationName + Id, 16, 1000, Easing.Linear,
-            (v, c) =>
-            {
-                if (IsRunning)
-                {
-                    CustomCircleAnimationB();
-                }
-            },
+            (_, cancelled) => ContinueCircleAnimation(cancelled, CustomCircleAnimationB),
             () => false);
         }
 
@@ -251,13 +266,7 @@
                 Progress = (int)v;
             }, CircleAnimationMaximumProgress, CircleAnimationMinimumProgress, Easing.SinOut));
             mainAnimation.Commit(this, CircularAnimationName + Id, 16, 1000, Easing.Linear,
-            (v, c) =>
-            {
-                if (IsRunning)
-                {
-                    CustomCircleAnimationA();
-                }
-            },
+            (_, cancelled) => ContinueCircleAnimation(cancelled, CustomCircleAnimationA),
             () => false);
         }
 

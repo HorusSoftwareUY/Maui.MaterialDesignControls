@@ -19,10 +19,10 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// <xaml>
 /// xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
 /// 
-///  &lt;material:MaterialSlider 
-///                      Label="Only label"
-///                        Value="{Binding Value}"
-///                     BackgroundColor="{x:Static material:MaterialLightTheme.SurfaceContainer}" /&gt;
+/// &lt;material:MaterialSlider
+///     Label="Only label"
+///     Value="{Binding Value}"
+///     BackgroundColor="{x:Static material:MaterialLightTheme.SurfaceContainer}" /&gt;
 /// </xaml>
 /// </code>
 /// 
@@ -30,7 +30,8 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// <code>
 /// var slider = new MaterialSlider
 /// {
-///    Label = "slider"
+///     Label = "Slider",
+///     Value = 0.5
 /// };
 /// </code>
 /// 
@@ -218,7 +219,7 @@ public class MaterialSlider : ContentView
     public static readonly BindableProperty MaximumFontFamilyProperty = BindableProperty.Create(nameof(MaximumFontFamily), typeof(string), typeof(MaterialSlider), defaultValueCreator: DefaultFontFamily);
 
     /// <summary>
-    /// The backing store for the <see cref="CharacterSpacing">CharacterSpacing</see> bindable property.
+    /// The backing store for the <see cref="MaximumCharacterSpacing">MaximumCharacterSpacing</see> bindable property.
     /// </summary>
     public static readonly BindableProperty MaximumCharacterSpacingProperty = BindableProperty.Create(nameof(MaximumCharacterSpacing), typeof(double), typeof(MaterialSlider), defaultValueCreator: DefaultCharacterSpacing);
 
@@ -238,7 +239,7 @@ public class MaterialSlider : ContentView
     public static readonly BindableProperty MaximumFontSizeProperty = BindableProperty.Create(nameof(MaximumFontSize), typeof(double), typeof(MaterialSlider), defaultValueCreator: DefaultFontSize);
 
     /// <summary>
-    /// The backing store for the <see cref="LabelTransform">LabelTransform</see> bindable property.
+    /// The backing store for the <see cref="MaximumLabelTransform">MaximumLabelTransform</see> bindable property.
     /// </summary>
     public static readonly BindableProperty MaximumLabelTransformProperty = BindableProperty.Create(nameof(MaximumLabelTransform), typeof(TextTransform), typeof(MaterialSlider), defaultValue: TextTransform.Default);
 
@@ -437,6 +438,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the text for the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     public string Label
     {
         get => (string)GetValue(LabelProperty);
@@ -448,7 +452,7 @@ public class MaterialSlider : ContentView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Light: <see cref="MaterialLightTheme.Primary">MaterialLightTheme.Text</see> - Dark: <see cref="MaterialDarkTheme.Primary">MaterialDarkTheme.Text</see>
+    /// Light: <see cref="MaterialLightTheme.Text">MaterialLightTheme.Text</see> - Dark: <see cref="MaterialDarkTheme.Text">MaterialDarkTheme.Text</see>
     /// </default>
     public Color LabelColor
     {
@@ -460,6 +464,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the font family for the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontFamily.Default">MaterialFontFamily.Default</see>
+    /// </default>
     public string FontFamily
     {
         get => (string)GetValue(FontFamilyProperty);
@@ -480,7 +487,7 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Gets or sets a value that indicates whether the font for the text of this button is bold, italic, or neither.
+    /// Gets or sets a value that indicates whether the font of the label is bold, italic, or neither.
     /// This is a bindable property.
     /// </summary>
     public FontAttributes FontAttributes
@@ -490,10 +497,11 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines whether an app's UI reflects text scaling preferences set in the operating system. The default value of this property is true.
+    /// Gets or sets whether the label reflects the text scaling preferences set in the operating system.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// True
+    /// <see langword="true"/>
     /// </default>
     /// <remarks>Typically this should always be enabled for accessibility reasons.</remarks>
     public bool FontAutoScalingEnabled
@@ -503,9 +511,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines the font size of the label.
+    /// Gets or sets the font size of the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see>
+    /// </default>
     [System.ComponentModel.TypeConverter(typeof(FontSizeConverter))]
     public double FontSize
     {
@@ -514,9 +525,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines the casing of the <see cref="Label">label</see>.
+    /// Gets or sets the casing of the <see cref="Label">label</see>.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="TextTransform.Default">TextTransform.Default</see>
+    /// </default>
     public TextTransform LabelTransform
     {
         get => (TextTransform)GetValue(LabelTransformProperty);
@@ -531,6 +545,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the text for the minimum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     public string MinimumLabel
     {
         get => (string)GetValue(MinimumLabelProperty);
@@ -542,7 +559,7 @@ public class MaterialSlider : ContentView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Light: <see cref="MaterialLightTheme.Primary">MaterialLightTheme.Text</see> - Dark: <see cref="MaterialDarkTheme.Primary">MaterialDarkTheme.Text</see>
+    /// Light: <see cref="MaterialLightTheme.Text">MaterialLightTheme.Text</see> - Dark: <see cref="MaterialDarkTheme.Text">MaterialDarkTheme.Text</see>
     /// </default>
     public Color MinimumLabelColor
     {
@@ -554,6 +571,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the font family for the minimum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontFamily.Default">MaterialFontFamily.Default</see>
+    /// </default>
     public string MinimumFontFamily
     {
         get => (string)GetValue(MinimumFontFamilyProperty);
@@ -574,7 +594,7 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the text style of the minimum label.
+    /// Gets or sets a value that indicates whether the font of the minimum label is bold, italic, or neither.
     /// This is a bindable property.
     /// </summary>
     public FontAttributes MinimumFontAttributes
@@ -584,11 +604,11 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines whether an app's UI reflects text scaling preferences set in the operating system.
+    /// Gets or sets whether the minimum label reflects the text scaling preferences set in the operating system.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="true">True</see>
+    /// <see langword="true"/>
     /// </default>
     /// <remarks>Typically this should always be enabled for accessibility reasons.</remarks>
     public bool MinimumFontAutoScalingEnabled
@@ -598,9 +618,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines the font size of the minimum label.
+    /// Gets or sets the font size of the minimum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see>
+    /// </default>
     public double MinimumFontSize
     {
         get => (double)GetValue(MinimumFontSizeProperty);
@@ -608,9 +631,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines the casing of the minimum label.
+    /// Gets or sets the casing of the minimum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="TextTransform.Default">TextTransform.Default</see>
+    /// </default>
     public TextTransform MinimumLabelTransform
     {
         get => (TextTransform)GetValue(MinimumLabelTransformProperty);
@@ -618,9 +644,13 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Allows you to display a bitmap image instead of a label on the minimum side.
+    /// Gets or sets the image displayed on the minimum side.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
+    /// <remarks>The image is shown, instead of <see cref="MinimumLabel">MinimumLabel</see>, only when <see cref="ShowIcons">ShowIcons</see> is <see langword="true"/>.</remarks>
     public ImageSource MinimumImageSource
     {
         get => (ImageSource)GetValue(MinimumImageSourceProperty);
@@ -628,7 +658,7 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines the minimum value of the slider.
+    /// Gets or sets the minimum value of the slider.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -661,6 +691,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the text for the maximum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     public string MaximumLabel
     {
         get => (string)GetValue(MaximumLabelProperty);
@@ -671,6 +704,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the <see cref="Color">color</see> for the text of the maximum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// Light: <see cref="MaterialLightTheme.Text">MaterialLightTheme.Text</see> - Dark: <see cref="MaterialDarkTheme.Text">MaterialDarkTheme.Text</see>
+    /// </default>
     public Color MaximumLabelColor
     {
         get => (Color)GetValue(MaximumLabelColorProperty);
@@ -681,6 +717,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the font family for the maximum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontFamily.Default">MaterialFontFamily.Default</see>
+    /// </default>
     public string MaximumFontFamily
     {
         get => (string)GetValue(MaximumFontFamilyProperty);
@@ -691,6 +730,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the spacing between characters of the maximum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontTracking.BodyMedium">MaterialFontTracking.BodyMedium</see>
+    /// </default>
     public double MaximumCharacterSpacing
     {
         get => (double)GetValue(MaximumCharacterSpacingProperty);
@@ -698,7 +740,7 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the text style of the maximum label.
+    /// Gets or sets a value that indicates whether the font of the maximum label is bold, italic, or neither.
     /// This is a bindable property.
     /// </summary>
     public FontAttributes MaximumFontAttributes
@@ -708,12 +750,13 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines whether an app's UI reflects text scaling preferences set in the operating system.
-    /// The default value of this property is true.
+    /// Gets or sets whether the maximum label reflects the text scaling preferences set in the operating system.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="true">True</see>
+    /// <see langword="true"/>
     /// </default>
+    /// <remarks>Typically this should always be enabled for accessibility reasons.</remarks>
     public bool MaximumFontAutoScalingEnabled
     {
         get => (bool)GetValue(MaximumFontAutoScalingEnabledProperty);
@@ -721,9 +764,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines the font size of the maximum label.
+    /// Gets or sets the font size of the maximum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see>
+    /// </default>
     public double MaximumFontSize
     {
         get => (double)GetValue(MaximumFontSizeProperty);
@@ -731,9 +777,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines the casing of the maximum label.
+    /// Gets or sets the casing of the maximum label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="TextTransform.Default">TextTransform.Default</see>
+    /// </default>
     public TextTransform MaximumLabelTransform
     {
         get => (TextTransform)GetValue(MaximumLabelTransformProperty);
@@ -741,9 +790,13 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Allows you to display a bitmap image instead of a label on the maximum side.
+    /// Gets or sets the image displayed on the maximum side.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
+    /// <remarks>The image is shown, instead of <see cref="MaximumLabel">MaximumLabel</see>, only when <see cref="ShowIcons">ShowIcons</see> is <see langword="true"/>.</remarks>
     public ImageSource MaximumImageSource
     {
         get => (ImageSource)GetValue(MaximumImageSourceProperty);
@@ -751,7 +804,7 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines the maximum value of the slider.
+    /// Gets or sets the maximum value of the slider.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -767,6 +820,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the <see cref="Color">color</see> for the inactive track.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// Light: <see cref="MaterialLightTheme.SecondaryContainer">MaterialLightTheme.SecondaryContainer</see> - Dark: <see cref="MaterialDarkTheme.SecondaryContainer">MaterialDarkTheme.SecondaryContainer</see>
+    /// </default>
     public Color InactiveTrackColor
     {
         get => (Color)GetValue(InactiveTrackColorProperty);
@@ -781,6 +837,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the track height for the slider control.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// 16
+    /// </default>
     public int TrackHeight
     {
         get => (int)GetValue(TrackHeightProperty);
@@ -791,6 +850,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the track corner radius for the slider control.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// 10
+    /// </default>
     public int TrackCornerRadius
     {
         get => (int)GetValue(TrackCornerRadiusProperty);
@@ -798,9 +860,13 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the track <see cref="ImageSource">image</see> for the slider control.
+    /// Gets or sets an <see cref="ImageSource">image</see> displayed as the track of the slider control.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
+    /// <remarks>Setting this property makes <see cref="ActiveTrackColor">ActiveTrackColor</see> and <see cref="InactiveTrackColor">InactiveTrackColor</see> transparent.</remarks>
     public ImageSource TrackImageSource
     {
         get => (ImageSource)GetValue(TrackImageSourceProperty);
@@ -825,11 +891,13 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Allows you to display an <see cref="ImageSource">image</see> on thumb.
+    /// Gets or sets an <see cref="ImageSource">image</see> displayed as the thumb.
     /// This is a bindable property.
-    /// As a recommendation, on iOS you should set the thumb background color.
     /// </summary>
-    /// <remarks>For more options, see <see cref="ImageButton">ImageButton</see>.</remarks>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
+    /// <remarks>On iOS, it's recommended to also set <see cref="BackgroundColor">BackgroundColor</see>, which is drawn behind the thumb image.</remarks>
     public ImageSource ThumbImageSource
     {
         get => (ImageSource)GetValue(ThumbImageSourceProperty);
@@ -837,10 +905,13 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// This property is mandatory to set if you want a proper design.
-    /// Allows you to set the color of the thumb shadow.
-    /// You should set it equal to the background color of the slider's container.
+    /// Gets or sets the color drawn around the thumb (the thumb shadow).
+    /// Set it to the background color of the slider's container for a proper design.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     public new Color BackgroundColor
     {
         get => (Color)GetValue(BackgroundColorProperty);
@@ -848,7 +919,8 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Allows you to set the thumb width.
+    /// Gets or sets the thumb width.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// 4
@@ -860,7 +932,8 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Allows you to set the thumb height.
+    /// Gets or sets the thumb height.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// 44
@@ -876,8 +949,12 @@ public class MaterialSlider : ContentView
     #region ValueIndicator
 
     /// <summary>
-    /// Sets the background color of the value indicator.
+    /// Gets or sets the background color of the value indicator.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// Light: <see cref="MaterialLightTheme.InverseSurface">MaterialLightTheme.InverseSurface</see> - Dark: <see cref="MaterialDarkTheme.InverseSurface">MaterialDarkTheme.InverseSurface</see>
+    /// </default>
     public Color ValueIndicatorBackgroundColor
     {
         get => (Color)GetValue(ValueIndicatorBackgroundColorProperty);
@@ -885,7 +962,8 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Allows you to set the value indicator size.
+    /// Gets or sets the value indicator size.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// 44
@@ -897,8 +975,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines whether to show the value indicator.
+    /// Gets or sets whether the value indicator is shown while the thumb is dragged.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="true"/>
+    /// </default>
     public bool ShowValueIndicator
     {
         get => (bool)GetValue(ShowValueIndicatorProperty);
@@ -906,8 +988,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Sets the text color of the value indicator.
+    /// Gets or sets the text color of the value indicator.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// Light: <see cref="MaterialLightTheme.InverseOnSurface">MaterialLightTheme.InverseOnSurface</see> - Dark: <see cref="MaterialDarkTheme.InverseOnSurface">MaterialDarkTheme.InverseOnSurface</see>
+    /// </default>
     public Color ValueIndicatorTextColor
     {
         get => (Color)GetValue(ValueIndicatorTextColorProperty);
@@ -915,8 +1001,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Sets the value indicator's font size.
+    /// Gets or sets the font size of the value indicator text.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontSize.BodyMedium">MaterialFontSize.BodyMedium</see>
+    /// </default>
     public double ValueIndicatorFontSize
     {
         get => (double)GetValue(ValueIndicatorFontSizeProperty);
@@ -924,8 +1014,8 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Sets the value indicator's format. This uses the format from <see cref="string.Format(string, object?)">string.Format(string, object?)</see> 
-    /// to show the value in the specified format. 
+    /// Gets or sets the format of the value indicator text. The value is formatted with <see cref="string.Format(string, object)">string.Format</see>.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// {0:0.00}
@@ -939,12 +1029,12 @@ public class MaterialSlider : ContentView
     #endregion ValueIndicator
 
     /// <summary>
-    /// Gets or sets if icons are shown.
+    /// Gets or sets whether <see cref="MinimumImageSource">MinimumImageSource</see> and <see cref="MaximumImageSource">MaximumImageSource</see> are shown.
+    /// When an image is shown, it replaces the minimum or maximum label.
     /// This is a bindable property.
-    /// This property is used to show the icons even when the minimum/maximum label is set. 
     /// </summary>
     /// <default>
-    /// <see langword="false">False</see>
+    /// <see langword="false"/>
     /// </default>
     public bool ShowIcons
     {
@@ -953,11 +1043,12 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Gets or sets if user interactions are enabled.
+    /// Gets or sets whether the user can interact with the slider.
+    /// Unlike <see cref="IsEnabled">IsEnabled</see>, it doesn't change the visual state of the control.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="true">True</see>
+    /// <see langword="true"/>
     /// </default>
     public bool UserInteractionEnabled
     {
@@ -966,11 +1057,11 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Gets or sets if slider is enabled.
+    /// Gets or sets whether the slider is enabled.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="true">True</see>
+    /// <see langword="true"/>
     /// </default>
     public new bool IsEnabled
     {
@@ -979,7 +1070,7 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Defines the value of the slider.
+    /// Gets or sets the value of the slider.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -995,6 +1086,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the command executed at the beginning of a drag action.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     public ICommand DragStartedCommand
     {
         get => (ICommand)GetValue(DragStartedCommandProperty);
@@ -1005,6 +1099,9 @@ public class MaterialSlider : ContentView
     /// Gets or sets the command executed at the end of a drag action.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     public ICommand DragCompletedCommand
     {
         get => (ICommand)GetValue(DragCompletedCommandProperty);
@@ -1012,17 +1109,22 @@ public class MaterialSlider : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the command executed when <see cref="Value">value</see> changed.
+    /// Gets or sets the command executed when <see cref="Value">Value</see> changes.
+    /// The command parameter is the <see cref="ValueChangedEventArgs">ValueChangedEventArgs</see> of the change.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     public ICommand ValueChangedCommand
     {
         get => (ICommand)GetValue(ValueChangedCommandProperty);
         set => SetValue(ValueChangedCommandProperty, value);
     }
-    
+
     /// <summary>
     /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// This is a bindable property.
     /// </summary>
     /// <remarks>
     /// This value may only be set once on an element.
@@ -1043,6 +1145,9 @@ public class MaterialSlider : ContentView
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialSlider"/> class.
+    /// </summary>
     public MaterialSlider()
     {
         this.SetAppTheme(LabelColorProperty, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Dark);
@@ -1295,8 +1400,19 @@ public class MaterialSlider : ContentView
 
     #region Events
 
+    /// <summary>
+    /// Occurs when <see cref="Value">Value</see> changes, before <see cref="ValueChangedCommand">ValueChangedCommand</see> runs.
+    /// </summary>
     public event EventHandler<ValueChangedEventArgs>? ValueChanged;
+
+    /// <summary>
+    /// Occurs at the end of a drag action.
+    /// </summary>
     public event EventHandler? DragCompleted;
+
+    /// <summary>
+    /// Occurs at the beginning of a drag action.
+    /// </summary>
     public event EventHandler? DragStarted;
 
     #endregion Events
@@ -1375,6 +1491,7 @@ public class MaterialSlider : ContentView
         }
     }
 
+    /// <inheritdoc />
     protected override void ChangeVisualState()
     {
         if (!IsEnabled)

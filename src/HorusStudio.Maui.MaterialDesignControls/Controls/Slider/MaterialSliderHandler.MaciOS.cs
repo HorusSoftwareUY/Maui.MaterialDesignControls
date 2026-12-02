@@ -7,6 +7,11 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 public partial class MaterialSliderHandler : ISliderHandler
 {
+    /// <summary>
+    /// Applies the Material design properties (track, thumb and user interaction) of the slider to the native view.
+    /// </summary>
+    /// <param name="handler">The slider handler.</param>
+    /// <param name="slider">The cross-platform slider.</param>
     public static async void MapDesignProperties(ISliderHandler handler, ISlider slider)
     {
         if (slider is CustomSlider customSlider && handler.PlatformView is UISlider control)
@@ -47,7 +52,7 @@ public partial class MaterialSliderHandler : ISliderHandler
                 {
                     CGSize thumbSize = new CGSize(customSlider.ThumbWidth, customSlider.ThumbHeight);
 
-                    UIColor backgroundColor = customSlider.ThumbBackgroundColor.ToPlatform();
+                    UIColor backgroundColor = customSlider.ThumbBackgroundColor?.ToPlatform() ?? UIColor.Clear;
 
                     UIGraphics.BeginImageContextWithOptions(thumbSize, false, 0.0f);
 
@@ -67,8 +72,19 @@ public partial class MaterialSliderHandler : ISliderHandler
     }
 }
 
+/// <summary>
+/// Extension methods for <see cref="UISlider"/>.
+/// </summary>
 public static class UISliderExtensions
 {
+    /// <summary>
+    /// Draws the minimum and maximum track images of the slider with the given height, colors and corner radius.
+    /// </summary>
+    /// <param name="slider">The native slider.</param>
+    /// <param name="height">The track height.</param>
+    /// <param name="minimumTrackColor">The color of the active (minimum) track.</param>
+    /// <param name="maximumTrackColor">The color of the inactive (maximum) track.</param>
+    /// <param name="cornerRadius">The track corner radius.</param>
     public static void SetTrackDesign(this UISlider slider, double height, UIColor minimumTrackColor, UIColor maximumTrackColor, int cornerRadius)
     {
         // Minimum track image

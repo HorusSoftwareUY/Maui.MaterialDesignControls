@@ -20,13 +20,13 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// 
 /// &lt;material:MaterialRating
 ///         Label="How do you rate....?"
-///         Value="1"
+///         Value="1"/&gt;
 /// </xaml>
 /// </code>
-/// 
+///
 /// <h3>C# sample</h3>
 /// <code>
-/// var MaterialRating = new MaterialRating()
+/// var rating = new MaterialRating()
 /// {
 ///     Label = "How do you rate....?",
 ///     Value = 1
@@ -191,7 +191,7 @@ public class MaterialRating : ContentView
     #region Properties
 
     /// <summary>
-    /// Gets or sets label text.
+    /// Gets or sets the label text.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -204,7 +204,7 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the <see cref="Color">color</see> for label.
+    /// Gets or sets the <see cref="Color">color</see> for the label.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -233,6 +233,9 @@ public class MaterialRating : ContentView
     /// Gets or sets the spacing between characters of the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontTracking.BodyLarge">MaterialFontTracking.BodyLarge</see>
+    /// </default>
     public double CharacterSpacing
     {
         get => (double)GetValue(CharacterSpacingProperty);
@@ -243,6 +246,9 @@ public class MaterialRating : ContentView
     /// Gets or sets the text style of the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="FontAttributes.None">FontAttributes.None</see>
+    /// </default>
     public FontAttributes FontAttributes
     {
         get => (FontAttributes)GetValue(FontAttributesProperty);
@@ -250,8 +256,8 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Defines whether an app's UI reflects text scaling preferences set in the operating system.
-    /// The default value of this property is true
+    /// Gets or sets whether the label reflects the text scaling preferences set in the operating system.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="true">True</see>
@@ -263,10 +269,11 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Defines the font size of the label. This is a bindable property.
+    /// Gets or sets the font size of the label.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see> - Tablet = 19 / Phone = 16
+    /// <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see> / Tablet: 19 - Phone: 16
     /// </default>
     public double FontSize
     {
@@ -275,9 +282,12 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Defines the casing of the label.
+    /// Gets or sets the casing of the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="TextTransform.Default">TextTransform.Default</see>
+    /// </default>
     public TextTransform LabelTransform
     {
         get => (TextTransform)GetValue(LabelTransformProperty);
@@ -285,9 +295,12 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Gets or sets if rating control is enabled.
+    /// Gets or sets whether the rating control is enabled.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="true">True</see>
+    /// </default>
     public new bool IsEnabled
     {
         get => (bool)GetValue(IsEnabledProperty);
@@ -295,7 +308,7 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Gets or sets an animation to be executed when an icon is clicked
+    /// Gets or sets an animation to be executed when a rating item is touched.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -308,7 +321,7 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Gets or sets a custom animation to be executed when a icon is clicked.
+    /// Gets or sets a custom animation to be executed when a rating item is touched.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -321,9 +334,13 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Gets or sets stroke <see cref="Color">color</see>.
+    /// Gets or sets the stroke <see cref="Color">color</see> of the default star icons.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// Theme: Light: <see cref="MaterialLightTheme.Primary">MaterialLightTheme.Primary</see> - Dark: <see cref="MaterialDarkTheme.Primary">MaterialDarkTheme.Primary</see>
+    /// </default>
+    /// <remarks>It is also used to fill the selected stars. It has no effect when custom icons are set.</remarks>
     public Color StrokeColor
     {
         get => (Color)GetValue(StrokeColorProperty);
@@ -331,9 +348,13 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the stroke thickness.
+    /// Gets or sets the stroke thickness of the default star icons.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// 2
+    /// </default>
+    /// <remarks>It has no effect when custom icons are set.</remarks>
     public double StrokeThickness
     {
         get => (double)GetValue(StrokeThicknessProperty);
@@ -341,11 +362,14 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Allows you to display a bitmap image on the rating when is selected.
+    /// Gets or sets the image displayed on every rating item when it is selected.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
     /// <remarks>
-    /// For more options have a look at <see cref="ImageButton">ImageButton</see>.
+    /// When no icon is set, the rating draws star icons.
     /// </remarks>
     public ImageSource SelectedIconSource
     {
@@ -354,11 +378,14 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Allows you to display a bitmap image on the rating when is unselected.
+    /// Gets or sets the image displayed on every rating item when it is not selected.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
     /// <remarks>
-    /// For more options have a look at <see cref="ImageButton">ImageButton</see>.
+    /// When no icon is set, the rating draws star icons.
     /// </remarks>
     public ImageSource UnselectedIconSource
     {
@@ -367,11 +394,16 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Allows you to display a bitmap image diferent on each rating when is selected.
+    /// Gets or sets a different image for each rating item when it is selected.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
     /// <remarks>
-    /// For more options have a look at <see cref="ImageButton">ImageButton</see>.
+    /// It is used only when <see cref="SelectedIconSource">SelectedIconSource</see> is not set.
+    /// When both <see cref="SelectedIconsSource">SelectedIconsSource</see> and <see cref="UnselectedIconsSource">UnselectedIconsSource</see> are set,
+    /// the number of items is the smaller of their counts and <see cref="ItemsSize">ItemsSize</see> is ignored.
     /// </remarks>
     public IEnumerable<ImageSource> SelectedIconsSource
     {
@@ -380,11 +412,16 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Allows you to display a bitmap image diferent on each rating when is unselected.
+    /// Gets or sets a different image for each rating item when it is not selected.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
     /// <remarks>
-    /// For more options have a look at <see cref="ImageButton">ImageButton</see>.
+    /// It is used only when <see cref="UnselectedIconSource">UnselectedIconSource</see> is not set.
+    /// When both <see cref="SelectedIconsSource">SelectedIconsSource</see> and <see cref="UnselectedIconsSource">UnselectedIconsSource</see> are set,
+    /// the number of items is the smaller of their counts and <see cref="ItemsSize">ItemsSize</see> is ignored.
     /// </remarks>
     public IEnumerable<ImageSource> UnselectedIconsSource
     {
@@ -393,12 +430,13 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Defines the quantity of items on the rating.
+    /// Gets or sets the number of items in the rating.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// 5
     /// </default>
+    /// <remarks>It is ignored when both <see cref="SelectedIconsSource">SelectedIconsSource</see> and <see cref="UnselectedIconsSource">UnselectedIconsSource</see> are set.</remarks>
     public int ItemsSize
     {
         get => (int)GetValue(ItemsSizeProperty);
@@ -406,7 +444,7 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Defines the quantity of items per row on the rating.
+    /// Gets or sets the number of items per row in the rating.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -419,12 +457,13 @@ public class MaterialRating : ContentView
     }
 
     /// <summary>
-    /// Defines the value of the Rating.
+    /// Gets or sets the value of the rating: the number of selected items.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// -1
+    /// 0
     /// </default>
+    /// <remarks>Tapping an item sets the value to its position (starting at 1). Tapping the first item when the value is 1 resets it to 0.</remarks>
     public int Value
     {
         get => (int)GetValue(ValueProperty);
@@ -438,6 +477,7 @@ public class MaterialRating : ContentView
     /// <default>
     /// <see langword="null">Null</see>
     /// </default>
+    /// <remarks>The command runs whenever <see cref="Value">Value</see> changes, including when it is set in code, and only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>. The command parameter is the new value.</remarks>
     public ICommand ValueChangedCommand
     {
         get => (ICommand)GetValue(ValueChangedCommandProperty);
@@ -446,6 +486,7 @@ public class MaterialRating : ContentView
     
     /// <summary>
     /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// This is a bindable property.
     /// </summary>
     /// <remarks>
     /// This value may only be set once on an element.
@@ -467,7 +508,7 @@ public class MaterialRating : ContentView
     #region Events
 
     /// <summary>
-    /// Occurs when the value changes.
+    /// Occurs when the value changes, including when it is set in code.
     /// </summary>
     public event EventHandler<MaterialRatingSelectedEventArgs>? ValueChanged;
 
@@ -475,6 +516,9 @@ public class MaterialRating : ContentView
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialRating">MaterialRating</see> class.
+    /// </summary>
     public MaterialRating()
     {
         this.SetAppTheme(LabelColorProperty, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Dark);
@@ -552,6 +596,12 @@ public class MaterialRating : ContentView
 
     #region Methods
 
+    /// <summary>
+    /// Updates the item icons for the new value, runs <see cref="ValueChangedCommand">ValueChangedCommand</see> and raises <see cref="ValueChanged">ValueChanged</see>.
+    /// It is called by the control when <see cref="Value">Value</see> changes; it is not meant to be called directly.
+    /// </summary>
+    /// <param name="control">The rating whose items are updated.</param>
+    /// <param name="newValue">The new value.</param>
     public void OnValuePropertyChanged(MaterialRating control, object newValue)
     {
         if (newValue is not null && int.TryParse(newValue.ToString(), out int value))
@@ -743,7 +793,13 @@ public class MaterialRating : ContentView
         }
     }
 
-    // Set Image of the rating depeding of the value and item
+    /// <summary>
+    /// Updates the icon of a rating item according to the given value.
+    /// It is used internally by the control; it is not meant to be called directly.
+    /// </summary>
+    /// <param name="item">The rating item to update.</param>
+    /// <param name="value">The rating value used to decide whether the item is selected.</param>
+    /// <param name="position">The zero-based position of the item; required when custom icons are used.</param>
     public void SetIconsRatingControl(object item, int value, int? position = null)
     {
         if (item is MaterialIconButton iconButton)
@@ -847,8 +903,12 @@ public class MaterialRating : ContentView
     }
 
     // We override this method to execute SetGridContent when some property of rating changed that is used to populate the rating icons
+    /// <inheritdoc />
     protected override void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
+        // Always notify first: bindings, triggers and the handler rely on PropertyChanged.
+        base.OnPropertyChanged(propertyName);
+
         switch (propertyName)
         {
             case nameof(ItemsSize):
@@ -861,12 +921,10 @@ public class MaterialRating : ContentView
             case nameof(UnselectedIconsSource):
                 SetGridContent();
                 break;
-            default:
-                base.OnPropertyChanged(propertyName);
-                break;
         }
     }
 
+    /// <inheritdoc />
     protected override void ChangeVisualState()
     {
         if (!IsEnabled)

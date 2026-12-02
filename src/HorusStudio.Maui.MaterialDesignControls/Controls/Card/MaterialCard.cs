@@ -4,15 +4,18 @@ using Microsoft.Maui.Controls.Shapes;
 
 namespace HorusStudio.Maui.MaterialDesignControls
 {
+    /// <summary>
+    /// Defines <see cref="MaterialCard">MaterialCard</see> types.
+    /// </summary>
     public enum MaterialCardType
     {
-        /// <summary>Elevated</summary>
-        Elevated, 
-        /// <summary>Filled</summary>
-        Filled, 
-        /// <summary>Outlined</summary>
-        Outlined, 
-        /// <summary>Custom</summary>
+        /// <summary>Elevated card.</summary>
+        Elevated,
+        /// <summary>Filled card.</summary>
+        Filled,
+        /// <summary>Outlined card.</summary>
+        Outlined,
+        /// <summary>Custom card.</summary>
         Custom
     }
 
@@ -38,7 +41,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
     ///         &lt;material:MaterialLabel
     ///             Text="Elevated cards provide separation from a patterned background."/&gt;
     ///     &lt;/VerticalStackLayout&gt;
-    /// &lt;/material:MaterialCard/&gt;
+    /// &lt;/material:MaterialCard&gt;
     /// </xaml>
     /// </code>
     /// 
@@ -46,7 +49,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
     /// <code>
     /// var label = new MaterialLabel()
     /// {
-    ///     Text = "This a card."
+    ///     Text = "This is a card."
     /// };
     /// 
     /// var vStack = new VerticalStackLayout()
@@ -65,7 +68,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
     ///
     /// </example>
     /// <todoList>
-    ///  * Disable color styles looks a bit weird with the opacities that the guideline specifies, we have to review them.
+    ///  * Disabled-state colors look a bit off with the opacities the guidelines specify; they need to be reviewed.
     /// </todoList>
     public class MaterialCard : Border, ITouchableView
     {
@@ -236,9 +239,18 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the command to invoke when the card is clicked. This is a bindable property.
+        /// Gets or sets the command to invoke when the card is tapped.
+        /// The command runs only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>; it doesn't change <see cref="VisualElement.IsEnabled">IsEnabled</see>.
+        /// This is a bindable property.
         /// </summary>
-        /// <remarks>This property is used to associate a command with an instance of a card. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel. <see cref="VisualElement.IsEnabled">VisualElement.IsEnabled</see> is controlled by the <see cref="Command.CanExecute(object)">Command.CanExecute(object)</see> if set.</remarks>
+        /// <default>
+        /// <see langword="null"/>
+        /// </default>
+        /// <remarks>
+        /// The command runs when the finger is lifted inside the card without scrolling. It doesn't run when the touch is cancelled.
+        /// <para>The card reacts to touches only when this command or a touch event handler (<see cref="Clicked">Clicked</see>, <see cref="Pressed">Pressed</see>, <see cref="Released">Released</see> or <see cref="Touch">Touch</see>) is set.</para>
+        /// <para>This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.</para>
+        /// </remarks>
         public ICommand Command
         {
             get => (ICommand)GetValue(CommandProperty);
@@ -250,7 +262,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public object CommandParameter
         {
@@ -259,11 +271,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets an animation to be executed when card is clicked.
+        /// Gets or sets the animation to be executed when the card is touched.
+        /// The animation runs when the card is pressed and reverts when it's released.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see>
+        /// <see cref="MaterialAnimation.TouchAnimationType">MaterialAnimation.TouchAnimationType</see> (<see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see> unless configured)
         /// </default>
         public TouchAnimationTypes TouchAnimationType
         {
@@ -272,11 +285,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets a custom animation to be executed when card is clicked.
+        /// Gets or sets a custom animation to be executed when the card is touched.
+        /// When set, it overrides <see cref="TouchAnimationType">TouchAnimationType</see>.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public ITouchAnimation TouchAnimation
         {
@@ -288,6 +302,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets a color that describes the shadow color of the card.
         /// This is a bindable property.
         /// </summary>
+        /// <remarks>This property only has an effect when the card has a shadow, for example with the <see cref="MaterialCardType.Elevated">Elevated</see> type or when <see cref="Shadow">Shadow</see> is set.</remarks>
         public Color ShadowColor
         {
             get => (Color)GetValue(ShadowColorProperty);
@@ -299,7 +314,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// Theme: Light: <see cref="MaterialLightTheme.SurfaceContainerHighest">MaterialLightTheme.SurfaceContainerHighest</see> - Dark: <see cref="MaterialDarkTheme.SurfaceContainerHighest">MaterialDarkTheme.SurfaceContainerHighest</see>
+        /// Light: <see cref="MaterialLightTheme.SurfaceContainerHighest">MaterialLightTheme.SurfaceContainerHighest</see> - Dark: <see cref="MaterialDarkTheme.SurfaceContainerHighest">MaterialDarkTheme.SurfaceContainerHighest</see>
         /// </default>
         public new Color BackgroundColor
         {
@@ -311,7 +326,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets a color that describes the border stroke color of the card.
         /// This is a bindable property.
         /// </summary>
-        /// <remarks>This property has no effect if <see cref="IBorderElement.BorderWidth">IBorderElement.BorderWidth</see> is set to 0.</remarks>
+        /// <remarks>This property has no effect if <see cref="BorderWidth">BorderWidth</see> is set to 0.</remarks>
         public Color BorderColor
         {
             get => (Color)GetValue(BorderColorProperty);
@@ -322,6 +337,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the corner radius for the card, in device-independent units.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="Microsoft.Maui.CornerRadius">CornerRadius(12)</see>
+        /// </default>
         public CornerRadius CornerRadius
         {
             get => (CornerRadius)GetValue(CornerRadiusProperty);
@@ -360,7 +378,8 @@ namespace HorusStudio.Maui.MaterialDesignControls
         private readonly object _objectLock = new();
 
         /// <summary>
-        /// Occurs when the card is clicked/tapped.
+        /// Occurs when the card is tapped: the finger is lifted inside the card without scrolling.
+        /// It's raised after <see cref="Command">Command</see> runs, together with <see cref="Released">Released</see>.
         /// </summary>
         public event EventHandler Clicked
         {
@@ -406,7 +425,8 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Occurs when the card is released.
+        /// Occurs when the card is released: the finger is lifted inside the card without scrolling.
+        /// It's raised after <see cref="Command">Command</see> runs, together with <see cref="Clicked">Clicked</see>. A cancelled touch doesn't raise it.
         /// </summary>
         public event EventHandler Released
         {
@@ -429,7 +449,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
         
         /// <summary>
-        /// Occurs when the card is touched.
+        /// Occurs when the card is touched: pressed, released, cancelled or ignored.
         /// </summary>
         public event EventHandler<TouchEventArgs>? Touch
         {
@@ -455,6 +475,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         #region Constructors
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaterialCard"/> class.
+        /// </summary>
         public MaterialCard()
         {
             Padding = DefaultPadding;
@@ -483,7 +506,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         {
             if (_backgroundColors.TryGetValue(type, out object background) && background != null)
             {
-                if (BackgroundColor is null && DefaultBackgroundColor is null || BackgroundColor!.Equals(DefaultBackgroundColor))
+                if (object.Equals(BackgroundColor, DefaultBackgroundColor))
                 {
                     // Default Material value according to Type
                     if (background is Color backgroundColor)
@@ -512,7 +535,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         {
             if (_borderColors.TryGetValue(type, out object border) && border != null)
             {
-                if ((BorderColor == null && DefaultBorderColor != null) || BorderColor.Equals(DefaultBorderColor))
+                if (BorderColor is null || BorderColor.Equals(DefaultBorderColor))
                 {
                     // Default Material value according to Type
                     if (border is Color borderColor)
@@ -569,7 +592,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         private void SetShadowColor()
         {
-            if (base.Shadow != null && !ShadowColor.Equals(DefaultShadowColor))
+            if (base.Shadow != null && !object.Equals(ShadowColor, DefaultShadowColor))
             {
                 base.Shadow = new Shadow
                 {
@@ -585,9 +608,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         {
             if (_shadows.TryGetValue(type, out Shadow shadow))
             {
-                if (base.Shadow == null && ((Shadow == null && DefaultShadow == null) || Shadow.Equals(DefaultShadow)))
+                if (base.Shadow == null && (object.Equals(Shadow, DefaultShadow)))
                 {
-                    if (!ShadowColor.Equals(DefaultShadowColor))
+                    if (!object.Equals(ShadowColor, DefaultShadowColor))
                     {
                         shadow = new Shadow
                         {
@@ -635,12 +658,16 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         #region ITouchable
 
-        public async void OnTouch(TouchEventType gestureType)
+        /// <inheritdoc />
+        public void OnTouch(TouchEventType gestureType)
         {
             Utils.Logger.Debug($"Gesture: {gestureType}");
 
+            // Animate before the IsEnabled check: a control disabled while pressed must still come back from the
+            // press animation. The manager skips the press animation when disabled, and a release without a press
+            // does nothing.
+            TouchAnimationManager.Animate(this, gestureType);
             if (!IsEnabled) return;
-            await TouchAnimationManager.AnimateAsync(this, gestureType);
             
             _touch?.Invoke(this, new TouchEventArgs(gestureType));
             
@@ -656,14 +683,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
                     {
                         Command.Execute(CommandParameter);
                     }
-                    if (_released != null)
-                    {
-                        _released.Invoke(this, EventArgs.Empty);
-                    }
-                    else if (_clicked != null)
-                    {
-                        _clicked.Invoke(this, EventArgs.Empty);
-                    }
+                    // Released and Clicked are independent events: subscribing to one must not silence the other.
+                    _released?.Invoke(this, EventArgs.Empty);
+                    _clicked?.Invoke(this, EventArgs.Empty);
 
                     VisualStateManager.GoToState(this, ButtonCommonStates.Normal);
                     break;

@@ -7,9 +7,11 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
 /// Radio buttons let people select one option from a set of options and follow Material Design Guidelines. <see href="https://m3.material.io/components/radio-button/overview">See more</see>.
-/// We reuse some code from MAUI official repository: https://github.com/dotnet/maui/blob/7076514d83f7e16ac49838307aefd598b45adcec/src/Controls/src/Core/RadioButton/RadioButton.cs
 /// </summary>
-/// <remarks>The <see href="docs/Controls/horusstudio.maui.materialdesigncontrols.materialviewgroup.md">MaterialViewGroup</see> class allows grouping radio buttons, providing control over the selection type (Single or Multiple), item selection through bindings, and commands that trigger when the selection changes.</remarks>
+/// <remarks>
+/// <para>The <see href="horusstudio.maui.materialdesigncontrols.materialviewgroup.md">MaterialViewGroup</see> class allows grouping radio buttons, providing control over the selection type (Single or Multiple), item selection through bindings, and commands that trigger when the selection changes.</para>
+/// <para>We reuse some code from the official MAUI repository: <see href="https://github.com/dotnet/maui/blob/7076514d83f7e16ac49838307aefd598b45adcec/src/Controls/src/Core/RadioButton/RadioButton.cs">See here.</see></para>
+/// </remarks>
 /// <example>
 ///
 /// <img>https://raw.githubusercontent.com/HorusSoftwareUY/MaterialDesignControlsPlugin/develop/screenshots/MaterialRadioButton.gif</img>
@@ -32,16 +34,16 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// {
 ///     Text = "Radio button 1",
 ///     TextSide = TextSide.Left,
-///     CheckedChangedCommand = viewModel.CheckChangedCommand
+///     CheckedChangedCommand = viewModel.CheckedChangedCommand
 /// };
 ///</code>
 ///
-/// [See more example](../../samples/HorusStudio.Maui.MaterialDesignControls.Sample/Pages/ProgressIndicatorPage.xaml)
-/// 
+/// [See more example](../../samples/HorusStudio.Maui.MaterialDesignControls.Sample/Pages/RadioButtonPage.xaml)
+///
 /// </example>
 /// <todoList>
 /// * [iOS] FontAttributes doesn't work.
-/// * Using a control template doesn't work when define a custom style for disabled state.
+/// * Using a control template doesn't work when defining a custom style for the disabled state.
 /// * The Selected property in Appium is not supported when using the AutomationId of this control, just like with the native MAUI control.
 /// </todoList>
 public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
@@ -210,15 +212,19 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     public RadioButton InternalRadioButton => _radioButton;
 
     /// <summary>
-    /// Gets the <see cref="Content">Content</see> of the radio button.
+    /// Gets the content of the radio button.
     /// This is a bindable property.
     /// </summary>
+    /// <remarks>This property is read-only because the content is built internally from the radio button and its label. Use <see cref="Text">Text</see> instead.</remarks>
     public new string Content => (string)GetValue(ContentProperty);
 
     /// <summary>
-    /// Gets or sets a text for the radio button.
+    /// Gets or sets the text for the radio button.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
     public string Text
     {
         get => (string)GetValue(TextProperty);
@@ -233,6 +239,10 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     /// Gets or sets the <see cref="ControlTemplate">template</see> for the radio button.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
+    /// <remarks>When a template is set, the label is removed and only the templated radio button is displayed.</remarks>
     public new ControlTemplate ControlTemplate
     {
         get => (ControlTemplate)GetValue(ControlTemplateProperty);
@@ -266,7 +276,7 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     }
     
     /// <summary>
-    /// Gets or sets if the radio button is checked. 
+    /// Gets or sets whether the radio button is checked.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -287,11 +297,11 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets the radio button is enabled.
+    /// Gets or sets whether the radio button is enabled.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="false">False</see>
+    /// <see langword="true">True</see>
     /// </default>
     public new bool IsEnabled
     {
@@ -303,6 +313,9 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     /// Gets or sets the font family for the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontFamily.Default">MaterialFontFamily.Default</see>
+    /// </default>
     public string FontFamily
     {
         get => (string)GetValue(FontFamilyProperty);
@@ -313,6 +326,9 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     /// Gets or sets the spacing between characters of the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontTracking.BodyLarge">MaterialFontTracking.BodyLarge</see>
+    /// </default>
     public double CharacterSpacing
     {
         get => (double)GetValue(CharacterSpacingProperty);
@@ -323,6 +339,9 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     /// Gets or sets the text style of the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="FontAttributes.None">FontAttributes.None</see>
+    /// </default>
     public FontAttributes FontAttributes
     {
         get => (FontAttributes)GetValue(FontAttributesProperty);
@@ -330,7 +349,8 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Defines whether an app's UI reflects text scaling preferences set in the operating system.
+    /// Gets or sets whether the label reflects the text scaling preferences set in the operating system.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="true">True</see>
@@ -342,9 +362,12 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Defines the font size of the label.
+    /// Gets or sets the font size of the label.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see> / Tablet: 19 - Phone: 16
+    /// </default>
     public double FontSize
     {
         get => (double)GetValue(FontSizeProperty);
@@ -352,21 +375,24 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Defines the casing of the label.
-    /// This is a bindable property.
-    /// </summary>
-    public TextTransform TextTransform
-    {
-        get => (TextTransform)GetValue(TextTransformProperty);
-        set => SetValue(TextTransformProperty, value); 
-    }
-
-    /// <summary>
-    /// Defines the location of the label. 
+    /// Gets or sets the casing of the label.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="TextSide.Left">TextSide.Left</see>
+    /// <see cref="TextTransform.Default">TextTransform.Default</see>
+    /// </default>
+    public TextTransform TextTransform
+    {
+        get => (TextTransform)GetValue(TextTransformProperty);
+        set => SetValue(TextTransformProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the side of the radio button where the label is displayed.
+    /// This is a bindable property.
+    /// </summary>
+    /// <default>
+    /// <see cref="TextSide.Right">TextSide.Right</see>
     /// </default>
     public TextSide TextSide
     {
@@ -375,13 +401,13 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Defines the value of the radio button
+    /// Gets or sets the value of the radio button.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="MaterialRadioButton.Text">MaterialRadioButton.Text</see>
     /// </default>
-    /// <remarks>If a value is not explicitly set, the control will use the value of the <see cref="MaterialRadioButton.Text">Text</see> property if set or the <see cref="MaterialRadioButton.Id">Id</see> property as its default.</remarks>
+    /// <remarks>If a value is not explicitly set, the control will use the value of the <see cref="MaterialRadioButton.Text">Text</see> property if set or the <see cref="Element.Id">Id</see> property as its default.</remarks>
     public object Value
     {
         get => GetValue(ValueProperty) ?? (!string.IsNullOrEmpty(Text) ? Text : Id);
@@ -389,11 +415,11 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets an animation to be executed when radio button is clicked.
+    /// Gets or sets an animation to be executed when the radio button is touched.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="TouchAnimationTypes.Fade">ouchAnimationTypes.Fade</see>
+    /// <see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see>
     /// </default>
     public TouchAnimationTypes TouchAnimationType
     {
@@ -402,7 +428,7 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets a custom animation to be executed when radio button is clicked.
+    /// Gets or sets a custom animation to be executed when the radio button is touched.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -415,13 +441,16 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets the command to invoke when the radio button changes its status.
+    /// Gets or sets the command to invoke when the <see cref="IsChecked">IsChecked</see> value changes.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
     /// <remarks>
     /// This property is used to associate a command with an instance of a radio button.
     /// This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.
-    /// <see cref="VisualElement.IsEnabled">VisualElement.IsEnabled</see> is controlled by the <see cref="Command.CanExecute(object)">Command.CanExecute(object)</see> if set.
+    /// The command runs whenever <see cref="IsChecked">IsChecked</see> changes, including when it is set in code, and only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>.
     /// The command parameter is of type <see cref="bool">bool</see> and corresponds to the value of the <see cref="IsChecked">IsChecked</see> property.
     /// </remarks>
     public ICommand CheckedChangedCommand
@@ -432,13 +461,14 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     
     /// <summary>
     /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// This is a bindable property.
     /// </summary>
     /// <remarks>
     /// This value may only be set once on an element.
-    /// 
+    ///
     /// When set on this control, the <see cref="AutomationId">AutomationId</see> is also used as a base identifier for its internal elements:
-    /// - The <see cref="RadioButton">RadioButton</see> control uses the same <see cref="AutomationId">AutomationId</see> value.
-    /// - The chip's text label uses the identifier "{AutomationId}_Text".
+    /// - The internal <see cref="RadioButton">RadioButton</see> control uses the same <see cref="AutomationId">AutomationId</see> value.
+    /// - The radio button's text label uses the identifier "{AutomationId}_Text".
     /// 
     /// This convention allows automated tests and accessibility tools to consistently locate all subelements of the control.
     /// </remarks>
@@ -452,6 +482,9 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialRadioButton">MaterialRadioButton</see> class.
+    /// </summary>
     public MaterialRadioButton()
     {
         _mainLayout = new()
@@ -529,11 +562,14 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
 
     #region ITouchable
 
-    public async void OnTouch(TouchEventType gestureType)
+    /// <inheritdoc />
+    public void OnTouch(TouchEventType gestureType)
     {
+        // Animate before the IsEnabled check: a control disabled while pressed must still come back from the
+        // press animation. The manager skips the press animation when disabled, and a release without a press
+        // does nothing.
+        TouchAnimationManager.Animate(this, gestureType);
         if (!IsEnabled) return;
-        
-        await TouchAnimationManager.AnimateAsync(this, gestureType);
         
         Touch?.Invoke(this, new TouchEventArgs(gestureType));
         
@@ -554,15 +590,16 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
 
     #region Events
 
+    /// <inheritdoc />
     public event EventHandler<GroupableViewPropertyChangedEventArgs>? GroupableViewPropertyChanged;
-    
+
     /// <summary>
-    /// Occurs when the radio button is switched 
+    /// Occurs when the <see cref="IsChecked">IsChecked</see> value changes, including when it is set in code.
     /// </summary>
     public event EventHandler<CheckedChangedEventArgs>? CheckedChanged;
     
     /// <summary>
-    /// Occurs when the radio button is touched.
+    /// Occurs when the radio button is touched, while it is enabled.
     /// </summary>
     public event EventHandler<TouchEventArgs>? Touch;
 
@@ -639,6 +676,7 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
         }
     }
 
+    /// <inheritdoc />
     protected override void ChangeVisualState()
     {
         if (!IsEnabled)
@@ -667,8 +705,13 @@ public class MaterialRadioButton : ContentView, ITouchableView, IGroupableView
     #endregion Styles
 }
 
+/// <summary>
+/// Defines the visual state names used by <see cref="MaterialRadioButton">MaterialRadioButton</see>.
+/// </summary>
 public class RadioButtonCommonStates : VisualStateManager.CommonStates
 {
+    /// <summary>The radio button is enabled and checked.</summary>
     public const string Checked = "Checked";
+    /// <summary>The radio button is enabled and unchecked.</summary>
     public const string Unchecked = "Unchecked";
 }

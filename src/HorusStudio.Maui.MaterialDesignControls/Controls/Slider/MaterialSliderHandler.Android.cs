@@ -16,6 +16,11 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 public partial class MaterialSliderHandler
 {
+    /// <summary>
+    /// Applies the Material design properties (track, thumb and user interaction) of the slider to the native view.
+    /// </summary>
+    /// <param name="handler">The slider handler.</param>
+    /// <param name="slider">The cross-platform slider.</param>
     public static async void MapDesignProperties(ISliderHandler handler, ISlider slider)
     {
         if (slider is CustomSlider customSlider && handler.PlatformView is SeekBar control)

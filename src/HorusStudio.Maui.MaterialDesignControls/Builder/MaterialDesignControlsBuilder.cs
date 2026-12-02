@@ -13,6 +13,9 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public sealed record MaterialDesignControlsBuilder(MauiAppBuilder AppBuilder);
 
+/// <summary>
+/// Extension methods to register and configure Material Design Controls.
+/// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class MaterialDesignControlsBuilderExtensions
 {
@@ -32,12 +35,17 @@ public static class MaterialDesignControlsBuilderExtensions
     };
 
     /// <summary>
-    /// Register Material Design Controls on application builder.
+    /// Registers Material Design Controls on the application builder.
     /// </summary>
     /// <param name="appBuilder">MAUI application builder.</param>
     /// <param name="configureDelegate">Configuration delegate. Optional.</param>
-    /// <param name="configureHandlers">Configuration handlers. Optional.</param>
-    /// <returns>Updated MAUI application builder</returns>
+    /// <param name="configureHandlers">
+    /// Delegate to replace the handlers of customizable controls (MaterialButton, MaterialRadioButton, MaterialTextField,
+    /// MaterialTimePicker, MaterialDatePicker, MaterialPicker, MaterialMultilineTextField, MaterialCheckBox and MaterialSlider). Optional.
+    /// Each handler must inherit from the control's Material*Handler (e.g. <see cref="MaterialButtonHandler"/>); otherwise an
+    /// <see cref="ArgumentException"/> is thrown. Mapper customizations made on a Material*Handler only apply to Material controls.
+    /// </param>
+    /// <returns>Updated MAUI application builder.</returns>
     public static MauiAppBuilder UseMaterialDesignControls(this MauiAppBuilder appBuilder,
         Action<MaterialDesignControlsBuilder>? configureDelegate = null, Action<MaterialHandlerOptions>? configureHandlers = null)
     {
@@ -95,11 +103,11 @@ public static class MaterialDesignControlsBuilderExtensions
 
     /// <summary>
     /// Registers custom fonts on MAUI Application and Material Design Controls library.
-    /// It also indicates MDC which font to use for Regular, Medium and Default.
+    /// It also tells MDC which fonts to use as Regular, Medium and Default.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="configureDelegate">Custom defined delegate for font collection. Optional.</param>
-    /// <param name="options">Set Regular, Medium and Default fonts to be used by MDC.</param>
+    /// <param name="configureDelegate">Custom defined delegate for the font collection. Can be null.</param>
+    /// <param name="options">Regular, Medium and Default fonts to be used by MDC.</param>
     /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureFonts(this MaterialDesignControlsBuilder builder, Action<IFontCollection>? configureDelegate, MaterialFontOptions options)
     {
@@ -121,8 +129,8 @@ public static class MaterialDesignControlsBuilderExtensions
     /// Overrides, partially or fully, default color palettes for one or both Light and Dark themes.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="lightTheme"><see cref="MaterialTheme">MaterialTheme</see> configuration for Light theme. Optional.</param>
-    /// <param name="darkTheme"><see cref="MaterialTheme">MaterialTheme</see> configuration for Dark theme. Optional.</param>
+    /// <param name="lightTheme"><see cref="MaterialTheme">MaterialTheme</see> configuration for the Light theme. Can be null.</param>
+    /// <param name="darkTheme"><see cref="MaterialTheme">MaterialTheme</see> configuration for the Dark theme. Can be null.</param>
     /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureThemes(this MaterialDesignControlsBuilder builder, MaterialTheme? lightTheme, MaterialTheme? darkTheme)
     {
@@ -144,13 +152,13 @@ public static class MaterialDesignControlsBuilderExtensions
 
     /// <summary>
     /// Overrides, partially or fully, default color palettes for one or both Light and Dark themes from Resources.
-    /// MDC will match resource keys with <see cref="MaterialTheme">MaterialTheme</see> property names.
+    /// MDC will match resource keys with <see cref="MaterialTheme">MaterialTheme</see> property names, preceded by the prefix if one is given (e.g. "MaterialLightPrimary").
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will scan for every Resource registered on Application.</param>
-    /// <param name="lightThemeResourcePrefix">Prefix for Light theme colors. Optional.</param>
-    /// <param name="darkThemeResourcePrefix">Prefix for Dark theme colors. Optional.</param>
-    /// <returns></returns>
+    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will search every resource registered on the Application.</param>
+    /// <param name="lightThemeResourcePrefix">Prefix of the Light theme color keys. Optional.</param>
+    /// <param name="darkThemeResourcePrefix">Prefix of the Dark theme color keys. Optional.</param>
+    /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureThemesFromResources(this MaterialDesignControlsBuilder builder,
         string? resourceDictionaryName = null,
         string? lightThemeResourcePrefix = null,
@@ -192,8 +200,8 @@ public static class MaterialDesignControlsBuilderExtensions
     /// MDC will match resource keys with <see cref="MaterialSizeOptions">MaterialSizeOptions</see> property names.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will scan for every Resource registered on Application.</param>
-    /// <param name="resourcePrefix">Prefix for resources. Optional.</param>
+    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will search every resource registered on the Application.</param>
+    /// <param name="resourcePrefix">Prefix of the resource keys: each key is the prefix followed by the property name. Optional.</param>
     /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureFontSizeFromResources(
         this MaterialDesignControlsBuilder builder,
@@ -211,10 +219,10 @@ public static class MaterialDesignControlsBuilderExtensions
     }
 
     /// <summary>
-    /// Overrides, partially or fully, default font tracking sizes for texts.
+    /// Overrides, partially or fully, the default letter spacing (tracking) of texts.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="options"><see cref="MaterialSizeOptions">Configuration</see> for font tracking sizes.</param>
+    /// <param name="options"><see cref="MaterialSizeOptions">Configuration</see> for letter spacing (tracking).</param>
     /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureFontTracking(this MaterialDesignControlsBuilder builder, MaterialSizeOptions options)
     {
@@ -224,12 +232,12 @@ public static class MaterialDesignControlsBuilderExtensions
     }
 
     /// <summary>
-    /// Overrides, partially or fully, default font tracking sizes for texts from Resources.
+    /// Overrides, partially or fully, the default letter spacing (tracking) of texts from Resources.
     /// MDC will match resource keys with <see cref="MaterialSizeOptions">MaterialSizeOptions</see> property names.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will scan for every Resource registered on Application.</param>
-    /// <param name="resourcePrefix">Prefix for resources. Optional.</param>
+    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will search every resource registered on the Application.</param>
+    /// <param name="resourcePrefix">Prefix of the resource keys: each key is the prefix followed by the property name. Optional.</param>
     /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureFontTrackingFromResources(
         this MaterialDesignControlsBuilder builder,
@@ -264,8 +272,8 @@ public static class MaterialDesignControlsBuilderExtensions
     /// MDC will match resource keys with <see cref="MaterialElevationOptions">MaterialElevationOptions</see> property names.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will scan for every Resource registered on Application.</param>
-    /// <param name="resourcePrefix">Prefix for resources. Optional.</param>
+    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will search every resource registered on the Application.</param>
+    /// <param name="resourcePrefix">Prefix of the resource keys: each key is the prefix followed by the property name. Optional.</param>
     /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureElevationFromResources(this MaterialDesignControlsBuilder builder,
         string? resourceDictionaryName = null,
@@ -299,8 +307,8 @@ public static class MaterialDesignControlsBuilderExtensions
     /// MDC will match resource keys with <see cref="MaterialFormatOptions">MaterialFormatOptions</see> property names.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will scan for every Resource registered on Application.</param>
-    /// <param name="resourcePrefix">Prefix for resources. Optional.</param>
+    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will search every resource registered on the Application.</param>
+    /// <param name="resourcePrefix">Prefix of the resource keys: each key is the prefix followed by the property name. Optional.</param>
     /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureStringFormatFromResources(
         this MaterialDesignControlsBuilder builder,
@@ -335,8 +343,8 @@ public static class MaterialDesignControlsBuilderExtensions
     /// MDC will match resource keys with <see cref="MaterialIconOptions">MaterialIconOptions</see> property names.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will scan for every Resource registered on Application.</param>
-    /// <param name="resourcePrefix">Prefix for resources. Optional.</param>
+    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will search every resource registered on the Application.</param>
+    /// <param name="resourcePrefix">Prefix of the resource keys: each key is the prefix followed by the property name. Optional.</param>
     /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureIconsFromResources(this MaterialDesignControlsBuilder builder,
         string? resourceDictionaryName = null,
@@ -370,8 +378,8 @@ public static class MaterialDesignControlsBuilderExtensions
     /// MDC will match resource keys with <see cref="MaterialAnimationOptions">MaterialAnimationOptions</see> property names.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
-    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will scan for every Resource registered on Application.</param>
-    /// <param name="resourcePrefix">Prefix for resources. Optional.</param>
+    /// <param name="resourceDictionaryName"><see cref="ResourceDictionary">ResourceDictionary</see> name. Optional. If not provided, MDC will search every resource registered on the Application.</param>
+    /// <param name="resourcePrefix">Prefix of the resource keys: each key is the prefix followed by the property name. Optional.</param>
     /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureAnimationsFromResources(
         this MaterialDesignControlsBuilder builder,
@@ -402,12 +410,12 @@ public static class MaterialDesignControlsBuilderExtensions
     }
 
     /// <summary>
-    /// Registers a user-defined implementation for <see cref="IMaterialSnackbar">IMaterialSnackbar</see> and set global default configuration.
+    /// Registers a user-defined implementation for <see cref="IMaterialSnackbar">IMaterialSnackbar</see> and sets the global default configuration.
     /// </summary>
     /// <param name="builder">Material Design Controls builder.</param>
     /// <param name="options"><see cref="MaterialSnackbarOptions">Configuration</see> for <see cref="IMaterialSnackbar">Material Snackbar</see>.</param>
     /// <typeparam name="T">User-defined implementation for <see cref="IMaterialSnackbar">IMaterialSnackbar</see>.</typeparam>
-    /// <returns></returns>
+    /// <returns>Updated Material Design Controls builder.</returns>
     public static MaterialDesignControlsBuilder ConfigureSnackbar<T>(this MaterialDesignControlsBuilder builder, MaterialSnackbarOptions? options = null) where T : IMaterialSnackbar
     {
         ConfigurationWithLogger(() =>

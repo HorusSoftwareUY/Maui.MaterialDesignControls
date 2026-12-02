@@ -1,7 +1,7 @@
 ﻿namespace HorusStudio.Maui.MaterialDesignControls
 {
     /// <summary>
-    /// Baseline is the default static color scheme. It uses accessible color pairings and includes colors for both light and dark themes <see href="https://m3.material.io/styles/color/system/overview">see here</see>.
+    /// Color palette used by the library in light mode. Its defaults are the Material Design baseline scheme, which uses accessible color pairings. See the <see href="https://m3.material.io/styles/color/system/overview">Material Design color system</see>.
     /// </summary>
     public static class MaterialLightTheme
     {
@@ -158,12 +158,33 @@
         public static Color Disable { get; set; } = Color.FromArgb("#9791A1");
 
         //Disabled colors
+        /// <summary>
+        /// Background color for disabled controls: <see cref="OnSurface"/> at 12% opacity (read-only).
+        /// </summary>
         public static Color DisabledBackgroundOnSurface => OnSurface.WithAlpha(0.12f);
+        /// <summary>
+        /// Foreground (content) color for disabled controls: <see cref="OnSurface"/> at 38% opacity (read-only).
+        /// </summary>
         public static Color DisabledForegroundOnSurface => OnSurface.WithAlpha(0.38f);
+        /// <summary>
+        /// Background color for disabled controls: <see cref="Surface"/> at 12% opacity (read-only).
+        /// </summary>
         public static Color DisabledBackgroundSurface => Surface.WithAlpha(0.12f);
+        /// <summary>
+        /// Foreground (content) color for disabled controls: <see cref="Surface"/> at 38% opacity (read-only).
+        /// </summary>
         public static Color DisabledForegroundSurface => Surface.WithAlpha(0.38f);
+        /// <summary>
+        /// Background color for disabled controls: <see cref="SurfaceContainerHighest"/> at 90% opacity (read-only).
+        /// </summary>
         public static Color DisabledBackgroundSurfaceContainerHighest => SurfaceContainerHighest.WithAlpha(0.9f);
+        /// <summary>
+        /// Foreground (content) color for disabled controls: <see cref="SurfaceContainerHighest"/> at 12% opacity (read-only).
+        /// </summary>
         public static Color DisabledForegroundSurfaceContainerHighest => SurfaceContainerHighest.WithAlpha(0.12f);
+        /// <summary>
+        /// Shadow color for disabled controls: <see cref="Shadow"/> at 38% opacity (read-only).
+        /// </summary>
         public static Color DisabledShadow => Shadow.WithAlpha(0.38f);
 
         
@@ -207,7 +228,7 @@
     }
 
     /// <summary>
-    /// Baseline is the default static color scheme. It uses accessible color pairings and includes colors for both light and dark themes.
+    /// Color palette used by the library in dark mode. Its defaults are the Material Design baseline scheme, which uses accessible color pairings. See the <see href="https://m3.material.io/styles/color/system/overview">Material Design color system</see>.
     /// </summary>
     public class MaterialDarkTheme
     {
@@ -364,12 +385,33 @@
         public static Color Disable { get; set; } = Color.FromArgb("#9791A1");
 
         //Disabled colors
+        /// <summary>
+        /// Background color for disabled controls: <see cref="OnSurface"/> at 12% opacity (read-only).
+        /// </summary>
         public static Color DisabledBackgroundOnSurface => OnSurface.WithAlpha(0.12f);
+        /// <summary>
+        /// Foreground (content) color for disabled controls: <see cref="OnSurface"/> at 38% opacity (read-only).
+        /// </summary>
         public static Color DisabledForegroundOnSurface => OnSurface.WithAlpha(0.38f);
+        /// <summary>
+        /// Background color for disabled controls: <see cref="Surface"/> at 12% opacity (read-only).
+        /// </summary>
         public static Color DisabledBackgroundSurface => Surface.WithAlpha(0.12f);
+        /// <summary>
+        /// Foreground (content) color for disabled controls: <see cref="Surface"/> at 38% opacity (read-only).
+        /// </summary>
         public static Color DisabledForegroundSurface => Surface.WithAlpha(0.38f);
+        /// <summary>
+        /// Background color for disabled controls: <see cref="SurfaceContainerHighest"/> at 90% opacity (read-only).
+        /// </summary>
         public static Color DisabledBackgroundSurfaceContainerHighest => SurfaceContainerHighest.WithAlpha(0.9f);
+        /// <summary>
+        /// Foreground (content) color for disabled controls: <see cref="SurfaceContainerHighest"/> at 12% opacity (read-only).
+        /// </summary>
         public static Color DisabledForegroundSurfaceContainerHighest => SurfaceContainerHighest.WithAlpha(0.12f);
+        /// <summary>
+        /// Shadow color for disabled controls: <see cref="Shadow"/> at 38% opacity (read-only).
+        /// </summary>
         public static Color DisabledShadow => Shadow.WithAlpha(0.38f);
 
         internal static void Configure(MaterialTheme options)

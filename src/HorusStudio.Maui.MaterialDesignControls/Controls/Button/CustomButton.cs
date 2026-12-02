@@ -2,7 +2,7 @@
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// An extended <see cref="Button">Button</see> that adds new features to native one.
+/// An extended <see cref="Button">Button</see> that adds new features to the MAUI one.
 /// </summary>
 class CustomButton : Button
 {
@@ -38,7 +38,7 @@ class CustomButton : Button
     }
 
     /// <summary>
-    /// Gets or sets if the icon applies the tint color.
+    /// Gets or sets whether the icon applies the tint color.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -55,9 +55,9 @@ class CustomButton : Button
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="Size.Zero">Size.Zero</see>
+    /// <see cref="Size.Zero">Size.Zero</see>
     /// </default>
-    /// <remarks>With a default value of <see langword="Size.Zero">Size.Zero</see>, the icon will be handled automatically by each platform's native behavior. If a size is specified, that size will be applied to the icon on all platforms.</remarks>
+    /// <remarks>With a default value of <see cref="Size.Zero">Size.Zero</see>, the icon will be handled automatically by each platform's native behavior. If a size is specified, that size will be applied to the icon on all platforms.</remarks>
     public Size IconSize
     {
         get => (Size)GetValue(IconSizeProperty);

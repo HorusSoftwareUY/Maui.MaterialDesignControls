@@ -1,7 +1,7 @@
 ﻿namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// An extended <see cref="RadioButton">RadioButton</see> that adds new features to native one.
+/// An extended <see cref="RadioButton">RadioButton</see> that adds new features to the MAUI one.
 /// </summary>
 class CustomRadioButton : RadioButton
 {
@@ -22,7 +22,7 @@ class CustomRadioButton : RadioButton
     #region Properties
 
     /// <summary>
-    /// Gets or sets <see cref="Color">color</see> for the stroke of the radio button.
+    /// Gets or sets the <see cref="Color">color</see> of the radio button stroke.
     /// This is a bindable property.
     /// </summary>
     public Color StrokeColor
@@ -32,9 +32,12 @@ class CustomRadioButton : RadioButton
     }
 
     /// <summary>
-    /// Gets or sets if radio button has default control template.
+    /// Gets or sets whether the radio button uses its default control template.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="true">True</see>
+    /// </default>
     public bool IsControlTemplateByDefault
     {
         get => (bool)GetValue(IsControlTemplateByDefaultProperty);

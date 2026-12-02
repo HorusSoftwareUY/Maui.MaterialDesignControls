@@ -2,6 +2,9 @@
 
 namespace HorusStudio.Maui.MaterialDesignControls
 {
+    /// <summary>
+    /// Defines an icon button displayed on the right side of a <see cref="MaterialTopAppBar">MaterialTopAppBar</see>, through its <see cref="MaterialTopAppBar.TrailingIcons">TrailingIcons</see> property.
+    /// </summary>
     public class TrailingIcon : BindableObject
     {
         #region Bindable Properties
@@ -36,8 +39,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         #region Properties
 
         /// <summary>
-        /// Allows you to display an icon button on the right side of the top app bar. This is a bindable property.
+        /// Gets or sets the icon of the trailing icon button.
+        /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see langword="null"/>
+        /// </default>
         public ImageSource Icon
         {
             get => (ImageSource)GetValue(IconProperty);
@@ -45,9 +52,14 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the command to invoke when the trailing icon button is clicked. This is a bindable property.
+        /// Gets or sets the command to invoke when the trailing icon button is tapped.
+        /// The command runs only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>.
+        /// This is a bindable property.
         /// </summary>
-        /// <remarks>This property is used to associate a command with an instance of a top app bar. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.</remarks>
+        /// <default>
+        /// <see langword="null"/>
+        /// </default>
+        /// <remarks>This property is used to associate a command with the trailing icon button. It's most often set in the MVVM pattern to bind callbacks back into the ViewModel.</remarks>
         public ICommand Command
         {
             get => (ICommand)GetValue(CommandProperty);
@@ -55,11 +67,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets if the trailing icon button is on busy state (executing Command).
+        /// Gets or sets whether the trailing icon button is in a busy state (for example, while its <see cref="Command">Command</see> is running).
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="false">False</see>
+        /// <see langword="false"/>
         /// </default>
         public bool IsBusy
         {
@@ -68,11 +80,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets if the trailing icon button is visible or hidden.
+        /// Gets or sets whether the trailing icon button is visible.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="true">True</see>
+        /// <see langword="true"/>
         /// </default>
         public bool IsVisible
         {
@@ -81,11 +93,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets if the trailing icon button is in an enabled or disabled state.
+        /// Gets or sets whether the trailing icon button is enabled.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="true">True</see>
+        /// <see langword="true"/>
         /// </default>
         public bool IsEnabled
         {

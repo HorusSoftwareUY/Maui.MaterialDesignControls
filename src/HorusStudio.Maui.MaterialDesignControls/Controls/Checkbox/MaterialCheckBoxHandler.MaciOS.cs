@@ -7,6 +7,11 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 public partial class MaterialCheckBoxHandler
 {
+    /// <summary>
+    /// Applies the check box color and tick color to the native iOS / Mac Catalyst view and redraws it.
+    /// </summary>
+    /// <param name="handler">The handler of the check box.</param>
+    /// <param name="check">The check box whose colors are applied.</param>
     public new static void MapForeground(ICheckBoxHandler handler, ICheckBox check)
     {
         if (check is CustomCheckBox customCheckBox && handler.PlatformView != null && handler.PlatformView is CustomCheckboxView iosCheckboxView)
@@ -17,6 +22,7 @@ public partial class MaterialCheckBoxHandler
         }
     }
 
+    /// <inheritdoc />
     protected override Microsoft.Maui.Platform.MauiCheckBox CreatePlatformView()
     {
         return new CustomCheckboxView();

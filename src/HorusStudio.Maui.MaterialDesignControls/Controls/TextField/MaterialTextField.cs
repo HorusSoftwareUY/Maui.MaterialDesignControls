@@ -54,6 +54,9 @@ public class MaterialTextField : MaterialInputBase
 
     #region Constructor
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialTextField">MaterialTextField</see> class.
+    /// </summary>
     public MaterialTextField()
     {
         _entry = new CustomEntry
@@ -215,7 +218,7 @@ public class MaterialTextField : MaterialInputBase
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     public string Text
     {
@@ -224,7 +227,7 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets if the input is password.
+    /// Gets or sets whether the input hides the entered text (password input).
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -237,7 +240,7 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's keyboard.
+    /// Gets or sets the keyboard type of the input.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -250,7 +253,7 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's text transform.
+    /// Gets or sets the text transform applied to the input text.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -263,7 +266,7 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    ///  Determines what the return key on the on-screen keyboard should look like.
+    /// Gets or sets what the return key on the on-screen keyboard should look like.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -281,7 +284,7 @@ public class MaterialTextField : MaterialInputBase
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    ///  null
+    /// <see langword="null"/>
     /// </default>
     public ICommand ReturnCommand
     {
@@ -290,11 +293,11 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets the parameter object for the Microsoft.Maui.Controls.Entry.ReturnCommand
-    /// that can be used to provide extra information. This is a bindable property.
+    /// Gets or sets the parameter to pass to <see cref="ReturnCommand">ReturnCommand</see>.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    ///  null
+    /// <see langword="null"/>
     /// </default>
     public object ReturnCommandParameter
     {
@@ -303,7 +306,7 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's max length. This is a bindable property.
+    /// Gets or sets the maximum length of the input text. This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="Int32.MaxValue">Int32.MaxValue</see>
@@ -315,7 +318,7 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's cursor position. This is a bindable property.
+    /// Gets or sets the cursor position of the input. This is a bindable property.
     /// </summary>
     /// <default>
     /// 0
@@ -327,11 +330,12 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's text changed command. This is a bindable property.
+    /// Gets or sets the command to invoke when the text changes. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
+    /// <remarks>The command is executed with a <see langword="null"/> parameter.</remarks>
     public ICommand TextChangedCommand
     {
         get => (ICommand)GetValue(TextChangedCommandProperty);
@@ -342,7 +346,7 @@ public class MaterialTextField : MaterialInputBase
     /// Gets or sets the vertical text alignment. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see cref="TextAlignment.Start">TextAlignment.Start</see>
     /// </default>
     public TextAlignment VerticalTextAlignment
     {
@@ -351,11 +355,11 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Determines the behavior of the clear text button on this entry. This is a bindable
+    /// Gets or sets the behavior of the clear text button on this text field. This is a bindable
     /// property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see cref="ClearButtonVisibility.Never">ClearButtonVisibility.Never</see>
     /// </default>
     public ClearButtonVisibility ClearButtonVisibility
     {
@@ -364,8 +368,8 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Determines whether or not the font of this entry should scale automatically according
-    /// to the operating system settings. Default value is true. This is a bindable property.
+    /// Gets or sets whether the font of this text field scales automatically according
+    /// to the operating system settings. This is a bindable property.
     /// </summary>
     /// <default>
     /// True
@@ -380,7 +384,8 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Determines whether text prediction and automatic text correction is enabled.
+    /// Gets or sets whether text prediction and automatic text correction are enabled.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// True
@@ -392,15 +397,12 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that controls whether spell checking is enabled.
-    /// <value>true if spell checking is enabled. Otherwise false.</value>
+    /// Gets or sets whether spell checking is enabled.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// False
     /// </default>
-    /// <remarks>
-    /// To be added.
-    /// </remarks>
     public bool IsSpellCheckEnabled
     {
         get => (bool)GetValue(IsSpellCheckEnabledProperty);
@@ -408,17 +410,12 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that indicates the number of device-independent units that
-    /// should be in between characters in the text displayed by the Entry. Applies to
-    /// Text and Placeholder.
-    /// <value>The number of device-independent units that should be in between characters in the text.</value>
+    /// Gets or sets the number of device-independent units between characters of the text displayed by the text field.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="MaterialFontTracking.BodyLarge">MaterialFontTracking.BodyLarge</see>: 0.5
     /// </default>
-    /// <remarks>
-    /// To be added.
-    /// </remarks>
     public double CharacterSpacing
     {
         get => (double)GetValue(CharacterSpacingProperty);
@@ -426,14 +423,14 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that indicates whether user should be prevented from modifying the text.
-    /// <value>If true, user cannot modify text. Else, false.</value>
+    /// Gets or sets whether the user is prevented from modifying the text.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// False
     /// </default>
     /// <remarks>
-    /// The IsReadonly property does not alter the visual appearance of the control,  unlike the IsEnabled property that also changes the visual appearance of the control
+    /// Unlike <see cref="MaterialInputBase.IsEnabled">IsEnabled</see>, this property does not alter the visual appearance of the control. While it is <see langword="true"/>, <c>Focus()</c> returns <see langword="false"/>.
     /// </remarks>
     public bool IsReadOnly
     {
@@ -442,13 +439,14 @@ public class MaterialTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a color of the caret indicator.
+    /// Gets or sets the color of the cursor (caret).
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// Light: <see cref="MaterialLightTheme.Primary">MaterialLightTheme.Primary</see> - Dark: <see cref="MaterialDarkTheme.Primary">MaterialDarkTheme.Primary</see>
     /// </default>
     /// <remarks>
-    /// This Property only works on iOS and 'Android' 29 or later
+    /// This property only works on iOS, Mac Catalyst and Android API 29 or later.
     /// </remarks>
     public Color CursorColor
     {
@@ -460,6 +458,9 @@ public class MaterialTextField : MaterialInputBase
 
     #region Events
 
+    /// <summary>
+    /// Occurs when the text of the input changes.
+    /// </summary>
     public event EventHandler? TextChanged;
 
     #endregion Events
@@ -489,6 +490,7 @@ public class MaterialTextField : MaterialInputBase
         }
     }
 
+    /// <inheritdoc />
     protected override void SetControlTemplate(MaterialInputType type)
     {
 #if ANDROID
@@ -513,6 +515,7 @@ public class MaterialTextField : MaterialInputBase
 #endif
     }
 
+    /// <inheritdoc />
     protected override void SetControlIsEnabled()
     {
         if (_entry != null)
@@ -521,6 +524,7 @@ public class MaterialTextField : MaterialInputBase
         }
     }
 
+    /// <inheritdoc />
     protected override void OnControlAppearing()
     {
         if (_entry == null)
@@ -534,6 +538,7 @@ public class MaterialTextField : MaterialInputBase
         _entry.TextChanged += TxtEntry_TextChanged;
     }
 
+    /// <inheritdoc />
     protected override void OnControlDisappearing()
     {
         if (_entry == null)
@@ -550,7 +555,7 @@ public class MaterialTextField : MaterialInputBase
     /// <summary>
     /// Attempts to set focus to this element.
     /// </summary>
-    /// <returns>true if the keyboard focus was set to this element; false if the call to this method did not force a focus change.</returns>
+    /// <returns><see langword="true"/> if the keyboard focus was set to this element; <see langword="false"/> otherwise, for example when <see cref="IsReadOnly">IsReadOnly</see> is <see langword="true"/>.</returns>
     public new bool Focus()
     {
         if (_entry != null && !IsReadOnly)

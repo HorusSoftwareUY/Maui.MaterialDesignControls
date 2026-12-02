@@ -1,7 +1,7 @@
 ﻿namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// A <see cref="TimePicker">TimePicker</see> without border on every platform.
+/// An extended <see cref="TimePicker">TimePicker</see> without border on every platform.
 /// </summary>
 internal class CustomTimePicker : TimePicker
 {
@@ -38,7 +38,7 @@ internal class CustomTimePicker : TimePicker
     #region Properties
 
     /// <summary>
-    /// Gets or sets the horizontal text aligment.
+    /// Gets or sets the horizontal text alignment.
     /// This is a bindable property.
     /// </summary>
     public TextAlignment HorizontalTextAlignment

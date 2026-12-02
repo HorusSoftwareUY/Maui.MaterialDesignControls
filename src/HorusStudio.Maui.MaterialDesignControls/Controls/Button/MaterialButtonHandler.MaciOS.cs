@@ -7,6 +7,11 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 public partial class MaterialButtonHandler 
 {
+    /// <summary>
+    /// Applies the <see cref="MaterialButton.TextDecorations">TextDecorations</see> of the button to the native view.
+    /// </summary>
+    /// <param name="handler">The button handler.</param>
+    /// <param name="button">The cross-platform button.</param>
     public static void MapTextDecorations(IButtonHandler handler, IButton button)
     {
         if (button is CustomButton customButton)
@@ -15,6 +20,7 @@ public partial class MaterialButtonHandler
         }
     }
 
+    /// <inheritdoc />
     protected override void ConnectHandler(UIButton platformView)
     {
         base.ConnectHandler(platformView);
@@ -25,6 +31,7 @@ public partial class MaterialButtonHandler
         }
     }
 
+    /// <inheritdoc />
     protected override void DisconnectHandler(UIButton platformView)
     {
         base.DisconnectHandler(platformView);
@@ -37,10 +44,9 @@ public partial class MaterialButtonHandler
 
     private void OnElementPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (VirtualView is CustomButton customButton
-            && (e.PropertyName != Image.SourceProperty.PropertyName
-            || e.PropertyName != CustomButton.IconSizeProperty.PropertyName
-            || e.PropertyName != CustomButton.ApplyIconTintColorProperty.PropertyName))
+        // The image source loads asynchronously and no property changes when it lands, so the size is
+        // checked on every property change. SetIconSize returns early once the icon is already resized.
+        if (VirtualView is CustomButton customButton)
         {
             SetIconSize(PlatformView, customButton);
         }
@@ -53,7 +59,15 @@ public partial class MaterialButtonHandler
             return;
         }
 
-        var resizedImage = ResizeImage(button.CurrentImage, new CGSize(customButton.IconSize.Width, customButton.IconSize.Height), customButton.ApplyIconTintColor);
+        var newSize = new CGSize(customButton.IconSize.Width, customButton.IconSize.Height);
+        var renderingMode = customButton.ApplyIconTintColor ? UIImageRenderingMode.AlwaysTemplate : UIImageRenderingMode.AlwaysOriginal;
+        if (button.CurrentImage.Size == newSize && button.CurrentImage.RenderingMode == renderingMode)
+        {
+            // Already resized: re-rendering it on every property change was costly and degraded the image.
+            return;
+        }
+
+        var resizedImage = ResizeImage(button.CurrentImage, newSize, customButton.ApplyIconTintColor);
         button.SetImage(resizedImage, UIControlState.Normal);
     }
 

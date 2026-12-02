@@ -8,43 +8,44 @@ namespace HorusStudio.Maui.MaterialDesignControls
 	public interface ITouchableView
 	{
         /// <summary>
-        /// Method invoked when a touch event occurs on the view, updating the gesture state for that view.
+        /// Invoked when a touch event occurs on the view. It updates the gesture state of the view.
         /// </summary>
+        /// <param name="touchEventType">Type of the touch event that occurred.</param>
         void OnTouch(TouchEventType touchEventType);
 
         /// <summary>
-        /// Occurs when the view is touched.
+        /// Raised for each touch event on the view (pressed, released, cancelled or ignored).
         /// </summary>
         event EventHandler<TouchEventArgs>? Touch;
 
         /// <summary>
-        /// Gets or sets the state when the view is enabled.
+        /// Gets or sets whether the view is enabled. The press animation only runs when the view is enabled.
         /// </summary>
         bool IsEnabled { get; set; }
 
         /// <summary>
-        /// Gets or sets an animation to be executed when view is clicked.
+        /// Gets or sets the animation type to be executed when the view is pressed. It is reverted when the touch ends.
         /// </summary>
         TouchAnimationTypes TouchAnimationType { get; set; }
 
         /// <summary>
-        /// Gets or sets a custom animation to be executed when view is clicked.
+        /// Gets or sets a custom animation to be executed when the view is pressed. It is reverted when the touch ends. When set, it takes precedence over <see cref="TouchAnimationType"/>.
         /// </summary>
         ITouchAnimation TouchAnimation { get; set; }
     }
 
     /// <summary>
-    /// Types of touch events
+    /// Types of touch events.
     /// </summary>
     public enum TouchEventType
     {
-        /// <summary> Pressed </summary>
+        /// <summary>Pressed: The touch started on the view.</summary>
         Pressed,
-        /// <summary> Released </summary>
+        /// <summary>Released: The finger was lifted inside the view without scrolling (a tap).</summary>
         Released,
-        /// <summary> Cancelled </summary>
+        /// <summary>Cancelled: The finger was lifted outside the view, or the system cancelled the touch.</summary>
         Cancelled,
-        /// <summary> Ignored </summary>
+        /// <summary>Ignored: The touch became a scroll, a drag or a multi-touch gesture.</summary>
         Ignored
     }
 }

@@ -1,12 +1,12 @@
 ﻿namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Indicates on which side of content is text
+/// Indicates on which side of the content the text is placed.
 /// </summary>
 public enum TextSide
 {
-    /// <summary>Right</summary>
+    /// <summary>Right: The text is placed on the right of the content.</summary>
     Right, 
-    /// <summary>Left</summary>
+    /// <summary>Left: The text is placed on the left of the content.</summary>
     Left
 }

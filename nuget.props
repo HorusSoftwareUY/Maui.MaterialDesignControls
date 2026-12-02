@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup Condition=" $(MSBuildProjectName.Equals('HorusStudio.Maui.MaterialDesignControls')) ">
     <PackageId>HorusStudio.Maui.MaterialDesignControls</PackageId>
-    <Version>10.0.1</Version>
+    <Version>10.1.0</Version>
     <Authors>Horus Studio and contributors</Authors>
     <Company>Horus Studio</Company>
     <Title>Material Design Controls for .NET MAUI</Title>
@@ -15,7 +15,43 @@
     <PackageTags>dotnet-maui;dotnet;maui;cross-platform;android;ios;macos;maccatalyst;materialdesign;ui</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes>
-- Add independent LabelColor support for NavigationDrawer items
+- [MaterialFloatingButton] Implement ITouchableView: add TouchAnimationType, TouchAnimation and Touch event, with touch feedback (Fade by default)
+- [MaterialFloatingButton] [macOS] Fix the FAB not appearing
+- [MaterialSnackbar] [macOS] Fix icons not appearing
+- [MaterialTimePicker] Fix crash when Format is not a valid TimeSpan format (e.g. "hh:mm tt")
+- [MaterialSwitch] Fix crash when the switch has no text
+- [MaterialSwitch] Fix lost toggles when tapped quickly, and a toggled switch looking off after a scroll started on it
+- [MaterialSlider] [iOS] Fix crash when ThumbBackgroundColor is null and ThumbImageSource is set
+- [MaterialSnackbar] [iOS] Fix crash when Duration is zero or negative (the snackbar stays until dismissed) and dismiss running more than once
+- [MaterialProgressIndicator] [iOS/macOS] Fix crash when closing a window while a circular indicator is spinning
+- [MaterialButton] [iOS] Improve performance and quality of icons, which were resized on every property change
+- [MaterialInputBase] Fix TrailingIconCommandParameter registered with the LeadingIconCommandParameter name
+- [MaterialButton/MaterialCard/MaterialIconButton] Fix NullReferenceException when a color or shadow property is null
+- [MaterialRating/MaterialFloatingButton/MaterialProgressIndicator] Fix missing PropertyChanged notifications, so bindings to their properties work
+- [MaterialFloatingButton] [iOS] Fix floating views left in the window after property changes
+- Fix touch animations getting stuck (semi-transparent or scaled) on quick taps or when a control is disabled while pressed
+- Fix touch release animations resetting a custom Opacity or Scale to 1
+- Fix touchable controls not receiving clicks on macOS after interacting with another touchable control
+- [iOS/macOS] Support apps using the UIKit scene lifecycle (required by the iOS/macOS 27 SDK)
+- [MaterialInputBase] LabelMargin and LabelPadding keep a value you set (it was reset when the type, focus or error state changed)
+- [MaterialInputBase] Filled inputs apply a custom CornerRadius whose bottom corners are 0 (e.g. "8,8,0,0"), which was ignored
+- [MaterialDatePicker] DateSelected and DateSelectedCommand run when the user selects MaximumDate, and no longer when a new MinimumDate moves the date into the range
+- [MaterialChip] Fix the default IconTintColor in the dark theme, which used the light theme color
+- [MaterialTopAppBar/MaterialSegmentedButton/MaterialSlider] Fix bindable properties registered with the wrong owner type
+- [MaterialSnackbar] [iOS/macOS] Fix the corner radius getting smaller each time a MaterialSnackbarConfig is reused
+- [MaterialNavigationDrawerItem] GetHashCode ignores case like Equals, so equal items are found in dictionaries and sets
+- [MaterialInputBase] GetBaseStyles is obsolete and will be removed in a future major version: the inputs no longer use it and take their visual states from their default styles
+- [BEHAVIOR CHANGE] Material handlers no longer modify the global MAUI mappers: standard Entry, Editor, Picker, DatePicker and TimePicker keep their native look
+- [BEHAVIOR CHANGE] A touch is Released only when the finger is lifted inside the control without scrolling; otherwise it is Cancelled or Ignored, and commands don't run
+- [BEHAVIOR CHANGE] [MaterialButton] Command and Clicked run on the native click (also from the keyboard and screen readers), not on Released
+- [BEHAVIOR CHANGE] [MaterialButton/MaterialCard/MaterialIconButton/MaterialViewButton] Released and Clicked are both raised when both have subscribers
+- [BEHAVIOR CHANGE] [MaterialChip] Clicked is raised once (it was raised twice) and the Touch sender is the chip instead of its inner card
+- [BEHAVIOR CHANGE] Touch events and commands no longer wait for the touch animation to start
+- [BEHAVIOR CHANGE] [FadeAnimation/ScaleAnimation/BounceAnimation] The returned Task completes when the animation ends, and the release animation returns to the value before the press (it does nothing without a previous press)
+- [BEHAVIOR CHANGE] [MaterialTimePicker] Format is applied as a DateTime format like the native picker (the default "t" shows e.g. "2:30 PM"); TimeSpan formats with escaped separators (e.g. "hh\:mm") keep working
+- [BEHAVIOR CHANGE] [MaterialTopAppBar] Headline, Description, their colors and margins, LeadingIconCommand and IconTintColor bindings are OneWay instead of OneTime
+- [BEHAVIOR CHANGE] [MaterialSnackbar] Show returns a handle for that snackbar, and disposing it dismisses it (it returned the service, which only disposed the first snackbar)
+- [BEHAVIOR CHANGE] [MaterialSnackbar] [iOS] OnDismissed is also invoked when the snackbar is shown with ShowAsync, as on Android
     </PackageReleaseNotes>
     <PackageOutputPath>$(MSBuildThisFileDirectory)Artifacts</PackageOutputPath>
     <EscapedCurrentDirectory>$([System.Text.RegularExpressions.Regex]::Escape('$(MSBuildThisFileDirectory)'))</EscapedCurrentDirectory>

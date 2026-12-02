@@ -1,7 +1,7 @@
 ﻿namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// This class is a custom control that helps map some new CheckBox properties
+/// This class is a custom control that helps map some new CheckBox properties.
 /// </summary>
 internal class CustomCheckBox : CheckBox
 {
@@ -17,10 +17,10 @@ internal class CustomCheckBox : CheckBox
     #region Properties
 
     /// <summary>
-    /// Gets or sets <see cref="Color">color</see> for the tick of checkbox.
+    /// Gets or sets the <see cref="Color">color</see> of the checkbox tick.
     /// This is a bindable property.
     /// </summary>
-    /// <remarks>Only is supported on iOS</remarks>
+    /// <remarks>Only supported on iOS and Mac Catalyst.</remarks>
     public Color TickColor
     {
         get => (Color)GetValue(TickColorProperty);

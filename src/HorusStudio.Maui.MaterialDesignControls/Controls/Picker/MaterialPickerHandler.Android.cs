@@ -10,6 +10,9 @@ public partial class MaterialPickerHandler
 {
     private Android.Views.Window.ICallback _windowCallback;
     
+    /// <summary>
+    /// Removes the native background, border tint and padding of the platform view.
+    /// </summary>
     public static void MapBorder(IPickerHandler handler, IPicker picker)
     {
         handler.PlatformView.Background = null;
@@ -18,6 +21,9 @@ public partial class MaterialPickerHandler
         handler.PlatformView.SetPadding(0, 0, 0, 0);
     }
 
+    /// <summary>
+    /// Applies the horizontal text alignment of the inner control to the platform view.
+    /// </summary>
     public new static void MapHorizontalTextAlignment(IPickerHandler handler, IPicker picker)
     {
         if (picker is CustomPicker customPicker)

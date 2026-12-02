@@ -1,7 +1,7 @@
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// MaterialIcon define default icons used by the library
+/// MaterialIcon defines the default icons used by the library.
 /// </summary>
 public static class MaterialIcon
 {
@@ -9,18 +9,30 @@ public static class MaterialIcon
     private const string DefaultDatePickerIcon = "mdc_ic_datepicker.png";
     private const string DefaultPickerIcon = "mdc_ic_picker.png";
     private const string DefaultTimePickerIcon = "mdc_ic_timepicker.png";
-    
-    private static ImageSource GetResource(string resourceName) => ImageSource.FromResource($"{typeof(MaterialIcon).Namespace}.Images.{resourceName}"); 
-    
-    /// <default><see href="https://fonts.google.com/icons?selected=Material+Icons+Outlined:error"/></default>
-    public static ImageSource Picker { get; set; } = GetResource(DefaultPickerIcon);
-    
+
+    private static ImageSource GetResource(string resourceName) => ImageSource.FromResource($"{typeof(MaterialIcon).Namespace}.Images.{resourceName}");
+
+    /// <summary>
+    /// Gets or sets the default trailing icon of <see cref="MaterialPicker"/>.
+    /// </summary>
     /// <default><see href="https://fonts.google.com/icons?selected=Material+Icons+Outlined:expand_more"/></default>
+    public static ImageSource Picker { get; set; } = GetResource(DefaultPickerIcon);
+
+    /// <summary>
+    /// Gets or sets the default icon shown by input controls when they have an error.
+    /// </summary>
+    /// <default><see href="https://fonts.google.com/icons?selected=Material+Icons+Outlined:error"/></default>
     public static ImageSource Error { get; set; } = GetResource(DefaultErrorIcon);
-    
+
+    /// <summary>
+    /// Gets or sets the default trailing icon of <see cref="MaterialDatePicker"/>.
+    /// </summary>
     /// <default><see href="https://fonts.google.com/icons?selected=Material+Icons+Outlined:calendar_today"/></default>
     public static ImageSource DatePicker { get; set; } = GetResource(DefaultDatePickerIcon);
     
+    /// <summary>
+    /// Gets or sets the default trailing icon of <see cref="MaterialTimePicker"/>.
+    /// </summary>
     /// <default><see href="https://fonts.google.com/icons?selected=Material+Icons+Outlined:schedule"/></default>
     public static ImageSource TimePicker { get; set; } = GetResource(DefaultTimePickerIcon);
 

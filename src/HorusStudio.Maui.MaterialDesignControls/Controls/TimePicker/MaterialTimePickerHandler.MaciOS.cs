@@ -9,6 +9,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 public partial class MaterialTimePickerHandler
 {
 #if IOS
+    /// <inheritdoc />
     protected override void ConnectHandler(MauiTimePicker platformView)
     {
         base.ConnectHandler(platformView);
@@ -16,6 +17,7 @@ public partial class MaterialTimePickerHandler
         platformView.EditingDidEnd += OnEditingDidEnd;
     }
 
+    /// <inheritdoc />
     protected override void DisconnectHandler(MauiTimePicker platformView)
     {
         base.DisconnectHandler(platformView);
@@ -24,6 +26,9 @@ public partial class MaterialTimePickerHandler
     }
 #endif
 
+    /// <summary>
+    /// Removes the native background and border of the platform view.
+    /// </summary>
     public static void MapBorder(ITimePickerHandler handler, ITimePicker timePicker)
     {
         handler.PlatformView.BackgroundColor = UIKit.UIColor.Clear;
@@ -50,6 +55,9 @@ public partial class MaterialTimePickerHandler
         return timePicker is CustomTimePicker && handler is UITextField && UIDevice.CurrentDevice.CheckSystemVersion(13, 2);
     }
 
+    /// <summary>
+    /// Applies the horizontal text alignment of the inner control to the platform view. Only has an effect on iOS.
+    /// </summary>
     public static void MapHorizontalTextAlignment(ITimePickerHandler handler, ITimePicker timePicker)
     {
 #if IOS
@@ -62,6 +70,9 @@ public partial class MaterialTimePickerHandler
 #endif
     }
 
+    /// <summary>
+    /// Gives or removes focus on the platform view to match <c>IsFocused</c> of the virtual view.
+    /// </summary>
     public static void MapIsFocused(ITimePickerHandler handler, ITimePicker timePicker)
     {
         if (handler.PlatformView.Focused == timePicker.IsFocused) return;
@@ -81,6 +92,9 @@ public partial class MaterialTimePickerHandler
         this.VirtualView.IsFocused = true;
     }
 
+    /// <summary>
+    /// Sets <c>IsFocused</c> of the virtual view to <see langword="false"/> when editing ends on the native control.
+    /// </summary>
     public void OnEditingDidEnd(object sender, EventArgs e)
     {
         this.VirtualView.IsFocused = false;

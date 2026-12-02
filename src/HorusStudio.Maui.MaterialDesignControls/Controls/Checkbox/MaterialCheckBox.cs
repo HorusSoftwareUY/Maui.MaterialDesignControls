@@ -5,7 +5,7 @@ using HorusStudio.Maui.MaterialDesignControls.Converters;
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Checkboxes let users select one or more items from a list, or turn an item on or off and follow Material Design Guidelines. <see href="https://m3.material.io/components/checkbox/overview">See more</see>.
+/// Checkboxes let users select one or more items from a list, or turn an item on or off, and follow Material Design Guidelines. <see href="https://m3.material.io/components/checkbox/overview">See more</see>.
 /// </summary>
 /// <example>
 ///
@@ -27,16 +27,15 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// <code>
 /// var checkBox = new MaterialCheckBox()
 /// {
-///     Text = "Checkbox 1"
+///     Text = "Checkbox 1",
 ///     TextSide = TextSide.Left,
-///     CheckedChangedCommand = viewModel.CheckChangedCommand
+///     CheckedChangedCommand = viewModel.CheckedChangedCommand
 /// };
 ///</code>
 ///
-/// </example>
-///
 /// [See more example](../../samples/HorusStudio.Maui.MaterialDesignControls.Sample/Pages/CheckboxPage.xaml)
-/// 
+///
+/// </example>
 /// <todoList>
 /// * [iOS] FontAttributes doesn't work.
 /// * The Selected property in Appium is not supported when using the AutomationId of this control, just like with the native MAUI control.
@@ -194,10 +193,10 @@ public class MaterialCheckBox : ContentView, ITouchableView
     public CheckBox InternalCheckBox => _checkbox;
 
     /// <summary>
-    /// Gets the Content of checkbox.
+    /// Gets the content of the checkbox.
     /// This is a bindable property.
     /// </summary>
-    /// <remarks>We disabled the set for this property because doesn't have sense set the content because we are setting with the checkbox and label.</remarks>
+    /// <remarks>This property is read-only because the content is built internally from the checkbox and its label. Use <see cref="Text">Text</see> instead.</remarks>
     public new string Content => (string)GetValue(ContentProperty);
 
     /// <summary>
@@ -233,7 +232,7 @@ public class MaterialCheckBox : ContentView, ITouchableView
     /// <default>
     /// Theme: Light: <see cref="MaterialLightTheme.OnPrimary">MaterialLightTheme.OnPrimary</see> - Dark: <see cref="MaterialDarkTheme.OnPrimary">MaterialDarkTheme.OnPrimary</see>
     /// </default>
-    /// <remarks>Only is supported on iOS.</remarks>
+    /// <remarks>Only supported on iOS and Mac Catalyst.</remarks>
     public Color TickColor
     {
         get => (Color)GetValue(TickColorProperty);
@@ -254,7 +253,7 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets if the checkbox is checked.
+    /// Gets or sets whether the checkbox is checked.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -267,11 +266,11 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets if the checkbox is enabled.
+    /// Gets or sets whether the checkbox is enabled.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="false" />
+    /// <see langword="true">True</see>
     /// </default>
     public new bool IsEnabled
     {
@@ -293,8 +292,12 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets the spacing between characters of the label. This is a bindable property.
+    /// Gets or sets the spacing between characters of the label.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialFontTracking.BodyLarge">MaterialFontTracking.BodyLarge</see>
+    /// </default>
     public double CharacterSpacing
     {
         get => (double)GetValue(CharacterSpacingProperty);
@@ -302,8 +305,12 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets the text style of the label. This is a bindable property.
+    /// Gets or sets the text style of the label.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="FontAttributes.None">FontAttributes.None</see>
+    /// </default>
     public FontAttributes FontAttributes
     {
         get => (FontAttributes)GetValue(FontAttributesProperty);
@@ -311,7 +318,8 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Defines whether an app's UI reflects text scaling preferences set in the operating system.
+    /// Gets or sets whether the label reflects the text scaling preferences set in the operating system.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="true">True</see>
@@ -323,10 +331,11 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Defines the font size of the label. This is a bindable property.
+    /// Gets or sets the font size of the label.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see>
+    /// <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see> / Tablet: 19 - Phone: 16
     /// </default>
     public double FontSize
     {
@@ -335,8 +344,12 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Defines the casing of the label. This is a bindable property.
+    /// Gets or sets the casing of the label.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="TextTransform.Default">TextTransform.Default</see>
+    /// </default>
     public TextTransform TextTransform
     {
         get => (TextTransform)GetValue(TextTransformProperty);
@@ -344,10 +357,11 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Defines the location of the label. This is a bindable property.
+    /// Gets or sets the side of the checkbox where the label is displayed.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="TextSide.Left">TextSide.Left</see>
+    /// <see cref="TextSide.Right">TextSide.Right</see>
     /// </default>
     public TextSide TextSide
     {
@@ -356,7 +370,8 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets an animation to be executed when checkbox is clicked. This is a bindable property.
+    /// Gets or sets an animation to be executed when the checkbox is touched.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see>
@@ -368,7 +383,8 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets a custom animation to be executed when checkbox is clicked. This is a bindable property.
+    /// Gets or sets a custom animation to be executed when the checkbox is touched.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="null">Null</see>
@@ -380,12 +396,16 @@ public class MaterialCheckBox : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets the command to invoke when the checkbox changes its status. This is a bindable property.
+    /// Gets or sets the command to invoke when the <see cref="IsChecked">IsChecked</see> value changes.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
     /// <remarks>
     /// This property is used to associate a command with an instance of a checkbox.
     /// This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.
-    /// <see cref="VisualElement.IsEnabled">VisualElement.IsEnabled</see> is controlled by the <see cref="Command.CanExecute(object)">Command.CanExecute(object)</see> if set.
+    /// The command runs whenever <see cref="IsChecked">IsChecked</see> changes, including when it is set in code, and only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>.
     /// The command parameter is of type <see cref="bool">bool</see> and corresponds to the value of the <see cref="IsChecked">IsChecked</see> property.
     /// </remarks>
     public ICommand CheckedChangedCommand
@@ -396,12 +416,13 @@ public class MaterialCheckBox : ContentView, ITouchableView
     
     /// <summary>
     /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// This is a bindable property.
     /// </summary>
     /// <remarks>
     /// This value may only be set once on an element.
-    /// 
+    ///
     /// When set on this control, the <see cref="AutomationId">AutomationId</see> is also used as a base identifier for its internal elements:
-    /// - The <see cref="CheckBox">CheckBox</see> control uses the same <see cref="AutomationId">AutomationId</see> value.
+    /// - The internal <see cref="CheckBox">CheckBox</see> control uses the same <see cref="AutomationId">AutomationId</see> value.
     /// - The checkbox's text label uses the identifier "{AutomationId}_Text".
     /// 
     /// This convention allows automated tests and accessibility tools to consistently locate all subelements of the control.
@@ -416,6 +437,9 @@ public class MaterialCheckBox : ContentView, ITouchableView
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialCheckBox">MaterialCheckBox</see> class.
+    /// </summary>
     public MaterialCheckBox()
     {
         _mainLayout = new()
@@ -500,10 +524,14 @@ public class MaterialCheckBox : ContentView, ITouchableView
 
     #region ITouchable
 
-    public async void OnTouch(TouchEventType gestureType)
+    /// <inheritdoc />
+    public void OnTouch(TouchEventType gestureType)
     {
+        // Animate before the IsEnabled check: a control disabled while pressed must still come back from the
+        // press animation. The manager skips the press animation when disabled, and a release without a press
+        // does nothing.
+        TouchAnimationManager.Animate(this, gestureType);
         if (!IsEnabled) return;
-        await TouchAnimationManager.AnimateAsync(this, gestureType);
 
         Touch?.Invoke(this, new TouchEventArgs(gestureType));
 
@@ -518,12 +546,12 @@ public class MaterialCheckBox : ContentView, ITouchableView
     #region Events
 
     /// <summary>
-    /// Occurs when the checkbox is checked / unchecked
+    /// Occurs when the <see cref="IsChecked">IsChecked</see> value changes, including when it is set in code.
     /// </summary>
     public event EventHandler<CheckedChangedEventArgs>? CheckedChanged;
 
     /// <summary>
-    /// Occurs when the checkbox is touched.
+    /// Occurs when the checkbox is touched, while it is enabled.
     /// </summary>
     public event EventHandler<TouchEventArgs>? Touch;
 
@@ -593,6 +621,7 @@ public class MaterialCheckBox : ContentView, ITouchableView
         }
     }
 
+    /// <inheritdoc />
     protected override void ChangeVisualState()
     {
         if (!IsEnabled)
@@ -622,8 +651,13 @@ public class MaterialCheckBox : ContentView, ITouchableView
     #endregion Styles
 }
 
+/// <summary>
+/// Defines the visual state names used by <see cref="MaterialCheckBox">MaterialCheckBox</see>.
+/// </summary>
 public class CheckboxCommonStates : VisualStateManager.CommonStates
 {
+    /// <summary>The checkbox is enabled and checked.</summary>
     public const string Checked = "Checked";
+    /// <summary>The checkbox is enabled and unchecked.</summary>
     public const string Unchecked = "Unchecked";
 }

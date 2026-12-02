@@ -8,14 +8,17 @@ namespace HorusStudio.Maui.MaterialDesignControls.Behaviors;
 public partial class IconTintColorBehavior : PlatformBehavior<View>
 {
     /// <summary>
-    /// Attached Bindable Property for the <see cref="TintColor">TintColor</see> property.
+    /// The backing store for the <see cref="TintColor">TintColor</see> bindable property.
     /// </summary>
     public static readonly BindableProperty TintColorProperty =
         BindableProperty.Create(nameof(TintColor), typeof(Color), typeof(IconTintColorBehavior), default);
 
     /// <summary>
-    /// Property that represents the <see cref="Color">color</see> that Icon will be tinted.
+    /// Gets or sets the <see cref="Color">color</see> used to tint the icon.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
     public Color? TintColor
     {
         get => (Color?)GetValue(TintColorProperty);
@@ -23,13 +26,13 @@ public partial class IconTintColorBehavior : PlatformBehavior<View>
     }
 
     /// <summary>
-    /// Attached Bindable Property for the <see cref="IsEnabled">IsEnabled</see> property.
+    /// The backing store for the <see cref="IsEnabled">IsEnabled</see> bindable property.
     /// </summary>
     public static readonly BindableProperty IsEnabledProperty =
         BindableProperty.Create(nameof(IsEnabled), typeof(bool), typeof(IconTintColorBehavior), true);
 
     /// <summary>
-    /// Property that represents if the Icon will be tinted with the <see cref="TintColor">TintColor</see>.
+    /// Gets or sets whether the icon is tinted with <see cref="TintColor">TintColor</see>.
     /// </summary>
     /// <default>
     /// <see langword="true">True</see>

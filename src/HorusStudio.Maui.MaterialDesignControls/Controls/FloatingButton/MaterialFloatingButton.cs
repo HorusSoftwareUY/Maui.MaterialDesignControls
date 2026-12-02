@@ -4,30 +4,36 @@ using HorusStudio.Maui.MaterialDesignControls.Utils;
 
 namespace HorusStudio.Maui.MaterialDesignControls;
 
+/// <summary>
+/// Defines <see cref="MaterialFloatingButton">MaterialFloatingButton</see> types.
+/// </summary>
 public enum MaterialFloatingButtonType
 {
-    /// <summary>Use a FAB to represent the screen’s primary action</summary>
+    /// <summary>Default FAB, used to represent the screen’s primary action.</summary>
     FAB,
-    /// <summary>A small FAB is used for a secondary, supporting action, or in place of a default FAB in compact window sizes</summary>
+    /// <summary>Small FAB, used for a secondary, supporting action, or in place of a default FAB in compact window sizes.</summary>
     Small,
-    /// <summary>A large FAB is useful when the layout calls for a clear and prominent primary action, and where a larger footprint would help the user engage</summary>
+    /// <summary>Large FAB, useful when the layout calls for a clear and prominent primary action, and where a larger footprint would help the user engage.</summary>
     Large
 }
 
+/// <summary>
+/// Defines the screen corner where a <see cref="MaterialFloatingButton">MaterialFloatingButton</see> is placed.
+/// </summary>
 public enum MaterialFloatingButtonPosition
 {
-    /// <summary>Top left</summary>
+    /// <summary>Top left corner.</summary>
     TopLeft,
-    /// <summary>Top right</summary>
+    /// <summary>Top right corner.</summary>
     TopRight,
-    /// <summary>Bottom left</summary>
+    /// <summary>Bottom left corner.</summary>
     BottomLeft,
-    /// <summary>Bottom right</summary>
+    /// <summary>Bottom right corner.</summary>
     BottomRight
 }
 
 /// <summary>
-/// Floating action buttons (FABs) help people take primary actions and follow Material Design Guidelines. <see href="https://m3.material.io/components/floating-action-button/overview">See more.</see>
+/// Floating action buttons (FABs) help people take primary actions and follow Material Design Guidelines. <see href="https://m3.material.io/components/floating-action-button/overview">See more</see>.
 /// </summary>
 /// <example>
 ///
@@ -47,7 +53,7 @@ public enum MaterialFloatingButtonPosition
 /// 
 /// <h3>C# sample</h3>
 /// <code>
-/// var MaterialFloatingButton = new MaterialFloatingButton()
+/// var floatingButton = new MaterialFloatingButton()
 /// {
 ///     Icon = "IconButton",
 ///     Command = ActionCommand
@@ -55,13 +61,12 @@ public enum MaterialFloatingButtonPosition
 ///</code>
 ///
 /// [See more example](../../samples/HorusStudio.Maui.MaterialDesignControls.Sample/Pages/FloatingButtonPage.xaml)
-/// 
+///
 /// </example>
 /// <todoList>
-/// * [Android] Only one Floating Button visible per Page
-/// * [macOS] Does not appear due to a rendering issue with its icon
+/// * [Android] Only one floating button can be visible per page.
 /// </todoList>
-public class MaterialFloatingButton : ContentView
+public class MaterialFloatingButton : ContentView, ITouchableView
 {
     #region Attributes
 
@@ -74,6 +79,7 @@ public class MaterialFloatingButton : ContentView
     private const double DefaultCornerRadius = 16;
     private static readonly Thickness DefaultMargin = new(16);
     private static readonly Thickness DefaultPadding = new(16);
+    private static readonly BindableProperty.CreateDefaultValueDelegate DefaultTouchAnimationType = _ => MaterialAnimation.TouchAnimationType;
 
     private FloatingButtonImplementation? _floatingButtonImplementation;
     private Page? _parentPage;
@@ -173,6 +179,16 @@ public class MaterialFloatingButton : ContentView
     /// The backing store for the <see cref="AutomationId">AutomationId</see> bindable property.
     /// </summary>
     public new static readonly BindableProperty AutomationIdProperty = BindableProperty.Create(nameof(AutomationId), typeof(string), typeof(MaterialFloatingButton), null);
+
+    /// <summary>
+    /// The backing store for the <see cref="TouchAnimationType">TouchAnimationType</see> bindable property.
+    /// </summary>
+    public static readonly BindableProperty TouchAnimationTypeProperty = BindableProperty.Create(nameof(TouchAnimationType), typeof(TouchAnimationTypes), typeof(MaterialFloatingButton), defaultValueCreator: DefaultTouchAnimationType);
+
+    /// <summary>
+    /// The backing store for the <see cref="TouchAnimation">TouchAnimation</see> bindable property.
+    /// </summary>
+    public static readonly BindableProperty TouchAnimationProperty = BindableProperty.Create(nameof(TouchAnimation), typeof(ITouchAnimation), typeof(MaterialFloatingButton));
     
     #endregion
 
@@ -181,20 +197,24 @@ public class MaterialFloatingButton : ContentView
     private bool Initialized => _parentPage != null;
     
     /// <summary>
-    /// Gets or sets Type button
+    /// Gets or sets the floating button <see cref="MaterialFloatingButtonType">type</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="MaterialFloatingButtonType.FAB">MaterialFloatingButtonType.FAB</see>
     /// </default>
+    /// <remarks>
+    /// Changing the type sets <see cref="IconSize">IconSize</see>, <see cref="CornerRadius">CornerRadius</see> and <see cref="Padding">Padding</see> to the values of that type:
+    /// FAB: 24, 16 and 16; Small: 24, 12 and 8; Large: 36, 28 and 30.
+    /// </remarks>
     public MaterialFloatingButtonType Type
     {
         get => (MaterialFloatingButtonType)GetValue(TypeProperty);
         set => SetValue(TypeProperty, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets Position button
+    /// Gets or sets the screen corner where the floating button is placed.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -207,11 +227,11 @@ public class MaterialFloatingButton : ContentView
     }
     
     /// <summary>
-    /// Gets or sets background color floating button
+    /// Gets or sets the background <see cref="Color">color</see> of the floating button.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Theme: Light = <see cref="MaterialLightTheme.PrimaryContainer">MaterialLightTheme.PrimaryContainer</see> - Dark = <see cref="MaterialDarkTheme.PrimaryContainer">MaterialDarkTheme.PrimaryContainer</see>
+    /// Light: <see cref="MaterialLightTheme.PrimaryContainer">MaterialLightTheme.PrimaryContainer</see> - Dark: <see cref="MaterialDarkTheme.PrimaryContainer">MaterialDarkTheme.PrimaryContainer</see>
     /// </default>
     public new Color BackgroundColor
     {
@@ -220,11 +240,11 @@ public class MaterialFloatingButton : ContentView
     }
     
     /// <summary>
-    /// Gets or sets icon color in floating button
+    /// Gets or sets the <see cref="Color">color</see> of the floating button icon.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Theme: Light = <see cref="MaterialLightTheme.OnPrimaryContainer">MaterialLightTheme.OnPrimaryContainer</see> - Dark = <see cref="MaterialDarkTheme.OnPrimaryContainer">MaterialDarkTheme.OnPrimaryContainer</see>
+    /// Light: <see cref="MaterialLightTheme.OnPrimaryContainer">MaterialLightTheme.OnPrimaryContainer</see> - Dark: <see cref="MaterialDarkTheme.OnPrimaryContainer">MaterialDarkTheme.OnPrimaryContainer</see>
     /// </default>
     public Color IconColor
     {
@@ -233,53 +253,57 @@ public class MaterialFloatingButton : ContentView
     }
     
     /// <summary>
-    /// Gets or sets icon in floating button
+    /// Gets or sets the icon of the floating button.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// An empty <see cref="ImageSource">ImageSource</see> (no icon)
     /// </default>
     public ImageSource Icon
     {
         get => (ImageSource)GetValue(IconProperty);
         set => SetValue(IconProperty, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets desired icon size for the element.
+    /// Gets or sets the size of the floating button icon.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// 24
     /// </default>
+    /// <remarks>Changing <see cref="Type">Type</see> sets this property to the size of that type.</remarks>
     public double IconSize
     {
         get => (double)GetValue(IconSizeProperty);
         set => SetValue(IconSizeProperty, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets corners in floating button
+    /// Gets or sets the corner radius of the floating button.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// 16
     /// </default>
+    /// <remarks>Changing <see cref="Type">Type</see> sets this property to the corner radius of that type.</remarks>
     public double CornerRadius
     {
         get => (double)GetValue(CornerRadiusProperty);
         set => SetValue(CornerRadiusProperty, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets command when press floating button
+    /// Gets or sets the command to invoke when the floating button is tapped.
+    /// The command runs only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>; it doesn't change <see cref="VisualElement.IsEnabled">IsEnabled</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
-    /// <remarks>This property is used to associate a command with an instance of FAB. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.
-    /// <para><see cref="VisualElement.IsEnabled">VisualElement.IsEnabled</see> is controlled by the <see cref="Command.CanExecute(object)">Command.CanExecute(object)</see> if set.</para>
+    /// <remarks>
+    /// The command runs on the native tap, so it's also triggered by accessibility actions (TalkBack, VoiceOver).
+    /// <para>This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.</para>
     /// </remarks>
     public ICommand Command
     {
@@ -293,7 +317,7 @@ public class MaterialFloatingButton : ContentView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
     public object CommandParameter
     {
@@ -309,7 +333,7 @@ public class MaterialFloatingButton : ContentView
     /// -1
     /// </default>
     /// <remarks>
-    /// <para>which means the value is unset; the effective minimum height will be zero.</para>
+    /// <para>The default value of -1 means the value is unset; the effective minimum height will be zero.</para>
     /// <para><see cref="HeightRequest">HeightRequest</see> does not immediately change the Bounds of an element; setting the <see cref="HeightRequest">HeightRequest</see> will change the resulting height of the element during the next layout pass.</para>
     /// </remarks>
     public new double HeightRequest
@@ -317,7 +341,7 @@ public class MaterialFloatingButton : ContentView
         get => (double)GetValue(HeightRequestProperty);
         set => SetValue(HeightRequestProperty, value);
     }
-    
+
     /// <summary>
     /// Gets or sets the desired width override of this element.
     /// This is a bindable property.
@@ -326,7 +350,7 @@ public class MaterialFloatingButton : ContentView
     /// -1
     /// </default>
     /// <remarks>
-    /// <para>which means the value is unset; the effective minimum width will be zero.</para>
+    /// <para>The default value of -1 means the value is unset; the effective minimum width will be zero.</para>
     /// <para><see cref="WidthRequest">WidthRequest</see> does not immediately change the Bounds of an element; setting the <see cref="WidthRequest">WidthRequest</see> will change the resulting width of the element during the next layout pass.</para>
     /// </remarks>
     public new double WidthRequest
@@ -334,29 +358,65 @@ public class MaterialFloatingButton : ContentView
         get => (double)GetValue(WidthRequestProperty);
         set => SetValue(WidthRequestProperty, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets the desired margin override of this element.
+    /// Gets or sets the margin between the floating button and the edges of the screen.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="Thickness">Thickness(16)</see>
+    /// </default>
     public new Thickness Margin
     {
         get => (Thickness)GetValue(MarginProperty);
         set => SetValue(MarginProperty, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets the desired padding override of this element.
+    /// Gets or sets the padding between the floating button border and its icon.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="Thickness">Thickness(16)</see>
+    /// </default>
+    /// <remarks>Changing <see cref="Type">Type</see> sets this property to the padding of that type.</remarks>
     public new Thickness Padding
     {
         get => (Thickness)GetValue(PaddingProperty);
         set => SetValue(PaddingProperty, value);
     }
-    
+
+    /// <summary>
+    /// Gets or sets the animation to be executed when the floating button is touched.
+    /// The animation runs when the floating button is pressed and reverts when it's released.
+    /// This is a bindable property.
+    /// </summary>
+    /// <default>
+    /// <see cref="MaterialAnimation.TouchAnimationType">MaterialAnimation.TouchAnimationType</see> (<see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see> unless configured)
+    /// </default>
+    public TouchAnimationTypes TouchAnimationType
+    {
+        get => (TouchAnimationTypes)GetValue(TouchAnimationTypeProperty);
+        set => SetValue(TouchAnimationTypeProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets a custom animation to be executed when the floating button is touched.
+    /// When set, it overrides <see cref="TouchAnimationType">TouchAnimationType</see>.
+    /// This is a bindable property.
+    /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
+    public ITouchAnimation TouchAnimation
+    {
+        get => (ITouchAnimation)GetValue(TouchAnimationProperty);
+        set => SetValue(TouchAnimationProperty, value);
+    }
+
     /// <summary>
     /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// This is a bindable property.
     /// </summary>
     /// <remarks>
     /// This value may only be set once on an element.
@@ -373,6 +433,9 @@ public class MaterialFloatingButton : ContentView
 
     #endregion
 
+    /// <summary>
+    /// Unsubscribes from the Appearing and Disappearing events of the parent page.
+    /// </summary>
     ~MaterialFloatingButton()
     {
         if (_parentPage is null) return;
@@ -381,12 +444,62 @@ public class MaterialFloatingButton : ContentView
         _parentPage.Disappearing -= Disappearing;
     }
 
+    #region Events
+
+    /// <summary>
+    /// Occurs when the floating button is touched: pressed, released, cancelled or ignored.
+    /// </summary>
+    public event EventHandler<TouchEventArgs>? Touch;
+
+    #endregion
+
+    #region ITouchableView
+
+    /// <summary>
+    /// Runs the touch animation and raises <see cref="Touch">Touch</see>.
+    /// <see cref="Command">Command</see> doesn't run from here: it runs on the native tap, which accessibility services (TalkBack, VoiceOver) also trigger.
+    /// </summary>
+    /// <param name="gestureType">The type of touch event.</param>
+    public void OnTouch(TouchEventType gestureType)
+    {
+        Logger.Debug($"Gesture: {gestureType}");
+
+        // Animate before the IsEnabled check: a control disabled while pressed must still come back from the
+        // press animation. The manager skips the press animation when disabled, and a release without a press
+        // does nothing.
+        TouchAnimationManager.Animate(this, gestureType);
+        if (!IsEnabled) return;
+
+        Touch?.Invoke(this, new TouchEventArgs(gestureType));
+    }
+
+    internal void OnClicked()
+    {
+        if (IsEnabled && (Command?.CanExecute(CommandParameter) ?? false))
+        {
+            Command.Execute(CommandParameter);
+        }
+    }
+
+    #endregion
+
     #region Methods
-    
+
+    /// <inheritdoc />
     protected override void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
+        // Always notify first: bindings, triggers and the handler rely on PropertyChanged.
+        base.OnPropertyChanged(propertyName);
+
         switch (propertyName)
         {
+            case nameof(Opacity):
+            case nameof(Scale):
+                // Touch animations run on this element (FadeTo/ScaleTo), but what is on screen is the native
+                // floating view: mirror them there instead of rebuilding it on every frame.
+                _floatingButtonImplementation?.ApplyTouchFeedback(Opacity, Scale);
+                break;
+
             case nameof(IsVisible):
                 Logger.Debug($"Change visibility to '{IsVisible}'");
                 if (IsVisible) Show();
@@ -438,10 +551,6 @@ public class MaterialFloatingButton : ContentView
                 _parentPage.Disappearing += Disappearing;
                 
                 UpdateLayout();
-                break;
-            
-            default:
-                base.OnPropertyChanged(propertyName);
                 break;
         }
     }

@@ -7,43 +7,38 @@ using UIKit;
 
 namespace HorusStudio.Maui.MaterialDesignControls;
 
-class MaterialSnackbar : IMaterialSnackbar, IDisposable
+class MaterialSnackbar : IMaterialSnackbar
 {
-    private bool _isDisposed;
-    
-#if ANDROID
-    private MaterialSnackbarBuilder? _snackbar;
-#elif IOS || MACCATALYST
-    private MaterialSnackbarBuilder? _snackbar;
-#endif
-    
-    ~MaterialSnackbar() => Dispose(false);
-    
+    // The service is a singleton: each Show returns its own handle, so disposing it dismisses that snackbar only.
+    // It used to return the service itself, which disposed the current snackbar once and then did nothing.
+
     public IDisposable Show(MaterialSnackbarConfig config)
     {
+        var handle = new SnackbarHandle();
 #if ANDROID
         var activity = Platform.CurrentActivity!;
         activity.SafeRunOnUiThread(() =>
         {
-            _snackbar = new MaterialSnackbarBuilder(activity, config);
-            _snackbar.Show();
+            var snackbar = new MaterialSnackbarBuilder(activity, config);
+            if (handle.Attach(snackbar)) snackbar.Show();
+            else snackbar.Dismiss();
         });
-        
 #elif IOS || MACCATALYST
         var app = UIApplication.SharedApplication;
         app.SafeInvokeOnMainThread(() =>
         {
-            _snackbar = new MaterialSnackbarBuilder(config);
-            _snackbar.Show();
+            var snackbar = new MaterialSnackbarBuilder(config);
+            if (handle.Attach(snackbar)) snackbar.Show();
+            else snackbar.Dismiss();
         });
 #endif
-        return this;
+        return handle;
     }
 
-    public IDisposable Show(string message, 
-        TimeSpan? duration = null, 
-        MaterialSnackbarConfig.ActionConfig? action = null, 
-        MaterialSnackbarConfig.IconConfig? leadingIcon = null, 
+    public IDisposable Show(string message,
+        TimeSpan? duration = null,
+        MaterialSnackbarConfig.ActionConfig? action = null,
+        MaterialSnackbarConfig.IconConfig? leadingIcon = null,
         MaterialSnackbarConfig.IconConfig? trailingIcon = null)
         => Show(new MaterialSnackbarConfig(message)
         {
@@ -53,11 +48,11 @@ class MaterialSnackbar : IMaterialSnackbar, IDisposable
             Action = action
         });
 
-    public Task ShowAsync(string message, 
-        TimeSpan? duration = null, 
-        MaterialSnackbarConfig.ActionConfig? action = null, 
-        MaterialSnackbarConfig.IconConfig? leadingIcon = null, 
-        MaterialSnackbarConfig.IconConfig? trailingIcon = null, 
+    public Task ShowAsync(string message,
+        TimeSpan? duration = null,
+        MaterialSnackbarConfig.ActionConfig? action = null,
+        MaterialSnackbarConfig.IconConfig? leadingIcon = null,
+        MaterialSnackbarConfig.IconConfig? trailingIcon = null,
         CancellationToken cancellationToken = default)
         => ShowAsync(new MaterialSnackbarConfig(message)
         {
@@ -69,43 +64,70 @@ class MaterialSnackbar : IMaterialSnackbar, IDisposable
 
     public async Task ShowAsync(MaterialSnackbarConfig config, CancellationToken cancellationToken = default)
     {
-        await using (cancellationToken.Register(() => _snackbar?.Dismiss()))
+        // Cancelling dismisses this snackbar, not whichever one the service showed last.
+        using var handle = new SnackbarHandle();
+        await using (cancellationToken.Register(handle.Dispose))
         {
 #if ANDROID
             var activity = Platform.CurrentActivity!;
             await activity.SafeRunOnUiThreadAsync(() =>
             {
-                _snackbar = new MaterialSnackbarBuilder(activity, config);
-                return _snackbar.ShowAsync();
+                var snackbar = new MaterialSnackbarBuilder(activity, config);
+                if (handle.Attach(snackbar)) return snackbar.ShowAsync();
+
+                snackbar.Dismiss();
+                return Task.CompletedTask;
             });
 #elif IOS || MACCATALYST
             var app = UIApplication.SharedApplication;
             await app.SafeInvokeOnMainThreadAsync(() =>
             {
-                _snackbar = new MaterialSnackbarBuilder(config);
-                return _snackbar.ShowAsync();
+                var snackbar = new MaterialSnackbarBuilder(config);
+                if (handle.Attach(snackbar)) return snackbar.ShowAsync();
+
+                snackbar.Dismiss();
+                return Task.CompletedTask;
             });
 #endif
         }
     }
-    
-    public void Dispose()
-    {
-        Dispose(disposing: true);
-        GC.SuppressFinalize(this);
-    }
 
-    private void Dispose(bool disposing)
+    private sealed class SnackbarHandle : IDisposable
     {
-        if (_isDisposed) return;
-        if (disposing)
+        private readonly object _lock = new();
+        private MaterialSnackbarBuilder? _snackbar;
+        private bool _isDisposed;
+
+        /// <summary>
+        /// Links the snackbar built on the UI thread to this handle.
+        /// </summary>
+        /// <returns>False when the handle was disposed before the snackbar was built: it must be dismissed instead of shown.</returns>
+        public bool Attach(MaterialSnackbarBuilder snackbar)
         {
-#if ANDROID
-            _snackbar?.Dispose();
-#elif IOS || MACCATALYST
-            _snackbar?.Dispose();
-#endif
+            lock (_lock)
+            {
+                if (_isDisposed) return false;
+                _snackbar = snackbar;
+            }
+            return true;
         }
-        _isDisposed = true;
+
+        public void Dispose()
+        {
+            MaterialSnackbarBuilder? snackbar;
+            lock (_lock)
+            {
+                if (_isDisposed) return;
+                _isDisposed = true;
+                snackbar = _snackbar;
+                _snackbar = null;
+            }
+
+            // Dismissing an already dismissed snackbar (timer, action or cancellation) does nothing.
+            if (snackbar is not null)
+            {
+                MainThreadExtensions.SafeRunOnUiThread(snackbar.Dismiss);
+            }
+        }
     }
 }

@@ -19,17 +19,15 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
 /// 
 /// &lt;material:MaterialNavigationDrawer
-///         Headline="Mail"
 ///         Command="{Binding TestCommand}"
 ///         ItemsSource="{Binding Items}" /&gt;
 /// </xaml>
 /// </code>
-/// 
+///
 /// <h3>C# sample</h3>
 /// <code>
 /// var navigationDrawer = new MaterialNavigationDrawer
 /// {
-///     Headline="Mail"
 ///     Command = TestCommand,
 ///     ItemsSource = Items
 /// };
@@ -299,11 +297,11 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the text style of the label.
+    /// Gets or sets the text style of the headline.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see cref="FontAttributes.None">FontAttributes.None</see>
     /// </default>
     public FontAttributes HeadlineFontAttributes
     {
@@ -312,7 +310,8 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Defines whether an app's UI reflects text scaling preferences set in the operating system.
+    /// Gets or sets whether the headline reflects the text scaling preferences set in the operating system.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="true">True</see>
@@ -324,7 +323,7 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Defines the casing of the label.
+    /// Gets or sets the casing of the headline.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -350,11 +349,11 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Defines the font size of the label.
+    /// Gets or sets the font size of the headline.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="MaterialFontSize.TitleSmall">MaterialFontSize.TitleSmall</see>
+    /// <see cref="MaterialFontSize.TitleSmall">MaterialFontSize.TitleSmall</see> / Tablet: 17 - Phone: 14
     /// </default>
     public double HeadlineFontSize
     {
@@ -363,7 +362,7 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Defines the active background color.
+    /// Gets or sets the background <see cref="Color">color</see> of the active indicator (the selected item).
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -376,7 +375,7 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Defines the active indicator label color.
+    /// Gets or sets the label and icon <see cref="Color">color</see> of the selected item.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -389,7 +388,7 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Defines the active indicator corner radius.
+    /// Gets or sets the corner radius of the active indicator.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -402,7 +401,7 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the text <see cref="Color">color</see> for each item.
+    /// Gets or sets the text and icon <see cref="Color">color</see> for each item that is not selected.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -419,7 +418,7 @@ public class MaterialNavigationDrawer : ContentView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="MaterialFontSize.LabelLarge">MaterialFontSize.LabelLarge</see> / Tablet: 14 - Phone: 11
+    /// <see cref="MaterialFontSize.LabelLarge">MaterialFontSize.LabelLarge</see> / Tablet: 17 - Phone: 14
     /// </default>
     public double LabelFontSize
     {
@@ -445,7 +444,7 @@ public class MaterialNavigationDrawer : ContentView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see cref="FontAttributes.None">FontAttributes.None</see>
     /// </default>
     public FontAttributes LabelFontAttributes
     {
@@ -454,7 +453,8 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Defines whether an app's UI reflects text scaling preferences set in the operating system.
+    /// Gets or sets whether the item labels reflect the text scaling preferences set in the operating system.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="true">True</see>
@@ -466,7 +466,7 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Defines the casing of the label of each item.
+    /// Gets or sets the casing of the label of each item.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -492,11 +492,11 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets if dividers are visible between sections, items or not visible.
+    /// Gets or sets whether dividers are displayed between sections, between items, or not at all.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Dividers between sections: <see cref="MaterialNavigationDrawerDividerType.Section">NavigationDrawerDividerType.Section</see> 
+    /// Dividers between sections: <see cref="MaterialNavigationDrawerDividerType.Section">MaterialNavigationDrawerDividerType.Section</see>
     /// </default>
     public MaterialNavigationDrawerDividerType DividerType
     {
@@ -518,9 +518,12 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the <see cref="MaterialBadgeType">Badge type</see>.
+    /// Gets or sets the <see cref="MaterialBadgeType">badge type</see>.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="MaterialBadgeType.Large">MaterialBadgeType.Large</see>
+    /// </default>
     public MaterialBadgeType BadgeType
     {
         get => (MaterialBadgeType)GetValue(BadgeTypeProperty);
@@ -541,11 +544,11 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets font size for the badge label.
+    /// Gets or sets the font size for the badge label.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="MaterialFontSize.LabelLarge">MaterialFontSize.LabelLarge</see>
+    /// <see cref="MaterialFontSize.LabelLarge">MaterialFontSize.LabelLarge</see> / Tablet: 17 - Phone: 14
     /// </default>
     public double BadgeFontSize
     {
@@ -571,7 +574,7 @@ public class MaterialNavigationDrawer : ContentView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Light: <see cref="Colors.Transparent">Colors.Transparent</see> - Dark: <see cref="Colors.Transparent">Colors.Transparent</see>
+    /// <see cref="Colors.Transparent">Colors.Transparent</see>
     /// </default>
     public Color BadgeBackgroundColor
     {
@@ -580,12 +583,13 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the section template.
+    /// Gets or sets the template used to display each section headline.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="null">Null</see>
     /// </default>
+    /// <remarks>When it is <see langword="null"/>, a default headline label is used.</remarks>
     public DataTemplate SectionTemplate
     {
         get => (DataTemplate)GetValue(SectionTemplateProperty);
@@ -593,12 +597,13 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the item template for each item from ItemsSource.
+    /// Gets or sets the template used to display each item from <see cref="ItemsSource">ItemsSource</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="null">Null</see>
     /// </default>
+    /// <remarks>When it is <see langword="null"/>, a default item layout is used.</remarks>
     public DataTemplate ItemTemplate
     {
         get => (DataTemplate)GetValue(ItemTemplateProperty);
@@ -606,9 +611,13 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the items' source.
+    /// Gets or sets the items displayed by the navigation drawer.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
+    /// <remarks>Items are grouped into sections by their <see cref="MaterialNavigationDrawerItem.Headline">Headline</see>.</remarks>
     public IEnumerable<MaterialNavigationDrawerItem> ItemsSource
     {
         get => (IEnumerable<MaterialNavigationDrawerItem>)GetValue(ItemsSourceProperty);
@@ -629,12 +638,14 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the command for each item.
+    /// Gets or sets the command to invoke when an enabled item is tapped.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="null">Null</see>
     /// </default>
+    /// <remarks>The tapped <see cref="MaterialNavigationDrawerItem">MaterialNavigationDrawerItem</see> is passed as the command parameter, and it is selected before the command runs.
+    /// The command runs only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>.</remarks>
     public ICommand Command
     {
         get => (ICommand)GetValue(CommandProperty);
@@ -642,7 +653,7 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets an animation to be executed when an icon is clicked.
+    /// Gets or sets an animation to be executed when an item is touched.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -655,7 +666,7 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets a custom animation to be executed when an icon is clicked.
+    /// Gets or sets a custom animation to be executed when an item is touched.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -668,7 +679,7 @@ public class MaterialNavigationDrawer : ContentView
     }
 
     /// <summary>
-    /// Gets or sets the text <see cref="Color">color</see> for the label when is disabled.
+    /// Gets or sets the text and icon <see cref="Color">color</see> for items that are disabled.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -697,6 +708,9 @@ public class MaterialNavigationDrawer : ContentView
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialNavigationDrawer">MaterialNavigationDrawer</see> class.
+    /// </summary>
     public MaterialNavigationDrawer()
     {
         this.SetAppTheme(BadgeTextColorProperty, ((AppThemeBindingExtension)DefaultBadgeTextColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultBadgeTextColor.Invoke(this)).Dark);
@@ -1332,11 +1346,11 @@ public class MaterialNavigationDrawer : ContentView
     /// </summary>
     public enum MaterialNavigationDrawerDividerType
     {
-        /// <summary>Between sections</summary>
+        /// <summary>Dividers between sections.</summary>
         Section,
-        /// <summary>Between items</summary>
+        /// <summary>Dividers between items.</summary>
         Item,
-        /// <summary>No divider</summary>
+        /// <summary>No dividers.</summary>
         None
     }
 }

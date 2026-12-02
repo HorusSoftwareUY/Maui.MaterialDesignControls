@@ -5,7 +5,7 @@ using Microsoft.Maui.Handlers;
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Pickers let users select an option. They typically appear in forms and dialogs. 
+/// Pickers let users select an option. They typically appear in forms and dialogs and, partially, follow Material Design Guidelines. <see href="https://m3.material.io/components/menus/overview">See more</see>.
 /// </summary>
 /// <example>
 ///
@@ -18,7 +18,6 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// 
 /// &lt;material:MaterialPicker
 ///     ItemsSource="{Binding ItemsSource}"
-///     TrailingIcon="picker_arrow.png"
 ///     Placeholder="Select an option" /&gt;
 /// </xaml>
 /// </code>
@@ -27,9 +26,8 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// <code>
 /// var picker = new MaterialPicker
 /// {
-///     ItemsSource= ItemsSource,
-///     TrailingIcon="picker_arrow.png"
-///     Placeholder="Select an option"
+///     ItemsSource = itemsSource,
+///     Placeholder = "Select an option"
 /// };
 /// </code>
 /// 
@@ -55,6 +53,9 @@ public class MaterialPicker : MaterialInputBase
 
     #region Constructor
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialPicker">MaterialPicker</see> class.
+    /// </summary>
     public MaterialPicker()
     {
         _picker = new CustomPicker
@@ -159,7 +160,7 @@ public class MaterialPicker : MaterialInputBase
     /// Gets or sets the vertical text alignment. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see cref="TextAlignment.Start">TextAlignment.Start</see>
     /// </default>
     public TextAlignment VerticalTextAlignment
     {
@@ -168,7 +169,7 @@ public class MaterialPicker : MaterialInputBase
     }
 
     /// <summary>
-    /// Determines whether or not the font of this entry should scale automatically according
+    /// Gets or sets whether the font of this picker scales automatically according
     /// to the operating system settings. This is a bindable property.
     /// </summary>
     /// <default>
@@ -184,17 +185,12 @@ public class MaterialPicker : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that indicates the number of device-independent units that
-    /// should be in between characters in the text displayed by the Entry. Applies to
-    /// Text and Placeholder.
-    /// <value>The number of device-independent units that should be in between characters in the text.</value>
+    /// Gets or sets the number of device-independent units between characters of the text displayed by the picker.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    ///  <see cref="MaterialFontTracking.BodyLarge">MaterialFontTracking.BodyLarge</see>
+    /// <see cref="MaterialFontTracking.BodyLarge">MaterialFontTracking.BodyLarge</see>: 0.5
     /// </default>
-    /// <remarks>
-    /// To be added.
-    /// </remarks>
     public double CharacterSpacing
     {
         get => (double)GetValue(CharacterSpacingProperty);
@@ -202,15 +198,12 @@ public class MaterialPicker : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets the source list of items to template and display.
-    /// <value>To be added.</value>
+    /// Gets or sets the source list of items to display.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Null
+    /// <see langword="null"/>
     /// </default>
-    /// <remarks>
-    /// To be added.
-    /// </remarks>
     public IEnumerable ItemsSource
     {
         get => (IEnumerable)GetValue(ItemsSourceProperty);
@@ -219,14 +212,11 @@ public class MaterialPicker : MaterialInputBase
 
     /// <summary>
     /// Gets or sets the selected item.
-    /// <value>To be added.</value>
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Null
+    /// <see langword="null"/>
     /// </default>
-    /// <remarks>
-    /// To be added.
-    /// </remarks>
     public object? SelectedItem
     {
         get => GetValue(SelectedItemProperty);
@@ -234,12 +224,14 @@ public class MaterialPicker : MaterialInputBase
     }
     
     /// <summary>
-    /// Gets the index of the selected item of the picker. This is a bindable
+    /// Gets or sets the 0-based index of the selected item of the picker. This is a bindable
     /// property.
-    /// <value>An 0-based index representing the selected item in the list. Default is -1.</value>
     /// </summary>
+    /// <default>
+    /// -1
+    /// </default>
     /// <remarks>
-    ///  A value of -1 represents no item selected.
+    /// A value of -1 represents no item selected.
     /// </remarks>
     public int SelectedIndex
     {
@@ -248,9 +240,13 @@ public class MaterialPicker : MaterialInputBase
     }
     
     /// <summary>
-    /// Gets or sets an ICommand to be executed when selected index has changed. This is a bindable
+    /// Gets or sets the command to invoke when the selected index changes. This is a bindable
     /// property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
+    /// <remarks>The command is executed with a <see langword="null"/> parameter.</remarks>
     public ICommand SelectedIndexChangedCommand
     {
         get => (ICommand)GetValue(SelectedIndexChangedCommandProperty);
@@ -258,14 +254,14 @@ public class MaterialPicker : MaterialInputBase
     }
     
     /// <summary>
-    /// Gets or sets the property path.
-    /// This property is used to map an object and display a property of it.
+    /// Gets or sets the name of the item property to display for each item.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     /// <remarks>
-    /// If it´s no defined, the control will use toString() method.
+    /// If it's not set, the item's <c>ToString()</c> method is used.
     /// </remarks>
     public string ItemDisplayPath
     {
@@ -274,11 +270,11 @@ public class MaterialPicker : MaterialInputBase
     }
     
     /// <summary>
-    /// Gets or sets the text This property cannot be changed by the user.
+    /// Gets or sets the text displayed for the selected item. It is set by the control from <see cref="SelectedItem">SelectedItem</see> and <see cref="ItemDisplayPath">ItemDisplayPath</see>, and cannot be changed by the user.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     public string Text 
     {
@@ -290,12 +286,16 @@ public class MaterialPicker : MaterialInputBase
 
     #region Events
 
+    /// <summary>
+    /// Occurs when the selected index changes.
+    /// </summary>
     public event EventHandler? SelectedIndexChanged;
     
     #endregion Events
 
     #region Methods
 
+    /// <inheritdoc />
     protected override void SetControlTemplate(MaterialInputType type)
     {
         if (_picker == null)
@@ -319,6 +319,7 @@ public class MaterialPicker : MaterialInputBase
 #endif
     }
 
+    /// <inheritdoc />
     protected override void SetControlIsEnabled()
     {
         if (_picker != null)
@@ -327,6 +328,7 @@ public class MaterialPicker : MaterialInputBase
         }
     }
 
+    /// <inheritdoc />
     protected override void OnControlAppearing()
     {
         if (_picker == null)
@@ -340,6 +342,7 @@ public class MaterialPicker : MaterialInputBase
         _picker.SelectedIndexChanged += Picker_SelectedIndexChanged;
     }
 
+    /// <inheritdoc />
     protected override void OnControlDisappearing()
     {
         if (_picker == null)
@@ -386,7 +389,7 @@ public class MaterialPicker : MaterialInputBase
     /// <summary>
     /// Attempts to set focus to this element.
     /// </summary>
-    /// <returns>true if the keyboard focus was set to this element; false if the call to this method did not force a focus change.</returns>
+    /// <returns><see langword="true"/> if the keyboard focus was set to this element; <see langword="false"/> otherwise, for example when the picker is disabled.</returns>
     public new bool Focus()
     {
         if (_picker != null && IsEnabled)

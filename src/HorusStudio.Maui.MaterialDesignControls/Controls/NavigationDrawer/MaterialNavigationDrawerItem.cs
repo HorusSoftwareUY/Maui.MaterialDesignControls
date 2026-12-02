@@ -30,7 +30,7 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     #region Properties
     
     /// <summary>
-    /// Gets or sets text to be displayed for item.
+    /// Gets or sets the text displayed for the item.
     /// </summary>
     public string Text
     {
@@ -39,7 +39,7 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Gets or set text for badge, if present. Optional.
+    /// Gets or sets the text for the item's badge. Optional: the badge is hidden when it is <see langword="null"/> or empty.
     /// </summary>
     public string? BadgeText
     {
@@ -48,7 +48,7 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Gets or sets headline text for item. Optional.
+    /// Gets or sets the headline of the section the item belongs to. Optional: items with the same headline are grouped together.
     /// </summary>
     public string? Headline
     {
@@ -57,16 +57,16 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Gets or sets an icon source for leading icon when item is selected. Optional.
+    /// Gets or sets the leading icon displayed when the item is selected. Optional: when it is <see langword="null"/>, <see cref="LeadingIcon">LeadingIcon</see> is used.
     /// </summary>
     public ImageSource? SelectedLeadingIcon
     {
         get => _selectedLeadingIcon;
         set => SetProperty(ref _selectedLeadingIcon, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets an icon source for leading icon. Optional.
+    /// Gets or sets the leading icon. Optional.
     /// </summary>
     public ImageSource? LeadingIcon
     {
@@ -75,8 +75,11 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Gets or sets if the leading icon applies the tint color. The default value is True.
+    /// Gets or sets whether the leading icon applies the tint color.
     /// </summary>
+    /// <default>
+    /// <see langword="true">True</see>
+    /// </default>
     public bool ApplyLeadingIconTintColor
     {
         get => _applyLeadingIconTintColor;
@@ -84,16 +87,16 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Gets or sets an icon source for trailing icon when item is selected. Optional.
+    /// Gets or sets the trailing icon displayed when the item is selected. Optional: when it is <see langword="null"/>, <see cref="TrailingIcon">TrailingIcon</see> is used.
     /// </summary>
     public ImageSource? SelectedTrailingIcon
     {
         get => _selectedTrailingIcon;
         set => SetProperty(ref _selectedTrailingIcon, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets an icon source for trailing icon. Optional.
+    /// Gets or sets the trailing icon. Optional.
     /// </summary>
     public ImageSource? TrailingIcon
     {
@@ -102,8 +105,11 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Gets or sets if the trailing icon applies the tint color. The default value is True.
+    /// Gets or sets whether the trailing icon applies the tint color.
     /// </summary>
+    /// <default>
+    /// <see langword="true">True</see>
+    /// </default>
     public bool ApplyTrailingIconTintColor
     {
         get => _applyTrailingIconTintColor;
@@ -111,30 +117,34 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Gets or sets if item is selected or not.
+    /// Gets or sets whether the item is selected.
     /// </summary>
+    /// <default>
+    /// <see langword="false">False</see>
+    /// </default>
     public bool IsSelected
     {
         get => _isSelected;
         set => SetProperty(ref _isSelected, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets if item is enabled or not.
+    /// Gets or sets whether the item is enabled.
     /// </summary>
+    /// <default>
+    /// <see langword="true">True</see>
+    /// </default>
     public bool IsEnabled
     {
         get => _isEnabled;
         set => SetProperty(ref _isEnabled, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// Gets or sets a value that allows the automation framework to find and interact with the item's elements.
     /// </summary>
     /// <remarks>
-    /// This value may only be set once on an element.
-    /// 
-    /// When set on this control, the <see cref="AutomationId">AutomationId</see> is also used as a base identifier for its internal elements:
+    /// The <see cref="AutomationId">AutomationId</see> is used as a base identifier for the item's elements:
     /// - The text label uses the identifier "{AutomationId}_Text".
     /// - The leading icon uses the identifier "{AutomationId}_LeadingIcon".
     /// - The trailing icon uses the identifier "{AutomationId}_TrailingIcon".
@@ -143,27 +153,27 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     /// - The headline section layout uses the identifier "{AutomationId}_Section".
     /// - The item layout uses the identifier "{AutomationId}_Item".
     /// 
-    /// This convention allows automated tests and accessibility tools to consistently locate all subelements of the control.
+    /// This convention allows automated tests and accessibility tools to consistently locate all subelements of the item.
     /// </remarks>
     public string AutomationId
     {
         get => _automationId;
         set => SetProperty(ref _automationId, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets the label color for this item. If null, falls back to the MaterialNavigationDrawer's LabelColor.
-    /// This color is also applied to the leading and trailing icons when ApplyLeadingIconTintColor or ApplyTrailingIconTintColor is true.
+    /// Gets or sets the label color for this item. If it is <see langword="null"/>, the drawer's <see cref="MaterialNavigationDrawer.LabelColor">LabelColor</see> is used.
+    /// This color is also applied to the leading and trailing icons when <see cref="ApplyLeadingIconTintColor">ApplyLeadingIconTintColor</see> or <see cref="ApplyTrailingIconTintColor">ApplyTrailingIconTintColor</see> is <see langword="true"/>.
     /// </summary>
     public Color? LabelColor
     {
         get => _labelColor;
         set => SetProperty(ref _labelColor, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets the active indicator label color for this item when selected. If null, falls back to the MaterialNavigationDrawer's ActiveIndicatorLabelColor.
-    /// This color is also applied to the leading and trailing icons when the item is selected and ApplyLeadingIconTintColor or ApplyTrailingIconTintColor is true.
+    /// Gets or sets the label color for this item when it is selected. If it is <see langword="null"/>, the drawer's <see cref="MaterialNavigationDrawer.ActiveIndicatorLabelColor">ActiveIndicatorLabelColor</see> is used.
+    /// This color is also applied to the leading and trailing icons when the item is selected and <see cref="ApplyLeadingIconTintColor">ApplyLeadingIconTintColor</see> or <see cref="ApplyTrailingIconTintColor">ApplyTrailingIconTintColor</see> is <see langword="true"/>.
     /// </summary>
     public Color? ActiveIndicatorLabelColor
     {
@@ -176,21 +186,40 @@ public class MaterialNavigationDrawerItem : INotifyPropertyChanged
     
     #endregion Properties
     
+    /// <summary>
+    /// Determines whether the specified object is an item with the same <see cref="Headline">Headline</see> and <see cref="Text">Text</see>, ignoring case.
+    /// </summary>
+    /// <param name="obj">The object to compare with this item.</param>
+    /// <returns><see langword="true"/> if both items have the same headline and text; otherwise, <see langword="false"/>.</returns>
     public override bool Equals(object? obj)
     {
         if (obj is not MaterialNavigationDrawerItem toCompare)
             return false;
         
-        var key = this.Headline + "-" + this.Text;
-        var keyToCompare = toCompare.Headline + "-" + toCompare.Text;
-        return key.Equals(keyToCompare, System.StringComparison.InvariantCultureIgnoreCase);
+        // Compared one by one: joining them used to make ("a-b", "c") equal to ("a", "b-c"). A null value counts as empty.
+        return KeyComparer.Equals(Headline ?? string.Empty, toCompare.Headline ?? string.Empty)
+            && KeyComparer.Equals(Text ?? string.Empty, toCompare.Text ?? string.Empty);
     }
 
+    /// <summary>
+    /// Returns a hash code based on the item's <see cref="Headline">Headline</see> and <see cref="Text">Text</see>, ignoring case.
+    /// </summary>
+    /// <returns>A hash code for this item.</returns>
     public override int GetHashCode()
     {
-        return HashCode.Combine(Headline, Text);
+        // Uses the same case-insensitive comparison as Equals: items that are equal must have the same hash code,
+        // or dictionaries and sets don't find them.
+        return HashCode.Combine(
+            KeyComparer.GetHashCode(Headline ?? string.Empty),
+            KeyComparer.GetHashCode(Text ?? string.Empty));
     }
 
+    private static StringComparer KeyComparer => StringComparer.InvariantCultureIgnoreCase;
+
+    /// <summary>
+    /// Returns the item's <see cref="Text">Text</see>, or "No defined text" when it is empty.
+    /// </summary>
+    /// <returns>A string that represents this item.</returns>
     public override string ToString() =>
         string.IsNullOrWhiteSpace(Text) ? "No defined text" : Text;
 

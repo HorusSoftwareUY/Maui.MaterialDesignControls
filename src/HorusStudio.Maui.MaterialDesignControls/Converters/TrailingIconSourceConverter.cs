@@ -3,8 +3,8 @@
 namespace HorusStudio.Maui.MaterialDesignControls.Converters;
 
 /// <summary>
-/// Determine trailing icon source based on three properties
-/// Default trailing icon source, has error flag and error trailing icon source.
+/// Determines the trailing icon source based on three values:
+/// the default trailing icon source, the has-error flag and the error trailing icon source.
 /// Usage:
 /// 0: TrailingIcon
 /// 1: HasError
@@ -12,12 +12,13 @@ namespace HorusStudio.Maui.MaterialDesignControls.Converters;
 /// </summary>
 class TrailingIconSourceConverter : IMultiValueConverter
 {
-    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+    public object? Convert(object?[]? values, Type targetType, object? parameter, CultureInfo culture)
     {
-        if (values is null || values.Length < 3) return false;
+        // The target is an ImageSource: no icon is null. It used to return false, which isn't an ImageSource.
+        if (values is null || values.Length < 3) return null;
         
         var trailingIcon = values[0] as ImageSource;
-        var hasError = (bool)values[1];
+        var hasError = values[1] is true;
         var errorIcon = values[2] as ImageSource;
 
         return hasError ? errorIcon ?? trailingIcon : trailingIcon;

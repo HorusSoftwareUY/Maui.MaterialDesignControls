@@ -50,6 +50,9 @@ public class MaterialSelection : MaterialInputBase
 
     #region Constructor
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialSelection">MaterialSelection</see> class.
+    /// </summary>
     public MaterialSelection()
     {
         _label = new MaterialLabel
@@ -100,7 +103,7 @@ public class MaterialSelection : MaterialInputBase
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null">Null</see>
     /// </default>
     public string Text
     {
@@ -110,8 +113,13 @@ public class MaterialSelection : MaterialInputBase
 
 
     /// <summary>
-    /// Gets or sets selection command. This is a bindable property.
+    /// Gets or sets the command to invoke when the selection is tapped (on the input or on its icons) or when <see cref="Focus">Focus</see> is called.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
+    /// <remarks>The command runs only when the control is enabled and <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>. Use it to open your picker and then update <see cref="Text">Text</see>.</remarks>
     public ICommand Command
     {
         get => (ICommand)GetValue(CommandProperty);
@@ -119,8 +127,12 @@ public class MaterialSelection : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets the command parameter. This is a bindable property.
+    /// Gets or sets the parameter to pass to the <see cref="Command">Command</see> property.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null">Null</see>
+    /// </default>
     public object CommandParameter
     {
         get => GetValue(CommandParameterProperty);
@@ -131,12 +143,16 @@ public class MaterialSelection : MaterialInputBase
 
     #region Methods
     
+    /// <inheritdoc />
     protected override void SetControlIsEnabled() {}
     
+    /// <inheritdoc />
     protected override void OnControlAppearing() {}
     
+    /// <inheritdoc />
     protected override void OnControlDisappearing() {}
 
+    /// <inheritdoc />
     protected override void SetControlTemplate(MaterialInputType type)
     {
 #if ANDROID
@@ -155,9 +171,10 @@ public class MaterialSelection : MaterialInputBase
     }
 
     /// <summary>
-    /// Attempts to set focus to this element.
+    /// Executes <see cref="Command">Command</see> with <see cref="CommandParameter">CommandParameter</see>, if the control is enabled and the command can execute.
+    /// The control does not keep the focus: <see cref="MaterialInputBase.IsFocused">IsFocused</see> is set to <see langword="false"/>.
     /// </summary>
-    /// <returns>true if the keyboard focus was set to this element; false if the call to this method did not force a focus change.</returns>
+    /// <returns><see langword="true"/> if the command was executed; otherwise, <see langword="false"/>.</returns>
     public new bool Focus()
     {
         IsFocused = false;
@@ -173,7 +190,7 @@ public class MaterialSelection : MaterialInputBase
     }
 
     /// <summary>
-    /// Unsets keyboard focus on this element.
+    /// Sets <see cref="MaterialInputBase.IsFocused">IsFocused</see> to <see langword="false"/>.
     /// </summary>
     public new void Unfocus()
     {

@@ -6,6 +6,9 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 public partial class MaterialDatePickerHandler
 {
+    /// <summary>
+    /// Removes the native background, border tint and padding of the platform view.
+    /// </summary>
     public static void MapBorder(IDatePickerHandler handler, IDatePicker picker)
     {
         handler.PlatformView.Background = null;
@@ -15,6 +18,9 @@ public partial class MaterialDatePickerHandler
         handler.PlatformView.SetPadding(0, 0, 0, 0);
     }
 
+    /// <summary>
+    /// Applies the horizontal text alignment of the inner control to the platform view.
+    /// </summary>
     public static void MapHorizontalTextAlignment(IDatePickerHandler handler, IDatePicker picker)
     {
         if (picker is CustomDatePicker customPicker)
@@ -23,6 +29,9 @@ public partial class MaterialDatePickerHandler
         }
     }
 
+    /// <summary>
+    /// Gives or removes focus on the platform view to match <c>IsFocused</c> of the virtual view.
+    /// </summary>
     public static void MapIsFocused(IDatePickerHandler handler, IDatePicker datePicker)
     {
         if (handler.PlatformView.IsFocused == datePicker.IsFocused) return;

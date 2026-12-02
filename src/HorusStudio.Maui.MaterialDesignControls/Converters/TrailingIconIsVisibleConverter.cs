@@ -3,8 +3,8 @@
 namespace HorusStudio.Maui.MaterialDesignControls.Converters;
 
 /// <summary>
-/// Determine trailing icon source based on three properties
-/// Default trailing icon source, has error flag and error trailing icon source.
+/// Determines whether the trailing icon is visible based on three values:
+/// the default trailing icon source, the has-error flag and the error trailing icon source.
 /// Usage:
 /// 0: TrailingIcon
 /// 1: HasError

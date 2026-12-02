@@ -83,6 +83,9 @@
 
         #region Constructor
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaterialDivider">MaterialDivider</see> class.
+        /// </summary>
         public MaterialDivider()
         {
             this.SetAppTheme(ColorProperty, ((AppThemeBindingExtension)DefaultColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultColor.Invoke(this)).Dark);

@@ -6,64 +6,184 @@ using Microsoft.Maui.Controls.Shapes;
 
 namespace HorusStudio.Maui.MaterialDesignControls;
 
+/// <summary>
+/// Defines the visual type of a Material input control.
+/// </summary>
 public enum MaterialInputType
 {
-    /// <summary>Filled input type</summary>
+    /// <summary>Filled input type.</summary>
     Filled,
-    /// <summary>Outlined input type</summary>
+    /// <summary>Outlined input type.</summary>
     Outlined
 }
 
+/// <summary>
+/// Defines the combinations of <see cref="MaterialInputType">MaterialInputType</see> and visual state used to style Material input controls.
+/// </summary>
 public enum MaterialInputTypeStates
 {
-    /// <summary>Filled disabled state</summary>
+    /// <summary>Filled disabled state.</summary>
     FilledDisabled,
-    /// <summary>Filled focused state</summary>
+    /// <summary>Filled focused state.</summary>
     FilledFocused,
-    /// <summary>Filled normal state</summary>
+    /// <summary>Filled normal state.</summary>
     FilledNormal,
-    /// <summary>Filled with error state</summary>
+    /// <summary>Filled with error state.</summary>
     FilledError,
-    /// <summary>Filled focused with error state</summary>
+    /// <summary>Filled focused with error state.</summary>
     FilledErrorFocused,
-    /// <summary>Outlined disabled state</summary>
+    /// <summary>Outlined disabled state.</summary>
     OutlinedDisabled,
-    /// <summary>Outlined focused state</summary>
+    /// <summary>Outlined focused state.</summary>
     OutlinedFocused,
-    /// <summary>Outlined normal state</summary>
+    /// <summary>Outlined normal state.</summary>
     OutlinedNormal,
-    /// <summary>Outlined with error state</summary>
+    /// <summary>Outlined with error state.</summary>
     OutlinedError,
-    /// <summary>Outlined focused with error state</summary>
+    /// <summary>Outlined focused with error state.</summary>
     OutlinedErrorFocused
 }
 
+/// <summary>
+/// Base class for the Material input controls: text field, multiline text field, picker, date picker and time picker.
+/// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public abstract partial class MaterialInputBase : IValidableView
 {
     #region Attributes
 
+    /// <summary>
+    /// Default value of <see cref="Type"/>.
+    /// </summary>
     protected const MaterialInputType DefaultInputType = MaterialInputType.Filled;
+    /// <summary>
+    /// Default value of <see cref="IsEnabled"/>.
+    /// </summary>
     protected const bool DefaultIsEnabled = true;
+    /// <summary>
+    /// Default value of <see cref="TextColor"/>.
+    /// </summary>
+    /// <remarks>
+    /// The OnSurface color of the current app theme.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultTextColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurface, Dark = MaterialDarkTheme.OnSurface }.GetValueForCurrentTheme<Color>();
+    /// <summary>
+    /// Default value of <see cref="LeadingIconTintColor"/> and <see cref="TrailingIconTintColor"/>.
+    /// </summary>
+    /// <remarks>
+    /// The OnSurfaceVariant color of the current app theme.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultIconTintColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
+    /// <summary>
+    /// Default value of <see cref="Background"/>.
+    /// </summary>
+    /// <remarks>
+    /// The default background of an <see cref="Entry"/>. While the property keeps this value, the input applies the Material value for its type and state.
+    /// </remarks>
     protected static readonly Brush? DefaultBackground = Entry.BackgroundProperty.DefaultValue as Brush;
+    /// <summary>
+    /// Default value of <see cref="BorderWidth"/>.
+    /// </summary>
+    /// <remarks>
+    /// While the property keeps this value, the input applies the Material value for its type and state.
+    /// </remarks>
     protected const double DefaultBorderWidth = 1;
+    /// <summary>
+    /// Default value of <see cref="BorderColor"/>.
+    /// </summary>
+    /// <remarks>
+    /// The OnSurfaceVariant color of the current app theme.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultBorderColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
+    /// <summary>
+    /// Default value of <see cref="CornerRadius"/>.
+    /// </summary>
+    /// <remarks>
+    /// While the property keeps this value, the input applies the Material value for its type and state.
+    /// </remarks>
     protected static readonly CornerRadius DefaultCornerRadius = new(0);
+    /// <summary>
+    /// Default value of <see cref="HorizontalTextAlignment"/>.
+    /// </summary>
     protected const TextAlignment DefaultHorizontalTextAlignment = TextAlignment.Start;
+    /// <summary>
+    /// Default value of <see cref="FontFamily"/>, <see cref="PlaceholderFontFamily"/>, <see cref="LabelFontFamily"/> and <see cref="SupportingFontFamily"/>.
+    /// </summary>
+    /// <remarks>
+    /// Its value is <see cref="MaterialFontFamily.Default"/>.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultFontFamily = _ => MaterialFontFamily.Default;
+    /// <summary>
+    /// Default value of <see cref="FontSize"/> and <see cref="PlaceholderSize"/>.
+    /// </summary>
+    /// <remarks>
+    /// Its value is <see cref="MaterialFontSize.BodyLarge"/>.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultFontSize = _ => MaterialFontSize.BodyLarge;
+    /// <summary>
+    /// Default value of <see cref="PlaceholderColor"/>.
+    /// </summary>
+    /// <remarks>
+    /// The OnSurfaceVariant color of the current app theme.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultPlaceholderColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
+    /// <summary>
+    /// Default value of <see cref="LabelColor"/>.
+    /// </summary>
+    /// <remarks>
+    /// The OnSurfaceVariant color of the current app theme.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultLabelColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
+    /// <summary>
+    /// Default value of <see cref="LabelSize"/>.
+    /// </summary>
+    /// <remarks>
+    /// Its value is <see cref="MaterialFontSize.BodySmall"/>.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultLabelSize = _ => MaterialFontSize.BodySmall;
+    /// <summary>
+    /// Default value of <see cref="LabelMargin"/>.
+    /// </summary>
+    /// <remarks>
+    /// Outlined inputs use a left margin aligned with the supporting text instead.
+    /// </remarks>
     protected static readonly Thickness DefaultLabelMargin = new (0);
+    /// <summary>
+    /// Default value of <see cref="LabelPadding"/>.
+    /// </summary>
     protected static readonly Thickness DefaultLabelPadding = new (0);
+    /// <summary>
+    /// Default value of <see cref="SupportingColor"/>.
+    /// </summary>
+    /// <remarks>
+    /// The OnSurfaceVariant color of the current app theme.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultSupportingTextColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
+    /// <summary>
+    /// Default value of <see cref="SupportingSize"/>.
+    /// </summary>
+    /// <remarks>
+    /// Its value is <see cref="MaterialFontSize.BodySmall"/>.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultSupportingSize = _ => MaterialFontSize.BodySmall;
+    /// <summary>
+    /// Default value of <see cref="SupportingMargin"/>.
+    /// </summary>
     protected static readonly Thickness DefaultSupportingMargin = new (16, 4);
+    /// <summary>
+    /// Default value of <see cref="HeightRequest"/>.
+    /// </summary>
     protected const double DefaultHeightRequest = 48.0;
+    /// <summary>
+    /// Default value of <see cref="AlwaysShowLabel"/>.
+    /// </summary>
     protected const bool DefaultAlwaysShowLabel = false;
+    /// <summary>
+    /// Default value of <see cref="ErrorIcon"/>.
+    /// </summary>
+    /// <remarks>
+    /// Its value is <see cref="MaterialIcon.Error"/>.
+    /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultErrorIcon = _ => MaterialIcon.Error;
     private static readonly BindableProperty.CreateDefaultValueDelegate DefaultErrorAnimationType = _ => MaterialAnimation.ErrorAnimationType;
 
@@ -100,6 +220,12 @@ public abstract partial class MaterialInputBase : IValidableView
         { MaterialInputTypeStates.OutlinedError, 1 },
         { MaterialInputTypeStates.OutlinedErrorFocused, 2 }
     };
+
+    // LabelMargin and LabelPadding get a per-type default on every layout update (type, focus or error changes),
+    // which used to overwrite a value set by the developer. These flags remember a value that didn't come from here.
+    private bool _isApplyingDefaultLabelLayout;
+    private bool _isLabelMarginSetByUser;
+    private bool _isLabelPaddingSetByUser;
 
     private readonly Dictionary<MaterialInputType, Thickness> _defaultLabelPadding = new()
     {
@@ -208,7 +334,7 @@ public abstract partial class MaterialInputBase : IValidableView
     });
 
     /// <summary>
-    /// The backing store for the <see cref="BorderWidth">BorderWidth</see> bindable property.
+    /// The backing store for the <see cref="InternalBorderWidth">InternalBorderWidth</see> bindable property.
     /// </summary>
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
     internal static readonly BindableProperty InternalBorderWidthProperty = BindableProperty.Create(nameof(InternalBorderWidth), typeof(double), typeof(MaterialInputBase), defaultValue: DefaultBorderWidth);
@@ -307,12 +433,24 @@ public abstract partial class MaterialInputBase : IValidableView
     /// <summary>
     /// The backing store for the <see cref="LabelMargin">LabelMargin</see> bindable property.
     /// </summary>
-    public static readonly BindableProperty LabelMarginProperty = BindableProperty.Create(nameof(LabelMargin), typeof(Thickness), typeof(MaterialInputBase), defaultValue: DefaultLabelMargin);
+    public static readonly BindableProperty LabelMarginProperty = BindableProperty.Create(nameof(LabelMargin), typeof(Thickness), typeof(MaterialInputBase), defaultValue: DefaultLabelMargin, propertyChanged: (bindable, _, _) =>
+    {
+        if (bindable is MaterialInputBase { _isApplyingDefaultLabelLayout: false } self)
+        {
+            self._isLabelMarginSetByUser = true;
+        }
+    });
     
     /// <summary>
     /// The backing store for the <see cref="LabelPadding">LabelPadding</see> bindable property.
     /// </summary>
-    public static readonly BindableProperty LabelPaddingProperty = BindableProperty.Create(nameof(LabelPadding), typeof(Thickness), typeof(MaterialInputBase), defaultValue: DefaultLabelPadding);
+    public static readonly BindableProperty LabelPaddingProperty = BindableProperty.Create(nameof(LabelPadding), typeof(Thickness), typeof(MaterialInputBase), defaultValue: DefaultLabelPadding, propertyChanged: (bindable, _, _) =>
+    {
+        if (bindable is MaterialInputBase { _isApplyingDefaultLabelLayout: false } self)
+        {
+            self._isLabelPaddingSetByUser = true;
+        }
+    });
 
     /// <summary>
     /// The backing store for the <see cref="LabelLineBreakMode">LabelLineBreakMode</see> bindable property.
@@ -362,7 +500,7 @@ public abstract partial class MaterialInputBase : IValidableView
     /// <summary>
     /// The backing store for the <see cref="TrailingIconCommandParameter">TrailingIconCommandParameter</see> bindable property.
     /// </summary>
-    public static readonly BindableProperty TrailingIconCommandParameterProperty = BindableProperty.Create(nameof(LeadingIconCommandParameter), typeof(object), typeof(MaterialInputBase), defaultValue: null);
+    public static readonly BindableProperty TrailingIconCommandParameterProperty = BindableProperty.Create(nameof(TrailingIconCommandParameter), typeof(object), typeof(MaterialInputBase), defaultValue: null);
 
     /// <summary>
     /// The backing store for the <see cref="FocusedCommand">FocusedCommand</see> bindable property.
@@ -423,7 +561,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets if the input is enabled or disabled. This is a bindable property.
+    /// Gets or sets whether the input is enabled. This is a bindable property.
     /// </summary>
     /// <default>
     /// True
@@ -438,7 +576,7 @@ public abstract partial class MaterialInputBase : IValidableView
     /// Gets or sets a <see cref="Brush">Brush</see> that describes the background of the input. This is a bindable property.
     /// </summary>
     /// <default>
-    /// Brush
+    /// <see langword="null"/>
     /// </default>
     public new Brush Background
     {
@@ -450,7 +588,7 @@ public abstract partial class MaterialInputBase : IValidableView
     /// Gets or sets a color that describes the background color of the input. This is a bindable property.
     /// </summary>
     /// <default>
-    ///  Light: <see cref="MaterialLightTheme.SurfaceContainerHighest">MaterialLightTheme.SurfaceContainerHighest</see> - Dark: <see cref="MaterialDarkTheme.SurfaceContainerHighest">MaterialDarkTheme.SurfaceContainerHighest</see>
+    /// <see langword="null"/>. When not set, the color depends on <see cref="Type">Type</see>. Filled: Light: <see cref="MaterialLightTheme.SurfaceContainerHighest">MaterialLightTheme.SurfaceContainerHighest</see> - Dark: <see cref="MaterialDarkTheme.SurfaceContainerHighest">MaterialDarkTheme.SurfaceContainerHighest</see>. Outlined: Light: <see cref="MaterialLightTheme.Surface">MaterialLightTheme.Surface</see> - Dark: <see cref="MaterialDarkTheme.Surface">MaterialDarkTheme.Surface</see>
     /// </default>
     public new Color? BackgroundColor
     {
@@ -464,7 +602,7 @@ public abstract partial class MaterialInputBase : IValidableView
     /// <default>
     ///  Light: <see cref="MaterialLightTheme.OnSurfaceVariant">MaterialLightTheme.OnSurfaceVariant</see> - Dark: <see cref="MaterialDarkTheme.OnSurfaceVariant">MaterialDarkTheme.OnSurfaceVariant</see>
     /// </default>
-    /// <remarks>This property has no effect if <see cref="IBorderElement.BorderWidth">IBorderElement.BorderWidth</see> is set to 0. On Android this property will not have an effect unless <see cref="VisualElement.BackgroundColor">VisualElement.BackgroundColor</see> is set to a non-default color.</remarks>
+    /// <remarks>This property has no effect if <see cref="BorderWidth">BorderWidth</see> is set to 0.</remarks>
     public Color BorderColor
     {
         get => (Color)GetValue(BorderColorProperty);
@@ -475,8 +613,9 @@ public abstract partial class MaterialInputBase : IValidableView
     /// Gets or sets the corner radius for the input, in device-independent units. This is a bindable property.
     /// </summary>
     /// <default>
-    /// CornerRadius(0)
+    /// Filled: CornerRadius(4,4,0,0) - Outlined: CornerRadius(4)
     /// </default>
+    /// <remarks>When <see cref="Type">Type</see> is <see cref="MaterialInputType.Filled">MaterialInputType.Filled</see>, only the top corners of the value are used: the bottom corners are always 0.</remarks>
     public CornerRadius CornerRadius
     {
         get => (CornerRadius)GetValue(CornerRadiusProperty);
@@ -489,7 +628,7 @@ public abstract partial class MaterialInputBase : IValidableView
     /// <default>
     /// 1
     /// </default>
-    /// <remarks>Set this value to a non-zero value in order to have a visible border.</remarks>
+    /// <remarks>Set this value to a non-zero value in order to have a visible border. While it keeps its default value, the border width follows the Material Design specification for the current state (2 when focused).</remarks>
     public double BorderWidth
     {
         get => (double)GetValue(BorderWidthProperty);
@@ -507,10 +646,10 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Allows you to display a leading icon (bitmap image) on the input. This is a bindable property.
+    /// Gets or sets a leading icon (bitmap image) displayed on the input. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     /// <remarks>For more options see <see cref="MaterialIconButton">MaterialIconButton</see>.</remarks>
     public ImageSource LeadingIcon
@@ -520,10 +659,10 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Allows you to display a trailing icon (bitmap image) on the input. This is a bindable property.
+    /// Gets or sets a trailing icon (bitmap image) displayed on the input. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>. <see cref="MaterialPicker">MaterialPicker</see>, <see cref="MaterialDatePicker">MaterialDatePicker</see> and <see cref="MaterialTimePicker">MaterialTimePicker</see> default to <see cref="MaterialIcon.Picker">MaterialIcon.Picker</see>, <see cref="MaterialIcon.DatePicker">MaterialIcon.DatePicker</see> and <see cref="MaterialIcon.TimePicker">MaterialIcon.TimePicker</see> respectively.
     /// </default>
     /// <remarks>For more options see <see cref="MaterialIconButton">MaterialIconButton</see>.</remarks>
     public ImageSource TrailingIcon
@@ -533,10 +672,10 @@ public abstract partial class MaterialInputBase : IValidableView
     }
     
     /// <summary>
-    /// Allows you to display a trailing icon when input has error. This is a bindable property.
+    /// Gets or sets the trailing icon displayed when the input has an error. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see cref="MaterialIcon.Error">MaterialIcon.Error</see>
     /// </default>
     /// <remarks>For more options see <see cref="MaterialIconButton">MaterialIconButton</see>.</remarks>
     public ImageSource ErrorIcon
@@ -550,8 +689,9 @@ public abstract partial class MaterialInputBase : IValidableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
+    /// <remarks>If <see cref="Label">Label</see> is empty, setting the placeholder also sets the label to the same text.</remarks>
     public string Placeholder
     {
         get => (string)GetValue(PlaceholderProperty);
@@ -563,7 +703,7 @@ public abstract partial class MaterialInputBase : IValidableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     public string Label
     {
@@ -572,7 +712,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
     
     /// <summary>
-    /// Gets or sets if the label is always displayed.
+    /// Gets or sets whether the label is always displayed.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -589,7 +729,7 @@ public abstract partial class MaterialInputBase : IValidableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     public string SupportingText
     {
@@ -599,7 +739,6 @@ public abstract partial class MaterialInputBase : IValidableView
 
     /// <summary>
     /// Gets or sets the <see cref="Color">color</see> for the text of the input.
-    /// This is a bindable property.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -613,7 +752,7 @@ public abstract partial class MaterialInputBase : IValidableView
 
 #nullable enable
     /// <summary>
-    /// Gets or sets the <see cref="Color">color</see> for the leading button icon of the input.
+    /// Gets or sets the <see cref="Color">color</see> for the leading icon of the input.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -626,7 +765,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets the <see cref="Color">color</see> for the trailing button icon of the input.
+    /// Gets or sets the <see cref="Color">color</see> for the trailing icon of the input.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -640,8 +779,9 @@ public abstract partial class MaterialInputBase : IValidableView
 #nullable disable
 
     /// <summary>
-    /// Gets state focused entry
+    /// Gets or sets whether the input has focus. This is a bindable property.
     /// </summary>
+    /// <remarks>This value is updated by the control when the inner input gains or loses focus.</remarks>
     /// <default>
     /// False
     /// </default>
@@ -668,13 +808,13 @@ public abstract partial class MaterialInputBase : IValidableView
     /// Gets or sets the command to invoke when the input is tapped.
     /// </summary>
     /// <default>
-    /// null
+    /// A command that focuses the input.
     /// </default>
     /// <remarks>This property is used internally, and it's recommended to avoid setting it directly.</remarks>
     public ICommand InputTapCommand { get; set; }
 
     /// <summary>
-    /// Gets or sets font family for input.
+    /// Gets or sets the font family for the text of the input.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -687,7 +827,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets font size for input.
+    /// Gets or sets the font size for the text of the input.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -703,6 +843,9 @@ public abstract partial class MaterialInputBase : IValidableView
     /// Gets or sets a value that indicates whether the font for the text of this input is bold, italic, or neither.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="FontAttributes.None">FontAttributes.None</see>
+    /// </default>
     public FontAttributes FontAttributes
     {
         get => (FontAttributes)GetValue(FontAttributesProperty);
@@ -710,7 +853,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
     
     /// <summary>
-    /// Gets or sets font family for placeholder.
+    /// Gets or sets the font family for the placeholder.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -723,7 +866,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets font size for placeholder.
+    /// Gets or sets the font size for the placeholder.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -736,7 +879,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets text color for placeholder.
+    /// Gets or sets the text color for the placeholder.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -749,7 +892,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets line break mode for placeholder.
+    /// Gets or sets the line break mode for the placeholder.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -762,7 +905,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets text color for label.
+    /// Gets or sets the text color for the label.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -775,7 +918,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets font size for label.
+    /// Gets or sets the font size for the label.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -788,7 +931,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets font family for label.
+    /// Gets or sets the font family for the label.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -801,12 +944,13 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets margin for label.
+    /// Gets or sets the margin for the label.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Thickness(0)
+    /// Filled: Thickness(0). Outlined: Thickness(12,0,0,0)
     /// </default>
+    /// <remarks>While it isn't set, the value follows <see cref="Type">Type</see>. Once you set it, your value is kept when the type, focus or error state changes.</remarks>
     public Thickness LabelMargin
     {
         get => (Thickness)GetValue(LabelMarginProperty);
@@ -814,12 +958,13 @@ public abstract partial class MaterialInputBase : IValidableView
     }
     
     /// <summary>
-    /// Gets or sets padding for label.
+    /// Gets or sets the padding for the label.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// Filled: Thickness(0). Outlined: Thickness(4,1)
     /// </default>
+    /// <remarks>While it isn't set, the value follows <see cref="Type">Type</see>. Once you set it, your value is kept when the type, focus or error state changes.</remarks>
     public Thickness LabelPadding
     {
         get => (Thickness)GetValue(LabelPaddingProperty);
@@ -827,7 +972,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets line break mode for label. This is a bindable property.
+    /// Gets or sets the line break mode for the label. This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="LineBreakMode.NoWrap">LineBreakMode.NoWrap</see>
@@ -839,7 +984,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets text color for supporting text. This is a bindable property.
+    /// Gets or sets the text color for the supporting text. This is a bindable property.
     /// </summary>
     /// <default>
     ///  Light: <see cref="MaterialLightTheme.OnSurfaceVariant">MaterialLightTheme.OnSurfaceVariant</see> - Dark: <see cref="MaterialDarkTheme.OnSurfaceVariant">MaterialDarkTheme.OnSurfaceVariant</see>
@@ -851,7 +996,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets font family for supporting text. This is a bindable property.
+    /// Gets or sets the font family for the supporting text. This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="MaterialFontFamily.Default">MaterialFontFamily.Default</see>
@@ -863,7 +1008,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets font size for supporting text. This is a bindable property.
+    /// Gets or sets the font size for the supporting text. This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="MaterialFontSize.BodySmall">MaterialFontSize.BodySmall</see>: Tablet = 15 / Phone = 12
@@ -875,7 +1020,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets margin for supporting text. This is a bindable property.
+    /// Gets or sets the margin for the supporting text. This is a bindable property.
     /// </summary>
     /// <default>
     /// Thickness(16, 4)
@@ -887,8 +1032,8 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets line break mode for supporting text. This is a bindable property.
-    /// </summary>    
+    /// Gets or sets the line break mode for the supporting text. This is a bindable property.
+    /// </summary>
     /// <default>
     /// <see cref="LineBreakMode.NoWrap">LineBreakMode.NoWrap</see>
     /// </default>
@@ -899,10 +1044,10 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets a Leading icon command. This is a bindable property.
+    /// Gets or sets the command to invoke when the leading icon is tapped. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// A command that focuses the input.
     /// </default>
     public ICommand LeadingIconCommand
     {
@@ -911,10 +1056,10 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets a Leading icon command parameter. This is a bindable property.
+    /// Gets or sets the parameter to pass to <see cref="LeadingIconCommand">LeadingIconCommand</see>. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     public object LeadingIconCommandParameter
     {
@@ -923,10 +1068,10 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets a Trailing Icon command. This is a bindable property.
+    /// Gets or sets the command to invoke when the trailing icon is tapped. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// A command that focuses the input.
     /// </default>
     public ICommand TrailingIconCommand
     {
@@ -935,10 +1080,10 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets a Trailing Icon command parameter. This is a bindable property.
+    /// Gets or sets the parameter to pass to <see cref="TrailingIconCommand">TrailingIconCommand</see>. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     public object TrailingIconCommandParameter
     {
@@ -947,11 +1092,12 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets a Command to be invoked when input is Focused. This is a bindable property.
+    /// Gets or sets the command to invoke when the input gains focus. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
+    /// <remarks>The command is executed with a <see langword="null"/> parameter.</remarks>
     public ICommand FocusedCommand
     {
         get => (ICommand)GetValue(FocusedCommandProperty);
@@ -959,11 +1105,12 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets a Command to be invoked when input is Unfocused. This is a bindable property.
+    /// Gets or sets the command to invoke when the input loses focus. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
+    /// <remarks>The command is executed with a <see langword="null"/> parameter.</remarks>
     public ICommand UnfocusedCommand
     {
         get => (ICommand)GetValue(UnfocusedCommandProperty);
@@ -971,7 +1118,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets if the input has an error. This is a bindable property.
+    /// Gets or sets whether the input has an error. This is a bindable property.
     /// </summary>
     /// <default>
     /// False
@@ -987,10 +1134,10 @@ public abstract partial class MaterialInputBase : IValidableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="ErrorAnimationTypes.Shake">ErrorAnimationTypes.Shake</see>
+    /// <see cref="MaterialAnimation.ErrorAnimationType">MaterialAnimation.ErrorAnimationType</see>: <see cref="ErrorAnimationTypes.None">ErrorAnimationTypes.None</see>
     /// </default>
     /// <remarks>
-    /// This property will only be considered if the <see cref="ErrorAnimation">ErrorAnimation</see> property is <see langword="null">null</see>.
+    /// This property will only be considered if the <see cref="ErrorAnimation">ErrorAnimation</see> property is <see langword="null"/>.
     /// </remarks>
     public ErrorAnimationTypes ErrorAnimationType
     {
@@ -1002,6 +1149,9 @@ public abstract partial class MaterialInputBase : IValidableView
     /// Gets or sets a custom animation to be executed when the control has an error.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     /// <remarks>
     /// When this property is set, the <see cref="ErrorAnimationType">ErrorAnimationType</see> property is ignored.
     /// </remarks>
@@ -1012,8 +1162,11 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Gets or sets the height request
+    /// Gets or sets the desired height of the input. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// 48
+    /// </default>
     public new double HeightRequest
     {
         get => (double)GetValue(HeightRequestProperty);
@@ -1022,7 +1175,11 @@ public abstract partial class MaterialInputBase : IValidableView
     
     /// <summary>
     /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     /// <remarks>
     /// This value may only be set once on an element.
     /// 
@@ -1046,13 +1203,23 @@ public abstract partial class MaterialInputBase : IValidableView
 
     #region Events
     
+    /// <summary>
+    /// Occurs when the input gains focus.
+    /// </summary>
     public new event EventHandler<FocusEventArgs> Focused;
+
+    /// <summary>
+    /// Occurs when the input loses focus.
+    /// </summary>
     public new event EventHandler<FocusEventArgs> Unfocused;
     
     #endregion Events
     
     #region Constructor
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialInputBase"/> class.
+    /// </summary>
     protected MaterialInputBase()
     {
         InitializeComponent();
@@ -1066,7 +1233,17 @@ public abstract partial class MaterialInputBase : IValidableView
 
     private void SetLabelMargin(MaterialInputType type)
     {
-        LabelMargin = GetDefaultLabelMargin(type);
+        if (_isLabelMarginSetByUser) return;
+
+        _isApplyingDefaultLabelLayout = true;
+        try
+        {
+            LabelMargin = GetDefaultLabelMargin(type);
+        }
+        finally
+        {
+            _isApplyingDefaultLabelLayout = false;
+        }
     }
 
     private Thickness GetDefaultLabelMargin(MaterialInputType type)
@@ -1081,12 +1258,20 @@ public abstract partial class MaterialInputBase : IValidableView
     
     private void SetLabelPadding(MaterialInputType type)
     {
-        if (_defaultLabelPadding.TryGetValue(type, out Thickness padding))
+        if (_isLabelPaddingSetByUser || !_defaultLabelPadding.TryGetValue(type, out Thickness padding)) return;
+
+        _isApplyingDefaultLabelLayout = true;
+        try
         {
             LabelPadding = padding;
         }
+        finally
+        {
+            _isApplyingDefaultLabelLayout = false;
+        }
     }
 
+    /// <inheritdoc />
     protected override void OnPropertyChanged([CallerMemberName] string propertyName = null)
     {
         base.OnPropertyChanged(propertyName);
@@ -1116,6 +1301,10 @@ public abstract partial class MaterialInputBase : IValidableView
         SetControlTemplate(Type);
     }
 
+    /// <summary>
+    /// Called when the input is added to a window, before <see cref="SetControlTemplate(MaterialInputType)"/>.
+    /// Subscribe here to the events of the inner control, such as its focus changes.
+    /// </summary>
     protected abstract void OnControlAppearing();
 
     private void OnDisappearing()
@@ -1123,8 +1312,17 @@ public abstract partial class MaterialInputBase : IValidableView
         OnControlDisappearing();
     }
 
+    /// <summary>
+    /// Called when the input is removed from its window.
+    /// Unsubscribe here from the events subscribed in <see cref="OnControlAppearing"/>.
+    /// </summary>
     protected abstract void OnControlDisappearing();
 
+    /// <summary>
+    /// Applies the template, enabled state, corner radius, label margin and padding, border width and background
+    /// that match the given type and the current focus and error state.
+    /// </summary>
+    /// <param name="type">The input type to apply.</param>
     protected void UpdateLayoutAfterTypeChanged(MaterialInputType type)
     {
         SetTemplate(type);
@@ -1180,6 +1378,11 @@ public abstract partial class MaterialInputBase : IValidableView
         }
     }
 
+    /// <summary>
+    /// Adjusts the inner control to the given type, for example its alignment and margins.
+    /// Called when the input appears.
+    /// </summary>
+    /// <param name="type">The input type to apply.</param>
     protected abstract void SetControlTemplate(MaterialInputType type);
 
     private MaterialInputTypeStates GetCurrentTypeState(MaterialInputType type)
@@ -1196,6 +1399,10 @@ public abstract partial class MaterialInputBase : IValidableView
         return type == MaterialInputType.Filled ? MaterialInputTypeStates.FilledNormal : MaterialInputTypeStates.OutlinedNormal;
     }
 
+    /// <summary>
+    /// Gets the name of the visual state that matches the current focus, error and enabled state.
+    /// </summary>
+    /// <returns>One of the <see cref="MaterialInputCommonStates"/> names.</returns>
     protected string GetCurrentVisualState()
     {
         if (IsFocused)
@@ -1215,8 +1422,18 @@ public abstract partial class MaterialInputBase : IValidableView
         UpdateLayoutAfterStatusChanged(type);
     }
 
+    /// <summary>
+    /// Applies <see cref="IsEnabled"/> to the inner control.
+    /// Called when the type or the enabled state changes.
+    /// </summary>
     protected abstract void SetControlIsEnabled();
     
+    /// <summary>
+    /// Handles a focus change of the inner control: updates <see cref="IsFocused"/>, the visual state and the layout,
+    /// then runs <see cref="FocusedCommand"/> or <see cref="UnfocusedCommand"/> and raises <see cref="Focused"/> or <see cref="Unfocused"/>.
+    /// </summary>
+    /// <param name="sender">The inner control.</param>
+    /// <param name="e">The focus event data.</param>
     protected virtual void ContentFocusChanged(object sender, FocusEventArgs e)
     {
         IsFocused = e.IsFocused;
@@ -1241,11 +1458,19 @@ public abstract partial class MaterialInputBase : IValidableView
         }
     }
     
+    /// <summary>
+    /// Determines whether <see cref="FocusedCommand"/> runs when the input gets focus.
+    /// </summary>
+    /// <returns><see langword="true"/> when the command is set and can run; otherwise, <see langword="false"/>.</returns>
     protected virtual bool CanExecuteFocusedCommand()
     {
         return FocusedCommand?.CanExecute(null) ?? false;
     }
 
+    /// <summary>
+    /// Determines whether <see cref="UnfocusedCommand"/> runs when the input loses focus.
+    /// </summary>
+    /// <returns><see langword="true"/> when the command is set and can run; otherwise, <see langword="false"/>.</returns>
     protected virtual bool CanExecuteUnfocusedCommand()
     {
         return UnfocusedCommand?.CanExecute(null) ?? false;
@@ -1336,10 +1561,10 @@ public abstract partial class MaterialInputBase : IValidableView
                     // Set by user
                     inputBorder.StrokeShape = new RoundRectangle { CornerRadius = CornerRadius };
                 }
-                else if (type == MaterialInputType.Filled
-                    && (CornerRadius.BottomLeft > 0 || CornerRadius.BottomRight > 0))
+                else if (type == MaterialInputType.Filled)
                 {
-                    // Set by user
+                    // Set by user. Filled inputs have square bottom corners, so only the top ones apply. A value with
+                    // both bottom corners at 0 (e.g. 8,8,0,0) used to be ignored and the default kept.
                     inputBorder.StrokeShape = new RoundRectangle { CornerRadius = new CornerRadius(CornerRadius.TopLeft, CornerRadius.TopRight, 0, 0) };
                 }
             }
@@ -1355,6 +1580,17 @@ public abstract partial class MaterialInputBase : IValidableView
 
     #region Styles
 
+    /// <summary>
+    /// Creates the visual states shared by the inputs: the colors of the Normal, Disabled, Focused and Error states, and an
+    /// ErrorFocused state with no setters.
+    /// </summary>
+    /// <returns>A list with the CommonStates visual state group.</returns>
+    /// <remarks>
+    /// The library no longer uses this method. The inputs take their visual states from their default styles, such as
+    /// <see cref="MaterialTextFieldStyles"/>, which follow light and dark theme changes. This method reads the colors of the
+    /// current theme once, so its states keep those colors after the theme changes. It will be removed in a future major version.
+    /// </remarks>
+    [Obsolete("The inputs no longer use these visual states: they come from the default style of each input, which follows theme changes. This method will be removed in a future major version.")]
     protected static VisualStateGroupList GetBaseStyles()
     {
         var commonStatesGroup = new VisualStateGroup { Name = nameof(VisualStateManager.CommonStates) };
@@ -1638,9 +1874,19 @@ public abstract partial class MaterialInputBase : IValidableView
     #endregion Styles
 }
 
+/// <summary>
+/// Visual state names used by Material input controls, in addition to the common <see cref="VisualStateManager.CommonStates">VisualStateManager.CommonStates</see>.
+/// </summary>
 public abstract class MaterialInputCommonStates : VisualStateManager.CommonStates
 {
+    /// <summary>
+    /// Visual state applied when the input has an error and is not focused.
+    /// </summary>
     public const string Error = "Error";
+
+    /// <summary>
+    /// Visual state applied when the input has an error and is focused.
+    /// </summary>
     public const string ErrorFocused = "ErrorFocused";
 }
 

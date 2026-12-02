@@ -1,14 +1,14 @@
 ﻿namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Defines alignment for a VisualElement
+/// Defines the alignment of a VisualElement.
 /// </summary>
 public enum Align
 {
-    /// <summary>Start</summary>
+    /// <summary>Start: Aligns to the start.</summary>
     Start,
-    /// <summary>Center</summary>
+    /// <summary>Center: Aligns to the center.</summary>
     Center,
-    /// <summary>End</summary>
+    /// <summary>End: Aligns to the end.</summary>
     End
 }

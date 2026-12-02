@@ -2,15 +2,18 @@
 namespace HorusStudio.Maui.MaterialDesignControls
 {
     /// <summary>
-    /// Elevation is the distance between two surfaces on the z-axis <see href="https://m3.material.io/styles/elevation/overview">see here.</see>
+    /// Elevation is the distance between two surfaces on the z-axis. See the <see href="https://m3.material.io/styles/elevation/overview">Material Design elevation guidelines</see>.
     /// </summary>
 	public static class MaterialElevation
 	{
+        /// <summary>
+        /// Gets or sets the shadow of elevation level 1.
+        /// </summary>
         /// <default>
-        /// <br> Brush = Material.Shadow </br>
-        /// <br> Radius = Android: 5 / MacOS,Windows,iOS: 1.5f </br>
-        /// <br> Opacity = Android: 0.3f / MacOS,Windows,iOS: 0.35f </br>
-        /// <br> Offset = Android: new Point(-0.5, 2) / MacOS,Windows,iOS: new Point(0, 1.5) </br>
+        /// <br> Brush = MaterialLightTheme.Shadow </br>
+        /// <br> Radius = Android: 5 / iOS and Mac Catalyst: 1.5f </br>
+        /// <br> Opacity = Android: 0.3f / iOS and Mac Catalyst: 0.35f </br>
+        /// <br> Offset = Android: new Point(-0.5, 2) / iOS and Mac Catalyst: new Point(0, 1.5) </br>
         /// </default>
         public static Shadow Level1 { get; set; } = new Shadow
         {
@@ -20,11 +23,14 @@ namespace HorusStudio.Maui.MaterialDesignControls
             Offset = DeviceInfo.Platform == DevicePlatform.Android ? new Point(-0.5, 2) : new Point(0, 1.5)
         };
 
+        /// <summary>
+        /// Gets or sets the shadow of elevation level 2.
+        /// </summary>
         /// <default>
-        /// <br> Brush = Material.Shadow </br>
-        /// <br> Radius = Android: 7 / MacOS,Windows,iOS: 1.8f </br>
-        /// <br> Opacity = Android: 0.35f / MacOS,Windows,iOS: 0.38f </br>
-        /// <br> Offset = Android: new Point(-1, 2.5) / MacOS,Windows,iOS: new Point(0, 2) </br>
+        /// <br> Brush = MaterialLightTheme.Shadow </br>
+        /// <br> Radius = Android: 7 / iOS and Mac Catalyst: 1.8f </br>
+        /// <br> Opacity = Android: 0.35f / iOS and Mac Catalyst: 0.38f </br>
+        /// <br> Offset = Android: new Point(-1, 2.5) / iOS and Mac Catalyst: new Point(0, 2) </br>
         /// </default>
         public static Shadow Level2 { get; set; } = new Shadow
         {
@@ -34,11 +40,14 @@ namespace HorusStudio.Maui.MaterialDesignControls
             Offset = DeviceInfo.Platform == DevicePlatform.Android ? new Point(-1, 2.5) : new Point(0, 2)
         };
 
+        /// <summary>
+        /// Gets or sets the shadow of elevation level 3.
+        /// </summary>
         /// <default>
-        /// <br> Brush = Material.Shadow </br>
-        /// <br> Radius = Android: 10 / MacOS,Windows,iOS: 2.4f </br>
-        /// <br> Opacity = Android: 0.4f / MacOS,Windows,iOS: 0.38f </br>
-        /// <br> Offset = Android: new Point(-1.5, 4) / MacOS,Windows,iOS: new Point(0, 2.4) </br>
+        /// <br> Brush = MaterialLightTheme.Shadow </br>
+        /// <br> Radius = Android: 10 / iOS and Mac Catalyst: 2.4f </br>
+        /// <br> Opacity = Android: 0.4f / iOS and Mac Catalyst: 0.38f </br>
+        /// <br> Offset = Android: new Point(-1.5, 4) / iOS and Mac Catalyst: new Point(0, 2.4) </br>
         /// </default>
         public static Shadow Level3 { get; set; } = new Shadow
         {
@@ -48,11 +57,14 @@ namespace HorusStudio.Maui.MaterialDesignControls
             Offset = DeviceInfo.Platform == DevicePlatform.Android ? new Point(-1.5, 4) : new Point(0, 2.4)
         };
 
+        /// <summary>
+        /// Gets or sets the shadow of elevation level 4.
+        /// </summary>
         /// <default>
-        /// <br> Brush = Material.Shadow </br>
-        /// <br> Radius = Android: 12 / MacOS,Windows,iOS: 2.8f </br>
-        /// <br> Opacity = Android: 0.45f / MacOS,Windows,iOS: 0.4f </br>
-        /// <br> Offset = Android: new Point(-2.5, 4.5) / MacOS,Windows,iOS: new Point(0, 2.6) </br>
+        /// <br> Brush = MaterialLightTheme.Shadow </br>
+        /// <br> Radius = Android: 12 / iOS and Mac Catalyst: 2.8f </br>
+        /// <br> Opacity = Android: 0.45f / iOS and Mac Catalyst: 0.4f </br>
+        /// <br> Offset = Android: new Point(-2.5, 4.5) / iOS and Mac Catalyst: new Point(0, 2.6) </br>
         /// </default>
         public static Shadow Level4 { get; set; } = new Shadow
         {
@@ -62,11 +74,14 @@ namespace HorusStudio.Maui.MaterialDesignControls
             Offset = DeviceInfo.Platform == DevicePlatform.Android ? new Point(-2.5, 4.5) : new Point(0, 2.6)
         };
 
+        /// <summary>
+        /// Gets or sets the shadow of elevation level 5.
+        /// </summary>
         /// <default>
-        /// <br> Brush = Material.Shadow </br>
-        /// <br> Radius = Android: 16 / MacOS,Windows,iOS: 3.4f </br>
-        /// <br> Opacity = Android: 0.5f / MacOS,Windows,iOS: 0.45f </br>
-        /// <br> Offset = Android: new Point(-3.5, 5) / MacOS,Windows,iOS: new Point(0, 3) </br>
+        /// <br> Brush = MaterialLightTheme.Shadow </br>
+        /// <br> Radius = Android: 16 / iOS and Mac Catalyst: 3.4f </br>
+        /// <br> Opacity = Android: 0.5f / iOS and Mac Catalyst: 0.45f </br>
+        /// <br> Offset = Android: new Point(-3.5, 5) / iOS and Mac Catalyst: new Point(0, 3) </br>
         /// </default>
         public static Shadow Level5 { get; set; } = new Shadow
         {

@@ -1,16 +1,16 @@
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Define <see cref="IMaterialSnackbar">Snackbar</see> position on screen
+/// Defines the position of a <see cref="IMaterialSnackbar">Snackbar</see> on the screen.
 /// </summary>
 public enum MaterialSnackbarPosition
 {
     /// <summary>
-    /// Display at bottom of screen             
+    /// Displayed at the bottom of the screen.
     /// </summary>
     Bottom,
     /// <summary>
-    /// Display at top of screen
+    /// Displayed at the top of the screen.
     /// </summary>
     Top
 }
@@ -18,7 +18,7 @@ public enum MaterialSnackbarPosition
 /// <summary>
 /// User-defined configuration to display a <see cref="IMaterialSnackbar">Snackbar</see>.
 /// </summary>
-/// <param name="message">Message to be displayed on snackbar</param>
+/// <param name="message">Message to be displayed on the snackbar.</param>
 /// <example>
 ///
 /// <img>https://raw.githubusercontent.com/HorusSoftwareUY/MaterialDesignControlsPlugin/develop/screenshots/MaterialSnackbar.gif</img>
@@ -28,8 +28,8 @@ public enum MaterialSnackbarPosition
 /// IMaterialSnackbar _snackbar = ...
 /// var config = new MaterialSnackbarConfig("Lorem ipsum dolor sit amet")
 /// {
-///     LeadingIcon = new MaterialSnackbarConfig.IconConfig("info.png", () => Console.WriteLine("Leading icon tapped!"))),
-///     TrailingIcon = new MaterialSnackbarConfig.IconConfig("ic_close.png", () => Console.WriteLine("Trailing icon tapped!")))
+///     LeadingIcon = new MaterialSnackbarConfig.IconConfig("info.png", () => Console.WriteLine("Leading icon tapped!")),
+///     TrailingIcon = new MaterialSnackbarConfig.IconConfig("ic_close.png", () => Console.WriteLine("Trailing icon tapped!"))
 /// };
 /// _snackbar.Show(config);
 /// </code>
@@ -144,10 +144,10 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Determines how <see cref="Text">Text</see> is shown by default when the length is overflowing the size of this snackbar.
+    /// Line break mode to be applied by default to the <see cref="Message">Message</see> of every <see cref="IMaterialSnackbar">Snackbar</see> that doesn't set one.
     /// </summary>
     /// <default>
-    /// LineBreakMode.WordWrap
+    /// <see cref="LineBreakMode.WordWrap">LineBreakMode.WordWrap</see>
     /// </default>
     public static LineBreakMode DefaultLineBreakMode
     {
@@ -156,11 +156,10 @@ public class MaterialSnackbarConfig(string message)
     }
 
     /// <summary>
-    /// Gets or sets a value that indicates whether the font for the text of this snackbar is bold, italic, or neither.
-    /// This is a bindable property.
+    /// Font attributes (bold, italic or neither) to be applied by default to the text of every <see cref="IMaterialSnackbar">Snackbar</see> that doesn't set them.
     /// </summary>
-    /// /// <default>
-    /// FontAttributes.None
+    /// <default>
+    /// <see cref="FontAttributes.None">FontAttributes.None</see>
     /// </default>
     public static FontAttributes DefaultFontAttributes
     {
@@ -213,9 +212,10 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Duration applied by default to every <see cref="IMaterialSnackbar">Snackbar</see> that doesn't set one.
+    /// Duration to be applied by default to every <see cref="IMaterialSnackbar">Snackbar</see> that doesn't set one.
     /// </summary>
     /// <default>3 seconds</default>
+    /// <remarks>A value less than or equal to zero keeps the snackbar visible until it is dismissed.</remarks>
     public static TimeSpan DefaultDuration { get; set; } = TimeSpan.FromSeconds(3);
     
     /// <summary>
@@ -247,12 +247,12 @@ public class MaterialSnackbarConfig(string message)
     #region Properties
     
     /// <summary>
-    /// Gets text to be displayed on snackbar.
+    /// Gets the text to be displayed on the snackbar.
     /// </summary>
     public string Message { get; } = message;
     
     /// <summary>
-    /// Gets or sets a color that describes the background color of snackbar.
+    /// Gets or sets the background color of the snackbar.
     /// </summary>
     /// <default>
     /// Light: <see cref="MaterialLightTheme.InverseSurface">MaterialLightTheme.InverseSurface</see> - Dark: <see cref="MaterialDarkTheme.InverseSurface">MaterialDarkTheme.InverseSurface</see>
@@ -264,7 +264,7 @@ public class MaterialSnackbarConfig(string message)
     }
 
     /// <summary>
-    /// Gets or sets corner radius for snackbar
+    /// Gets or sets the corner radius of the snackbar.
     /// </summary>
     /// <default>8</default>
     public float CornerRadius
@@ -274,7 +274,7 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Gets or sets text size for snackbar.
+    /// Gets or sets the text font size of the snackbar.
     /// </summary>
     /// <default>
     /// <see cref="MaterialFontSize.BodyMedium">MaterialFontSize.BodyMedium</see>
@@ -286,7 +286,7 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Gets or sets character spacing for snackbar.
+    /// Gets or sets the text character spacing of the snackbar.
     /// </summary>
     /// <default>
     /// 0
@@ -298,10 +298,10 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Determines how <see cref="Text">Text</see> is shown when the length is overflowing the size of this snackbar.
+    /// Gets or sets how the <see cref="Message">Message</see> is shown when its length overflows the size of the snackbar.
     /// </summary>
     /// <default>
-    /// LineBreakMode.WordWrap
+    /// <see cref="LineBreakMode.WordWrap">LineBreakMode.WordWrap</see>
     /// </default>
     public LineBreakMode LineBreakMode
     {
@@ -310,11 +310,10 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Gets or sets a value that indicates whether the font for the text of this snackbar is bold, italic, or neither.
-    /// This is a bindable property.
+    /// Gets or sets a value that indicates whether the font for the text of the snackbar is bold, italic, or neither.
     /// </summary>
-    /// /// <default>
-    /// FontAttributes.None
+    /// <default>
+    /// <see cref="FontAttributes.None">FontAttributes.None</see>
     /// </default>
     public FontAttributes FontAttributes
     {
@@ -323,7 +322,7 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Gets or sets a color for text on snackbar.
+    /// Gets or sets the text color of the snackbar.
     /// </summary>
     /// <default>
     /// Light: <see cref="MaterialLightTheme.InverseOnSurface">MaterialLightTheme.InverseOnSurface</see> - Dark: <see cref="MaterialDarkTheme.InverseOnSurface">MaterialDarkTheme.InverseOnSurface</see>
@@ -335,7 +334,7 @@ public class MaterialSnackbarConfig(string message)
     }
 
     /// <summary>
-    /// Gets or sets snackbar margin.
+    /// Gets or sets the margin of the snackbar.
     /// </summary>
     /// <default>24</default>
     public Thickness Margin 
@@ -345,7 +344,7 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Gets or sets snackbar padding.
+    /// Gets or sets the padding of the snackbar.
     /// </summary>
     /// <default>16</default>
     public Thickness Padding 
@@ -355,7 +354,7 @@ public class MaterialSnackbarConfig(string message)
     }
 
     /// <summary>
-    /// Gets or sets snackbar position on screen.
+    /// Gets or sets the position of the snackbar on the screen.
     /// </summary>
     /// <default>
     /// <see cref="MaterialSnackbarPosition.Bottom">MaterialSnackbarPosition.Bottom</see>
@@ -367,9 +366,10 @@ public class MaterialSnackbarConfig(string message)
     }
 
     /// <summary>
-    /// Gets or sets time that snackbar will be displayed.
+    /// Gets or sets how long the snackbar is displayed.
     /// </summary>
     /// <default>3 seconds</default>
+    /// <remarks>A value less than or equal to zero keeps the snackbar visible until it is dismissed.</remarks>
     public TimeSpan Duration
     {
         get => _duration ?? DefaultDuration; 
@@ -377,39 +377,40 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Gets or sets configuration for leading icon, if available.
+    /// Gets or sets the configuration of the leading icon, if any.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
     public IconConfig? LeadingIcon { get; set; }
     
     /// <summary>
-    /// Gets or sets configuration for trailing icon, if available.
+    /// Gets or sets the configuration of the trailing icon, if any.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
     public IconConfig? TrailingIcon { get; set; }
     
     /// <summary>
-    /// Gets or sets configuration for custom action, if available.
+    /// Gets or sets the configuration of the action button, if any.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
     public ActionConfig? Action { get; set; }
     
     /// <summary>
-    /// Action to be executed when snackbar is dismissed.
+    /// Gets or sets an action to be executed when the snackbar is dismissed.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
+    /// <remarks>It is invoked whether the snackbar was shown with <see cref="IMaterialSnackbar.Show(MaterialSnackbarConfig)">Show</see> or <see cref="IMaterialSnackbar.ShowAsync(MaterialSnackbarConfig, CancellationToken)">ShowAsync</see>, and whether it is dismissed by its duration, its action button or a cancellation.</remarks>
     public Action? OnDismissed { get; set; }
     
     /// <summary>
-    /// Gets or sets space between snackbar components.
+    /// Gets or sets the space between the snackbar components.
     /// </summary>
     /// <default>16</default>
     public int Spacing
@@ -419,12 +420,13 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// Gets or sets a value that allows the automation framework to find and interact with the snackbar.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     /// <remarks>
-    /// This value may only be set once on an element.
-    /// 
-    /// When set on this control, the <see cref="AutomationId">AutomationId</see> is also used as a base identifier for its internal elements:
+    /// When set, the <see cref="AutomationId">AutomationId</see> is also used as a base identifier for its internal elements:
     /// - The snackbar's message label uses the identifier "{AutomationId}_Message".
     /// - The snackbar's leading icon uses the identifier "{AutomationId}_LeadingIcon".
     /// - The snackbar's trailing icon uses the identifier "{AutomationId}_TrailingIcon".
@@ -466,22 +468,22 @@ public class MaterialSnackbarConfig(string message)
     }
     
     /// <summary>
-    /// User-defined configuration for an icon button on <see cref="IMaterialSnackbar">Snackbar</see>.
+    /// User-defined configuration for an icon button on a <see cref="IMaterialSnackbar">Snackbar</see>.
     /// </summary>
-    /// <param name="source">Icon <see cref="ImageSource">source</see></param>
-    /// <param name="action">Action to be executed when icon is tapped</param>
+    /// <param name="source">Icon <see cref="ImageSource">source</see>.</param>
+    /// <param name="action">Action to be executed when the icon is tapped.</param>
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
     public class IconConfig(ImageSource source, Action? action = null) : BaseActionConfig(action)
     {
         /// <summary>
-        /// Gets icon source
+        /// Gets the icon source.
         /// </summary>
-        /// <remarks>Required</remarks>
+        /// <remarks>Required.</remarks>
         public ImageSource Source { get; } = source;
 
         private int? _size;
         /// <summary>
-        /// Gets or sets icon size for Snackbar.
+        /// Gets or sets the icon size.
         /// </summary>
         /// <default>24</default>
         public int Size
@@ -492,22 +494,22 @@ public class MaterialSnackbarConfig(string message)
     }
 
     /// <summary>
-    /// User-defined configuration for an action button on <see cref="IMaterialSnackbar">Snackbar</see>
+    /// User-defined configuration for an action button on a <see cref="IMaterialSnackbar">Snackbar</see>.
     /// </summary>
-    /// <param name="text">Text for action button</param>
-    /// <param name="action">Action to be executed when button is tapped</param>
+    /// <param name="text">Text of the action button.</param>
+    /// <param name="action">Action to be executed when the button is tapped. Tapping the button also dismisses the snackbar.</param>
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
     public class ActionConfig(string text, Action action) : BaseActionConfig(action)
     {
         /// <summary>
-        /// Gets text for action button
+        /// Gets the text of the action button.
         /// </summary>
-        /// <remarks>Required</remarks>
+        /// <remarks>Required.</remarks>
         public string Text { get; } = text;
 
         private double? _fontSize;
         /// <summary>
-        /// Gets or sets font size for action text.
+        /// Gets or sets the font size of the action text.
         /// </summary>
         /// <default>
         /// <see cref="MaterialFontSize.BodyMedium">MaterialFontSize.BodyMedium</see>
@@ -520,7 +522,7 @@ public class MaterialSnackbarConfig(string message)
         
         private TextDecorations? _textDecorations;
         /// <summary>
-        /// Gets or sets <see cref="TextDecorations">TextDecorations</see> for action.
+        /// Gets or sets the <see cref="TextDecorations">TextDecorations</see> of the action text.
         /// </summary>
         /// <default>
         /// <see cref="TextDecorations.None">TextDecorations.None</see>
@@ -533,14 +535,14 @@ public class MaterialSnackbarConfig(string message)
     }
 
     /// <summary>
-    /// User-defined base configuration for actions on <see cref="IMaterialSnackbar">Snackbar</see>
+    /// User-defined base configuration for actions on a <see cref="IMaterialSnackbar">Snackbar</see>.
     /// </summary>
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
     public abstract class BaseActionConfig
     {
         private Color? _color;
         /// <summary>
-        /// Gets or sets color for action/icon.
+        /// Gets or sets the color of the action text or icon.
         /// </summary>
         /// <default>
         /// Action: [ Light: <see cref="MaterialLightTheme.InversePrimary">MaterialLightTheme.InversePrimary</see> - Dark: <see cref="MaterialDarkTheme.InversePrimary">MaterialDarkTheme.InversePrimary</see> ]
@@ -555,20 +557,27 @@ public class MaterialSnackbarConfig(string message)
         private Action? _action;
 
         /// <summary>
-        /// Gets or sets an action to be executed when action/icon is tapped.
+        /// Gets or sets an action to be executed when the action button or icon is tapped.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
-        /// <remarks>Required for action button</remarks>
+        /// <remarks>Required for the action button.</remarks>
         public Action? Action
         {
             get => _action; 
             set => _action = value;
         }
         
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BaseActionConfig">BaseActionConfig</see> class.
+        /// </summary>
         protected BaseActionConfig() {}
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BaseActionConfig">BaseActionConfig</see> class with an action.
+        /// </summary>
+        /// <param name="action">Action to be executed when the action button or icon is tapped.</param>
         protected BaseActionConfig(Action? action)
         {
             Action = action;
