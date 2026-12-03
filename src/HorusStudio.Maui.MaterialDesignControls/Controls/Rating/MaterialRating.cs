@@ -863,7 +863,7 @@ public class MaterialRating : ContentView
         var starPath = new Path
         {
             Data = CreateStarPathGeometry(size, size),
-            Fill = isSelected ? filledBrush : null,
+            Fill = isSelected ? filledBrush : null!, // Shape.Fill is annotated non-nullable but null (its default) means no fill
             Stroke = new SolidColorBrush(StrokeColor),
             StrokeThickness = StrokeThickness,
             VerticalOptions = LayoutOptions.Center,

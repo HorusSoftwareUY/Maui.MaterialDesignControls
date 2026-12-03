@@ -8,7 +8,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 public partial class MaterialPickerHandler : PickerHandler
 {
     /// <summary>
-    /// Property mapper for <see cref="MaterialPickerHandler"/>. It chains <see cref="PickerHandler.Mapper"/>,
+    /// Property mapper for <see cref="MaterialPickerHandler">MaterialPickerHandler</see>. It chains <see cref="PickerHandler.Mapper">PickerHandler.Mapper</see>,
     /// so customizations added here only apply to Material controls, never to standard MAUI pickers.
     /// </summary>
     public static new readonly PropertyMapper<IPicker, IPickerHandler> Mapper = new(PickerHandler.Mapper)

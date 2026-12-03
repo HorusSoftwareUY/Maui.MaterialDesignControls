@@ -16,13 +16,14 @@ internal class MaterialViewGroupController
     private static readonly Dictionary<string, MaterialViewGroupController> GroupControllers = new();
     
 	private readonly VisualElement _layout;
-	private string _groupName;
+	private string? _groupName;
 	private object? _selectedValue;
 	private IList<object>? _selectedValues;
 	private ICommand? _selectedValueChangedCommand;
 	private SelectionType _selectionType = SelectionType.Single;
 
-	internal string GroupName { get => _groupName; set => SetGroupName(value); }
+	[System.Diagnostics.CodeAnalysis.DisallowNull]
+	internal string? GroupName { get => _groupName; set => SetGroupName(value); }
 	internal object? SelectedValue { get => _selectedValue; set => SetSelectedValue(value); }
 	internal IList<object>? SelectedValues { get => _selectedValues; set => SetSelectedValues(value); }
 	internal ICommand? SelectedValueChangedCommand { get => _selectedValueChangedCommand; set => _selectedValueChangedCommand = value; }
@@ -41,13 +42,13 @@ internal class MaterialViewGroupController
 		_layout.ChildRemoved += ChildRemoved;
 	}
 
-	private void Unloaded(object sender, EventArgs e)
+	private void Unloaded(object? sender, EventArgs e)
 	{
 		_layout.Unloaded -= Unloaded;
 		_layout.ChildAdded -= ChildAdded;
 		_layout.ChildRemoved -= ChildRemoved;
 		
-		if (GroupControllers.TryGetValue(_groupName, out var controller) && controller == this)
+		if (_groupName is not null && GroupControllers.TryGetValue(_groupName, out var controller) && controller == this)
 		{
 			GroupControllers.Remove(_groupName);
 		}
@@ -61,7 +62,7 @@ internal class MaterialViewGroupController
 			UpdateGroupNames(_layout, _groupName);
 		}
 		
-		if (!GroupControllers.TryGetValue(_groupName, out _))
+		if (_groupName is not null && !GroupControllers.TryGetValue(_groupName, out _))
 		{
 			GroupControllers.Add(_groupName, this);
 		}
@@ -124,7 +125,7 @@ internal class MaterialViewGroupController
 		}
 	}
 
-	private void ChildAdded(object sender, ElementEventArgs e)
+	private void ChildAdded(object? sender, ElementEventArgs e)
 	{
 		if (string.IsNullOrEmpty(_groupName))
 		{
@@ -147,7 +148,7 @@ internal class MaterialViewGroupController
 		}
 	}
 
-	private void ChildRemoved(object sender, ElementEventArgs e)
+	private void ChildRemoved(object? sender, ElementEventArgs e)
 	{
 		if (e.Element is IGroupableView groupableView)
 		{
@@ -176,7 +177,8 @@ internal class MaterialViewGroupController
 	private void AddGroupableView(IGroupableView groupableView)
 	{
 		var propagateGroupName = MaterialViewGroup.GetPropagateGroupName(_layout);
-		if (propagateGroupName)
+		// Only reached from ChildAdded, after checking that the group name is set
+		if (propagateGroupName && _groupName is not null)
 		{
 			UpdateGroupName(groupableView, _groupName);
 		}

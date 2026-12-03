@@ -11,7 +11,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
 	{
         #region Attributes
 
-        private readonly static string DefaultFontFamily = MaterialFontFamily.Default;
+        private readonly static string? DefaultFontFamily = MaterialFontFamily.Default;
         private readonly static double DefaultFontSize = MaterialFontSize.LabelLarge;
         private readonly static Color DefaultBackgroundColor = new AppThemeBindingExtension { Light = MaterialLightTheme.Surface, Dark = MaterialDarkTheme.Surface }.GetValueForCurrentTheme<Color>();
         private readonly static Color DefaultTextColor = new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurface, Dark = MaterialDarkTheme.OnSurface }.GetValueForCurrentTheme<Color>();
@@ -266,13 +266,14 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         private class ItemSelectedToIconVisibleConverter(MaterialSegmentedButtonItem item) : IValueConverter
         {
-            public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+            // Bound to the item's IsSelected (bool) property, so value is always a boxed bool
+            public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
             {
-                if ((bool)value && item.SelectedIcon != null)
+                if ((bool)value! && item.SelectedIcon != null)
                 {
                     return true;
                 }
-                else if (!(bool)value && item.UnselectedIcon != null)
+                else if (!(bool)value! && item.UnselectedIcon != null)
                 {
                     return true;
                 }
@@ -282,7 +283,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
                 }
             }
 
-            public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+            public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
             {
                 throw new NotImplementedException();
             }
@@ -290,12 +291,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         private class ItemSelectedToIconConverter(MaterialSegmentedButtonItem item) : IValueConverter
         {
-            public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+            // Bound to the item's IsSelected (bool) property, so value is always a boxed bool
+            public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
             {
-                return (bool)value ? item.SelectedIcon : item.UnselectedIcon;
+                return (bool)value! ? item.SelectedIcon : item.UnselectedIcon;
             }
 
-            public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+            public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
             {
                 throw new NotImplementedException();
             }

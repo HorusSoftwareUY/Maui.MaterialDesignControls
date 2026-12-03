@@ -31,8 +31,8 @@ public partial class MaterialCheckBoxHandler
 
 internal class CustomCheckboxView : Microsoft.Maui.Platform.MauiCheckBox
 {
-    public Color Color { get; set; }
-    public Color TickColor { get; set; }
+    public Color? Color { get; set; }
+    public Color? TickColor { get; set; }
 
     public override void Draw(CGRect rect)
     {
@@ -46,7 +46,7 @@ internal class CustomCheckboxView : Microsoft.Maui.Platform.MauiCheckBox
         UIColor.FromCGColor(Colors.Transparent.ToCGColor()).SetFill();
         roundedRectPath.Fill();
 
-        if (this.IsEnabled || !this.IsChecked)
+        if ((this.IsEnabled || !this.IsChecked) && Color is not null)
         {
             context.SetLineWidth(2.0f);
             UIColor.FromCGColor(Color.ToCGColor()).SetStroke();
@@ -59,11 +59,12 @@ internal class CustomCheckboxView : Microsoft.Maui.Platform.MauiCheckBox
             );
 
             var borderPath = UIBezierPath.FromRoundedRect(borderRect, 2f);
-            context.AddPath(borderPath.CGPath);
+            if (borderPath.CGPath is { } borderCGPath)
+                context.AddPath(borderCGPath);
             context.StrokePath();
         }
 
-        if (this.IsChecked)
+        if (this.IsChecked && Color is not null && TickColor is not null)
         {
             UIColor.FromCGColor(Color.ToCGColor()).SetFill();
             roundedRectPath.Fill();

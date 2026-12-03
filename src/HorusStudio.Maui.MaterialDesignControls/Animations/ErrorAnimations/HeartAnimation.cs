@@ -11,7 +11,7 @@
         public double Scale { get; set; } = 1.1;
 
         /// <summary>
-        /// Gets or sets the duration of the animation in milliseconds. <see cref="ErrorAnimationTypes.Heart"/> uses 1200 ms.
+        /// Gets or sets the duration of the animation in milliseconds. <see cref="ErrorAnimationTypes.Heart">ErrorAnimationTypes.Heart</see> uses 1200 ms.
         /// </summary>
         public int Duration { get; set; } = 1000;
 

@@ -8,7 +8,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 public partial class MaterialDatePickerHandler : DatePickerHandler
 {
     /// <summary>
-    /// Property mapper for <see cref="MaterialDatePickerHandler"/>. It chains <see cref="DatePickerHandler.Mapper"/>,
+    /// Property mapper for <see cref="MaterialDatePickerHandler">MaterialDatePickerHandler</see>. It chains <see cref="DatePickerHandler.Mapper">DatePickerHandler.Mapper</see>,
     /// so customizations added here only apply to Material controls, never to standard MAUI date pickers.
     /// </summary>
     public static new readonly PropertyMapper<IDatePicker, IDatePickerHandler> Mapper = new(DatePickerHandler.Mapper)

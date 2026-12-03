@@ -333,7 +333,7 @@ public class MaterialTimePicker : MaterialInputBase
     }
 
     /// <summary>
-    /// Formats the time with <see cref="Format"/>, using DateTime semantics like the native time picker does
+    /// Formats the time with <see cref="Format">Format</see>, using DateTime semantics like the native time picker does
     /// (the default <c>t</c> shows e.g. "2:30 PM"). TimeSpan formats keep working: those with escaped separators
     /// (e.g. <c>hh\:mm</c>) and the TimeSpan standard formats <c>c</c>, <c>g</c> and <c>G</c>.
     /// </summary>

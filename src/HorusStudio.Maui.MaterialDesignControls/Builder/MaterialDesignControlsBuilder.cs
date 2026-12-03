@@ -42,8 +42,8 @@ public static class MaterialDesignControlsBuilderExtensions
     /// <param name="configureHandlers">
     /// Delegate to replace the handlers of customizable controls (MaterialButton, MaterialRadioButton, MaterialTextField,
     /// MaterialTimePicker, MaterialDatePicker, MaterialPicker, MaterialMultilineTextField, MaterialCheckBox and MaterialSlider). Optional.
-    /// Each handler must inherit from the control's Material*Handler (e.g. <see cref="MaterialButtonHandler"/>); otherwise an
-    /// <see cref="ArgumentException"/> is thrown. Mapper customizations made on a Material*Handler only apply to Material controls.
+    /// Each handler must inherit from the control's Material*Handler (e.g. <see cref="MaterialButtonHandler">MaterialButtonHandler</see>); otherwise an
+    /// <see cref="ArgumentException">ArgumentException</see> is thrown. Mapper customizations made on a Material*Handler only apply to Material controls.
     /// </param>
     /// <returns>Updated MAUI application builder.</returns>
     public static MauiAppBuilder UseMaterialDesignControls(this MauiAppBuilder appBuilder,

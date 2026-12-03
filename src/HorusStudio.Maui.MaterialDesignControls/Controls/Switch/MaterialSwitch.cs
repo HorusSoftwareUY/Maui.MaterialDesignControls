@@ -946,7 +946,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
             _xReference = ((_track.WidthRequest - _thumb.WidthRequest) / 2) - 5;
             _thumb.TranslationX = !_isOnToggledState ? -_xReference : _xReference;
 
-            if (_rightColumnMainContainer != null)
+            if (_leftColumnMainContainer != null && _rightColumnMainContainer != null)
             {
                 if (TextSide == TextSide.Left)
                 {

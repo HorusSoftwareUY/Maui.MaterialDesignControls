@@ -445,9 +445,9 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// This property is for internal use by the control. The <see cref="IconTintColor">IconTintColor</see> property should be used instead.
     /// </summary>
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-    public Color InternalIconTintColor
+    public Color? InternalIconTintColor
     {
-        get => (Color)GetValue(InternalIconTintColorProperty);
+        get => (Color?)GetValue(InternalIconTintColorProperty);
         set => SetValue(InternalIconTintColorProperty, value);
     }
 
@@ -716,7 +716,7 @@ public class MaterialIconButton : ContentView, ITouchableView
     #endregion Layout
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MaterialIconButton"/> class.
+    /// Initializes a new instance of the <see cref="MaterialIconButton">MaterialIconButton</see> class.
     /// </summary>
     public MaterialIconButton()
     {
@@ -818,7 +818,7 @@ public class MaterialIconButton : ContentView, ITouchableView
             return;
         }
         
-        if (_backgroundColors.TryGetValue(type, out object background) && background != null)
+        if (_backgroundColors.TryGetValue(type, out object? background) && background != null)
         {
             if (!object.Equals(Background, DefaultBackground))
             {
@@ -840,7 +840,7 @@ public class MaterialIconButton : ContentView, ITouchableView
             return;
         }
         
-        if (_backgroundColors.TryGetValue(type, out object background) && background != null)
+        if (_backgroundColors.TryGetValue(type, out object? background) && background != null)
         {
             if (object.Equals(BackgroundColor, DefaultBackgroundColor))
             {
@@ -869,7 +869,7 @@ public class MaterialIconButton : ContentView, ITouchableView
 
     private void SetIconTintColor(MaterialIconButtonType type)
     {
-        if (_iconColors.TryGetValue(type, out object tint) && tint != null)
+        if (_iconColors.TryGetValue(type, out object? tint) && tint != null)
         {
             if (object.Equals(IconTintColor, DefaultIconTintColor))
             {
@@ -903,7 +903,7 @@ public class MaterialIconButton : ContentView, ITouchableView
             return;
         }
         
-        if (_borderColors.TryGetValue(type, out object border) && border != null)
+        if (_borderColors.TryGetValue(type, out object? border) && border != null)
         {
             if (BorderColor is null || BorderColor.Equals(DefaultBorderColor))
             {
@@ -964,7 +964,7 @@ public class MaterialIconButton : ContentView, ITouchableView
             return;
         }
         
-        if (_shadows.TryGetValue(type, out Shadow shadow))
+        if (_shadows.TryGetValue(type, out Shadow? shadow))
         {
             if (object.Equals(Shadow, DefaultShadow))
             {

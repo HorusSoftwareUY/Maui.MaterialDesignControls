@@ -1146,7 +1146,7 @@ public class MaterialSlider : ContentView
     #region Constructors
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MaterialSlider"/> class.
+    /// Initializes a new instance of the <see cref="MaterialSlider">MaterialSlider</see> class.
     /// </summary>
     public MaterialSlider()
     {

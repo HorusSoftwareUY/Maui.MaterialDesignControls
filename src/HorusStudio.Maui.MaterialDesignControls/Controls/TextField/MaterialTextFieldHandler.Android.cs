@@ -23,10 +23,9 @@ public partial class MaterialTextFieldHandler
     {
         if (entry is CustomEntry customEntry && customEntry.CursorColor != null && handler.PlatformView is Android.Widget.EditText editText)
         {
-            BuildVersionCodes androidVersion = Build.VERSION.SdkInt;
-            if (androidVersion >= BuildVersionCodes.Q)
+            if (OperatingSystem.IsAndroidVersionAtLeast(29))
             {
-                editText.TextCursorDrawable.SetTint(customEntry.CursorColor.ToPlatform());
+                editText.TextCursorDrawable?.SetTint(customEntry.CursorColor.ToPlatform());
             }
         }
     }

@@ -29,7 +29,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         TouchAnimationTypes TouchAnimationType { get; set; }
 
         /// <summary>
-        /// Gets or sets a custom animation to be executed when the view is pressed. It is reverted when the touch ends. When set, it takes precedence over <see cref="TouchAnimationType"/>.
+        /// Gets or sets a custom animation to be executed when the view is pressed. It is reverted when the touch ends. When set, it takes precedence over <see cref="TouchAnimationType">TouchAnimationType</see>.
         /// </summary>
         ITouchAnimation TouchAnimation { get; set; }
     }

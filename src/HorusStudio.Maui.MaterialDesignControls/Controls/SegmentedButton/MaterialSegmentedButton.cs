@@ -56,7 +56,6 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
 
     private readonly static MaterialSegmentedButtonType DefautlSegmentedType = MaterialSegmentedButtonType.Outlined;
     private readonly static IEnumerable<MaterialSegmentedButtonItem>? DefaultItemsSource = null;
-    private readonly static MaterialSegmentedButtonItem? DefaultSelectedItem = null;
     private readonly static bool DefaultAllowMultiSelect = false;
     private readonly static bool DefaultIsEnabled = true;
     private readonly static Thickness DefaultPadding = new(12, 0);
@@ -509,7 +508,7 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     
     private void AddTouchEvents()
     {
-        if (_itemsContainer.Children != null && _itemsContainer.Children.Any())
+        if (_itemsContainer?.Children != null && _itemsContainer.Children.Any())
         {
             foreach (var itemView in _itemsContainer.Children)
             {
@@ -523,7 +522,7 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     
     private void RemoveTouchEvents()
     {
-        if (_itemsContainer.Children != null && _itemsContainer.Children.Any())
+        if (_itemsContainer?.Children != null && _itemsContainer.Children.Any())
         {
             foreach (var itemView in _itemsContainer.Children)
             {
@@ -547,7 +546,7 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     #region Constructor
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MaterialSegmentedButton"/> class.
+    /// Initializes a new instance of the <see cref="MaterialSegmentedButton">MaterialSegmentedButton</see> class.
     /// </summary>
     public MaterialSegmentedButton()
     {

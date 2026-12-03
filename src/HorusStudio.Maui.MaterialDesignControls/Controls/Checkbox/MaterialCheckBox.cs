@@ -60,7 +60,9 @@ public class MaterialCheckBox : ContentView, ITouchableView
     private readonly MaterialLabel _label;
     private readonly CustomCheckBox _checkbox;
     private readonly Grid _mainLayout;
+#if ANDROID
     private readonly MaterialViewButton _viewButton;
+#endif
 
     #endregion Layout
 

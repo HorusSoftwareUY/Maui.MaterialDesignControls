@@ -716,15 +716,15 @@ namespace HorusStudio.Maui.MaterialDesignControls
         private MaterialProgressIndicator _leadingActivityIndicator = null!;
         private List<MaterialIconButton>? _trailingIconButtons = null!;
         private List<MaterialProgressIndicator>? _trailingActivityIndicators = null!;
-        private ColumnDefinition _secondTrailingColumnDefinition = null!;
-        private ColumnDefinition _thirdTrailingColumnDefinition = null!;
+        private ColumnDefinition? _secondTrailingColumnDefinition;
+        private ColumnDefinition? _thirdTrailingColumnDefinition;
 
         #endregion Layout
 
         #region Constructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MaterialTopAppBar"/> class.
+        /// Initializes a new instance of the <see cref="MaterialTopAppBar">MaterialTopAppBar</see> class.
         /// </summary>
         public MaterialTopAppBar()
         {
@@ -826,6 +826,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         private void UpdateLayoutAfterTypeChanged(MaterialTopAppBarType type)
         {
+            if (_headlineLabel is null)
+            {
+                // Layout not created yet
+                return;
+            }
+
             switch (type)
             {
                 case MaterialTopAppBarType.Small:
@@ -1204,7 +1210,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <inheritdoc />
-        protected override void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected override void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             if (propertyName == nameof(Window)
                 && Window != null)
@@ -1286,7 +1292,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
             }
 
             var animationManager = Application.Current?.Handler?.MauiContext?.Services.GetService<Microsoft.Maui.Animations.IAnimationManager>();
-            if (animationManager is null) return;
+            if (animationManager is null || _headlineLabel is null) return;
             
             var mainAnimation = new Animation();
             mainAnimation.Add(0, 1, new Animation(v => RowDefinitions[0].Height = new GridLength(v), minHeight, maxHeight, Easing.Linear));
@@ -1305,7 +1311,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
             }
 
             var animationManager = Application.Current?.Handler?.MauiContext?.Services.GetService<Microsoft.Maui.Animations.IAnimationManager>();
-            if (animationManager is null) return;
+            if (animationManager is null || _headlineLabel is null) return;
             
             var mainAnimation = new Animation();
             mainAnimation.Add(0, 1, new Animation(v => RowDefinitions[0].Height = new GridLength(v), maxHeight, minHeight, Easing.Linear));

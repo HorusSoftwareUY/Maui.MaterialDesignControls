@@ -17,7 +17,7 @@
         public MaterialSegmentedButtonItem? SelectedItem { get; private set; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SegmentedButtonSelectedEventArgs"/> class for multiple selection.
+        /// Initializes a new instance of the <see cref="SegmentedButtonSelectedEventArgs">SegmentedButtonSelectedEventArgs</see> class for multiple selection.
         /// </summary>
         /// <param name="selectedItems">The selected items.</param>
         public SegmentedButtonSelectedEventArgs(IEnumerable<MaterialSegmentedButtonItem> selectedItems)
@@ -26,10 +26,10 @@
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SegmentedButtonSelectedEventArgs"/> class for single selection.
+        /// Initializes a new instance of the <see cref="SegmentedButtonSelectedEventArgs">SegmentedButtonSelectedEventArgs</see> class for single selection.
         /// </summary>
         /// <param name="selectedItem">The selected item.</param>
-        public SegmentedButtonSelectedEventArgs(MaterialSegmentedButtonItem selectedItem)
+        public SegmentedButtonSelectedEventArgs(MaterialSegmentedButtonItem? selectedItem)
         {
             SelectedItem = selectedItem;
         }

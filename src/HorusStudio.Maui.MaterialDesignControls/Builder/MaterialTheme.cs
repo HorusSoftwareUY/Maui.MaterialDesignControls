@@ -1,7 +1,7 @@
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Color palette used to override, partially or fully, <see cref="MaterialLightTheme"/> or <see cref="MaterialDarkTheme"/>. Properties left null keep their default value.
+/// Color palette used to override, partially or fully, <see cref="MaterialLightTheme">MaterialLightTheme</see> or <see cref="MaterialDarkTheme">MaterialDarkTheme</see>. Properties left null keep their default value.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public sealed class MaterialTheme

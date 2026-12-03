@@ -1,7 +1,7 @@
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Font aliases that <see cref="MaterialFontFamily"/> uses as Regular, Medium and Default.
+/// Font aliases that <see cref="MaterialFontFamily">MaterialFontFamily</see> uses as Regular, Medium and Default.
 /// </summary>
 /// <param name="Regular">Alias of the font for regular weight texts.</param>
 /// <param name="Medium">Alias of the font for medium weight texts.</param>

@@ -11,8 +11,9 @@ class MaterialSnackbarBuilder : UIView
     
     private const int TextMaxLines = 20;
     
-    private const bool UseBlur = false;
-    private const bool UseAnimation = true;
+    // Not const, so the compiler does not report the branch that is turned off as unreachable code.
+    private static readonly bool UseBlur = false;
+    private static readonly bool UseAnimation = true;
     private const UIBlurEffectStyle BlurEffectStyle = UIBlurEffectStyle.Dark;
     private static TimeSpan AnimationDuration { get; set; } = TimeSpan.FromMilliseconds(300);
 
@@ -299,7 +300,7 @@ class MaterialSnackbarBuilder : UIView
 
     private static UIView ConfigureText(MaterialSnackbarConfig materialSnackbarConfig)
     {
-        UIFont font = null;
+        UIFont? font = null;
         font ??= UIFont.SystemFontOfSize((nfloat)materialSnackbarConfig.FontSize);
 
         var label = new UILabel

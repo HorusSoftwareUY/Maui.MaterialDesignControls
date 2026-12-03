@@ -291,7 +291,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
     
     /// <summary>
-    /// Gets or sets the parameter to pass to the <see cref="Command"/> property.
+    /// Gets or sets the parameter to pass to the <see cref="Command">Command</see> property.
     /// This is a bindable property.
     /// </summary>
     /// <default>

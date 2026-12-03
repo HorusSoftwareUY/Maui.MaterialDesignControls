@@ -42,8 +42,8 @@ public partial class MaterialDatePickerHandler
         {
             try
             {
-                UIDatePicker pickers = (UIDatePicker)control.InputView;
-                pickers.PreferredDatePickerStyle = UIDatePickerStyle.Wheels;
+                if (control.InputView is UIDatePicker pickers)
+                    pickers.PreferredDatePickerStyle = UIDatePickerStyle.Wheels;
             }
             catch (Exception)
             { }
@@ -87,7 +87,7 @@ public partial class MaterialDatePickerHandler
         }
     }
 
-    private void OnEditingDidBegin(object sender, EventArgs e)
+    private void OnEditingDidBegin(object? sender, EventArgs e)
     {
         this.VirtualView.IsFocused = true;
     }
@@ -95,7 +95,7 @@ public partial class MaterialDatePickerHandler
     /// <summary>
     /// Sets <c>IsFocused</c> of the virtual view to <see langword="false"/> when editing ends on the native control.
     /// </summary>
-    public void OnEditingDidEnd(object sender, EventArgs e)
+    public void OnEditingDidEnd(object? sender, EventArgs e)
     {
         this.VirtualView.IsFocused = false;
     }

@@ -11,7 +11,7 @@
         ErrorAnimationTypes ErrorAnimationType { get; set; }
 
         /// <summary>
-        /// Gets or sets a custom animation to be executed when the control has an error. When set, it takes precedence over <see cref="ErrorAnimationType"/>.
+        /// Gets or sets a custom animation to be executed when the control has an error. When set, it takes precedence over <see cref="ErrorAnimationType">ErrorAnimationType</see>.
         /// </summary>
         IErrorAnimation ErrorAnimation { get; set; }
     }

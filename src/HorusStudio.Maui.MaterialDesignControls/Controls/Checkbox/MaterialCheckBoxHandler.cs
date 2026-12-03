@@ -8,7 +8,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 public partial class MaterialCheckBoxHandler : CheckBoxHandler
 {
     /// <summary>
-    /// Property mapper for <see cref="MaterialCheckBoxHandler"/>. It chains <see cref="CheckBoxHandler.Mapper"/>,
+    /// Property mapper for <see cref="MaterialCheckBoxHandler">MaterialCheckBoxHandler</see>. It chains <see cref="CheckBoxHandler.Mapper">CheckBoxHandler.Mapper</see>,
     /// so customizations added here only apply to Material controls, never to standard MAUI check boxes.
     /// </summary>
     public static new readonly PropertyMapper<ICheckBox, ICheckBoxHandler> Mapper = new(CheckBoxHandler.Mapper)

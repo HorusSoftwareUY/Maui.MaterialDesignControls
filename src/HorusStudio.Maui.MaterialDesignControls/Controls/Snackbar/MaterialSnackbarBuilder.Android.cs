@@ -66,7 +66,7 @@ class MaterialSnackbarBuilder
             _leadingIconView = activity.CreateImageButton(config.LeadingIcon.Source, config.LeadingIcon.Size,
                 config.LeadingIcon.Color, new Thickness(0), config.LeadingIcon.Action);
             
-            if (!string.IsNullOrEmpty(config.AutomationId))
+            if (_leadingIconView is not null && !string.IsNullOrEmpty(config.AutomationId))
                 _leadingIconView.ContentDescription = $"{config.AutomationId}_LeadingIcon";
             
             root.AddView(_leadingIconView);
@@ -98,7 +98,7 @@ class MaterialSnackbarBuilder
             _trailingIconView = activity.CreateImageButton(config.TrailingIcon.Source, config.TrailingIcon.Size,
                 config.TrailingIcon.Color, new Thickness(0), config.TrailingIcon.Action);
             
-            if (!string.IsNullOrEmpty(config.AutomationId))
+            if (_trailingIconView is not null && !string.IsNullOrEmpty(config.AutomationId))
                 _trailingIconView.ContentDescription = $"{config.AutomationId}_TrailingIcon";
             
             root.AddView(_trailingIconView);
@@ -193,6 +193,8 @@ class MaterialSnackbarBuilder
     
     private static Button ConfigureAction(Activity activity, MaterialSnackbarConfig config, Action dismiss)
     {
+        // Only called when config.Action is not null.
+        var actionConfig = config.Action!;
         var actionButton = new Button(activity)
         {
             Id = View.GenerateViewId(),
@@ -204,8 +206,8 @@ class MaterialSnackbarBuilder
             }
         };
         
-        actionButton.SetText(config.Action.Text, config.Action.TextDecorations);
-        actionButton.SetTextColor(config.Action.Color.ToPlatform());
+        actionButton.SetText(actionConfig.Text, actionConfig.TextDecorations);
+        actionButton.SetTextColor(actionConfig.Color.ToPlatform());
         actionButton.SetBackgroundColor(Colors.Transparent.ToPlatform());
         actionButton.SetTypeface(actionButton.Typeface, TypefaceStyle.Bold);
         actionButton.SetTextSize(Android.Util.ComplexUnitType.Dip, (float)config.FontSize);
@@ -215,7 +217,7 @@ class MaterialSnackbarBuilder
         actionButton.SetAllCaps(false);
         actionButton.Click += (s, e) =>
         {
-            config.Action.Action.Invoke();
+            config.Action?.Action?.Invoke();
             dismiss.Invoke();
         };
         

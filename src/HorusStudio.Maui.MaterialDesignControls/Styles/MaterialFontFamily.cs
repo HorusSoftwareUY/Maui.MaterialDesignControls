@@ -15,7 +15,7 @@ public static class MaterialFontFamily
     /// <default>
     /// <see langword="null">Null</see>
     /// </default>
-    public static string Default { get; set; } = null;
+    public static string? Default { get; set; } = null;
 
     /// <summary>
     /// Gets or sets the font family for regular weight texts.
@@ -23,7 +23,7 @@ public static class MaterialFontFamily
     /// <default>
     /// <see langword="null">Null</see>
     /// </default>
-    public static string Regular { get; set; } = null;
+    public static string? Regular { get; set; } = null;
 
     /// <summary>
     /// Gets or sets the font family for medium weight texts (e.g. button labels).
@@ -31,7 +31,7 @@ public static class MaterialFontFamily
     /// <default>
     /// <see langword="null">Null</see>
     /// </default>
-    public static string Medium { get; set; } = null;
+    public static string? Medium { get; set; } = null;
 
     internal static void Configure(IFontCollection fonts, MaterialFontOptions options)
     {

@@ -69,12 +69,12 @@ public partial class MaterialTimePickerHandler
         _dialog = null;
     }
 
-    private void OnDialogShown(object sender, EventArgs e)
+    private void OnDialogShown(object? sender, EventArgs e)
     {
         this.VirtualView.IsFocused = true;
     }
 
-    private void OnDialogDismissed(object sender, EventArgs e)
+    private void OnDialogDismissed(object? sender, EventArgs e)
     {
         this.VirtualView.IsFocused = false;
     }

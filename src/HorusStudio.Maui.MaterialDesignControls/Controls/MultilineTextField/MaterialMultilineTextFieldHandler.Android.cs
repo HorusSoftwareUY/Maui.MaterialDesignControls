@@ -22,10 +22,9 @@ public partial class MaterialMultilineTextFieldHandler
     {
         if (editor is CustomEditor customEditor && customEditor.CursorColor != null && handler.PlatformView is Android.Widget.EditText editText)
         {
-            BuildVersionCodes androidVersion = Build.VERSION.SdkInt;
-            if (androidVersion >= BuildVersionCodes.Q)
+            if (OperatingSystem.IsAndroidVersionAtLeast(29))
             {
-                editText.TextCursorDrawable.SetTint(customEditor.CursorColor.ToPlatform());
+                editText.TextCursorDrawable?.SetTint(customEditor.CursorColor.ToPlatform());
             }
         }
     }

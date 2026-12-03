@@ -15,6 +15,7 @@
     <PackageTags>dotnet-maui;dotnet;maui;cross-platform;android;ios;macos;maccatalyst;materialdesign;ui</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes>
+- Update .NET MAUI to 10.0.130 (the minimum version required by the package)
 - [MaterialFloatingButton] Implement ITouchableView: add TouchAnimationType, TouchAnimation and Touch event, with touch feedback (Fade by default)
 - [MaterialFloatingButton] [macOS] Fix the FAB not appearing
 - [MaterialSnackbar] [macOS] Fix icons not appearing

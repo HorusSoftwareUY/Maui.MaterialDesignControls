@@ -8,7 +8,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 public partial class MaterialRadioButtonHandler : RadioButtonHandler
 {
     /// <summary>
-    /// Property mapper for <see cref="MaterialRadioButtonHandler"/>. It chains <see cref="RadioButtonHandler.Mapper"/>,
+    /// Property mapper for <see cref="MaterialRadioButtonHandler">MaterialRadioButtonHandler</see>. It chains <see cref="RadioButtonHandler.Mapper">RadioButtonHandler.Mapper</see>,
     /// so customizations added here only apply to Material controls, never to standard MAUI radio buttons.
     /// </summary>
     public static new readonly PropertyMapper<IRadioButton, IRadioButtonHandler> Mapper = new(RadioButtonHandler.Mapper)

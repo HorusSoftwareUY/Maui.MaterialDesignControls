@@ -476,7 +476,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         #region Constructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MaterialCard"/> class.
+        /// Initializes a new instance of the <see cref="MaterialCard">MaterialCard</see> class.
         /// </summary>
         public MaterialCard()
         {
@@ -504,7 +504,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         
         private void SetBackgroundColor(MaterialCardType type)
         {
-            if (_backgroundColors.TryGetValue(type, out object background) && background != null)
+            if (_backgroundColors.TryGetValue(type, out object? background) && background != null)
             {
                 if (object.Equals(BackgroundColor, DefaultBackgroundColor))
                 {
@@ -533,7 +533,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         private void SetBorderColor(MaterialCardType type)
         {
-            if (_borderColors.TryGetValue(type, out object border) && border != null)
+            if (_borderColors.TryGetValue(type, out object? border) && border != null)
             {
                 if (BorderColor is null || BorderColor.Equals(DefaultBorderColor))
                 {
@@ -606,7 +606,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         private void SetShadow(MaterialCardType type)
         {
-            if (_shadows.TryGetValue(type, out Shadow shadow))
+            if (_shadows.TryGetValue(type, out Shadow? shadow))
             {
                 if (base.Shadow == null && (object.Equals(Shadow, DefaultShadow)))
                 {

@@ -98,7 +98,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         #endregion Properties
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MaterialSegmentedButtonItem"/> class.
+        /// Initializes a new instance of the <see cref="MaterialSegmentedButtonItem">MaterialSegmentedButtonItem</see> class.
         /// </summary>
         /// <param name="text">The text displayed on the segment. It should be non-empty and unique, since items are compared by text.</param>
         public MaterialSegmentedButtonItem(string text)
@@ -110,7 +110,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Determines whether the specified object is a <see cref="MaterialSegmentedButtonItem"/> with the same <see cref="Text">Text</see>, ignoring case.
+        /// Determines whether the specified object is a <see cref="MaterialSegmentedButtonItem">MaterialSegmentedButtonItem</see> with the same <see cref="Text">Text</see>, ignoring case.
         /// </summary>
         /// <param name="obj">The object to compare with this item.</param>
         /// <returns><see langword="true"/> if both items have the same text; otherwise, <see langword="false"/>.</returns>

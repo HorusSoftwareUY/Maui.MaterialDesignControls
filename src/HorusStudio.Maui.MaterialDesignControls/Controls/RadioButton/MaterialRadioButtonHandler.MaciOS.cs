@@ -34,8 +34,8 @@ public partial class MaterialRadioButtonHandler
 
 internal class CustomRadioButtonView : Microsoft.Maui.Platform.ContentView
 {
-    public Color StrokeColor { get; set; }
-    public CustomRadioButton RadioButton { get; set; }
+    public Color? StrokeColor { get; set; }
+    public CustomRadioButton? RadioButton { get; set; }
 
     private bool _isSubLayerCleared = false;
 
@@ -43,7 +43,7 @@ internal class CustomRadioButtonView : Microsoft.Maui.Platform.ContentView
     {
         base.Draw(rect);
 
-        if (RadioButton is not null && RadioButton.IsControlTemplateByDefault)
+        if (RadioButton is not null && RadioButton.IsControlTemplateByDefault && StrokeColor is not null)
         {
             if (!_isSubLayerCleared)
             {

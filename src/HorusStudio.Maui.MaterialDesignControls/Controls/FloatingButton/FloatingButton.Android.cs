@@ -125,8 +125,12 @@ class FloatingButton : Snackbar.Callback
                 -2
             );
 
+            // The FAB is drawn on the snackbar layout. Google considers these types internal and there is no public
+            // alternative to them.
+#pragma warning disable XAOBS001
             if (snackbar.View is Snackbar.SnackbarLayout snackbarView &&
                 snackbarView.GetChildAt(0) is SnackbarContentLayout snackbarContent)
+#pragma warning restore XAOBS001
             {
                 var insets = rootView!.GetInsets();
 
@@ -146,7 +150,7 @@ class FloatingButton : Snackbar.Callback
                 if (iconView?.LayoutParameters != null)
                     iconView.LayoutParameters.Width = ViewGroup.LayoutParams.MatchParent;
                 
-                if (!string.IsNullOrEmpty(fab.AutomationId))
+                if (iconView != null && !string.IsNullOrEmpty(fab.AutomationId))
                     iconView.ContentDescription = fab.AutomationId;
 
                 if (iconView != null)

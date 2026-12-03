@@ -11,7 +11,7 @@
         public double Movement { get; set; } = 5;
 
         /// <summary>
-        /// Gets or sets the duration of the animation in milliseconds. <see cref="ErrorAnimationTypes.Shake"/> uses 1500 ms.
+        /// Gets or sets the duration of the animation in milliseconds. <see cref="ErrorAnimationTypes.Shake">ErrorAnimationTypes.Shake</see> uses 1500 ms.
         /// </summary>
         public int Duration { get; set; } = 1000;
 

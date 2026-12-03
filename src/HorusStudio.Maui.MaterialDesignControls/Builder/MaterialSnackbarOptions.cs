@@ -1,7 +1,7 @@
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Options to override the default configuration of <see cref="IMaterialSnackbar"/>. Properties left null keep their default value.
+/// Options to override the default configuration of <see cref="IMaterialSnackbar">IMaterialSnackbar</see>. Properties left null keep their default value.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public sealed class MaterialSnackbarOptions

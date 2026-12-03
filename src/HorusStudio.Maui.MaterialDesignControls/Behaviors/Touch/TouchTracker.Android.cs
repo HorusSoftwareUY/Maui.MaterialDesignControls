@@ -3,7 +3,7 @@
 namespace HorusStudio.Maui.MaterialDesignControls.Behaviors
 {
     /// <summary>
-    /// Turns the raw touch events of an Android view into <see cref="TouchEventType"/>s for an <see cref="ITouchableView"/>.
+    /// Turns the raw touch events of an Android view into <see cref="TouchEventType">TouchEventType</see>s for an <see cref="ITouchableView">ITouchableView</see>.
     /// </summary>
     /// <remarks>
     /// Pressed on down; Released only when the finger is lifted inside the view without having moved beyond the touch

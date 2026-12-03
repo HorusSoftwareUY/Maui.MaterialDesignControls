@@ -8,7 +8,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 public partial class MaterialMultilineTextFieldHandler : EditorHandler
 {
     /// <summary>
-    /// Property mapper for <see cref="MaterialMultilineTextFieldHandler"/>. It chains <see cref="EditorHandler.Mapper"/>,
+    /// Property mapper for <see cref="MaterialMultilineTextFieldHandler">MaterialMultilineTextFieldHandler</see>. It chains <see cref="EditorHandler.Mapper">EditorHandler.Mapper</see>,
     /// so customizations added here only apply to Material controls, never to standard MAUI editors.
     /// </summary>
     public static new readonly PropertyMapper<IEditor, IEditorHandler> Mapper = new(EditorHandler.Mapper)

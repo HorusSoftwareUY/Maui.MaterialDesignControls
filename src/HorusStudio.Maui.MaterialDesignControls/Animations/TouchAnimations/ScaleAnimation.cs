@@ -16,7 +16,7 @@
         public int Duration { get; set; } = 100;
 
         /// <summary>
-        /// Runs the press animation on the target element, scaling it to <see cref="Scale"/>.
+        /// Runs the press animation on the target element, scaling it to <see cref="Scale">Scale</see>.
         /// </summary>
         /// <param name="view">Target element.</param>
         /// <returns>A task that completes when the animation ends or is replaced by the release animation.</returns>

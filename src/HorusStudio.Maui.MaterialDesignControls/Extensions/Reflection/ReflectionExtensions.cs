@@ -8,7 +8,7 @@ static class ReflectionExtensions
         return prop?.GetValue(obj);
     }
     
-    public static T GetPropertyValue<T>(this object obj, string propertyName)
+    public static T? GetPropertyValue<T>(this object obj, string propertyName)
     {
         var prop = obj.GetPropertyValue(propertyName);
         if (prop is null || !prop.GetType().IsAssignableTo(typeof(T))) return default;

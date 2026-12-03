@@ -8,7 +8,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 public partial class MaterialTextFieldHandler : EntryHandler
 {
     /// <summary>
-    /// Property mapper for <see cref="MaterialTextFieldHandler"/>. It chains <see cref="EntryHandler.Mapper"/>,
+    /// Property mapper for <see cref="MaterialTextFieldHandler">MaterialTextFieldHandler</see>. It chains <see cref="EntryHandler.Mapper">EntryHandler.Mapper</see>,
     /// so customizations added here only apply to Material controls, never to standard MAUI entries.
     /// </summary>
     public static new readonly PropertyMapper<IEntry, IEntryHandler> Mapper = new(EntryHandler.Mapper)

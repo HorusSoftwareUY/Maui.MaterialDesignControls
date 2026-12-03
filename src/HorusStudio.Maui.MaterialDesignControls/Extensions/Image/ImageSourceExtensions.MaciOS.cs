@@ -4,7 +4,7 @@ using UIKit;
 namespace Microsoft.Maui.Controls;
 static partial class ImageSourceExtensions
 {
-    public static async Task<UIImage> ToUIImageAsync(this ImageSource source)
+    public static async Task<UIImage?> ToUIImageAsync(this ImageSource source)
     {
         var handler = source?.GetHandler();
         if (handler is null) return null;
@@ -12,9 +12,9 @@ static partial class ImageSourceExtensions
         return await handler.LoadImageAsync(source);
     }
 
-    public static IImageSourceHandler GetHandler(this ImageSource source)
+    public static IImageSourceHandler? GetHandler(this ImageSource source)
     {
-        IImageSourceHandler returnValue = null;
+        IImageSourceHandler? returnValue = null;
 
         if (source is UriImageSource)
         {

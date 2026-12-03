@@ -5,9 +5,9 @@ namespace HorusStudio.Maui.MaterialDesignControls.Converters;
 
 class AlignToFlexJustifyConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        if (Enum.TryParse(value.ToString(), out Align align))
+        if (Enum.TryParse(value?.ToString(), out Align align))
         {
             switch (align)
             {
@@ -23,7 +23,7 @@ class AlignToFlexJustifyConverter : IValueConverter
         return FlexJustify.Start;
     }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         throw new NotImplementedException();
     }

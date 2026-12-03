@@ -8,7 +8,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 public partial class MaterialTimePickerHandler : TimePickerHandler
 {
     /// <summary>
-    /// Property mapper for <see cref="MaterialTimePickerHandler"/>. It chains <see cref="TimePickerHandler.Mapper"/>,
+    /// Property mapper for <see cref="MaterialTimePickerHandler">MaterialTimePickerHandler</see>. It chains <see cref="TimePickerHandler.Mapper">TimePickerHandler.Mapper</see>,
     /// so customizations added here only apply to Material controls, never to standard MAUI time pickers.
     /// </summary>
     public static new readonly PropertyMapper<ITimePicker, ITimePickerHandler> Mapper = new(TimePickerHandler.Mapper)

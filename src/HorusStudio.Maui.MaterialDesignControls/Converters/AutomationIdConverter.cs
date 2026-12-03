@@ -15,7 +15,7 @@ public class AutomationIdConverter : IValueConverter
     /// <param name="parameter">Suffix to append.</param>
     /// <param name="culture">Culture to use in the converter.</param>
     /// <returns>The resulting AutomationId, or <see langword="null"/> when the value is null or empty.</returns>
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         if (value is string valueString && !string.IsNullOrEmpty(valueString))
         {
@@ -38,7 +38,7 @@ public class AutomationIdConverter : IValueConverter
     /// Not supported.
     /// </summary>
     /// <exception cref="NotImplementedException">Always thrown.</exception>
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         throw new NotImplementedException();
     }

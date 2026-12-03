@@ -71,7 +71,7 @@ public class MaterialNavigationDrawer : ContentView
 
     #region Layout
 
-    private StackLayout _itemsContainer;
+    private StackLayout _itemsContainer = null!;
 
     #endregion Layout
 
@@ -728,7 +728,7 @@ public class MaterialNavigationDrawer : ContentView
 
     #region Methods
 
-    private View CreateLayout()
+    private View? CreateLayout()
     {
         Utils.Logger.Debug("Creating navigation drawer layout");
         try
@@ -894,14 +894,14 @@ public class MaterialNavigationDrawer : ContentView
         _itemsContainer.Children.Add(divider);
     }
 
-    private MaterialCard CreateItemLayout(MaterialNavigationDrawerItem item)
+    private MaterialCard? CreateItemLayout(MaterialNavigationDrawerItem item)
     {
         try
         {
             Utils.Logger.Debug("Creating item layout");
             var materialCard = new MaterialCard
             {
-                Shadow = null,
+                Shadow = null!, // MaterialCard.Shadow is non-nullable like VisualElement.Shadow, but null means no shadow
                 Padding = DefaultActiveIndicatorPadding,
                 HorizontalOptions = LayoutOptions.Fill,
                 VerticalOptions = LayoutOptions.Fill
@@ -961,7 +961,7 @@ public class MaterialNavigationDrawer : ContentView
         }
     }
 
-    private Grid CreateItemContent(MaterialNavigationDrawerItem item)
+    private Grid? CreateItemContent(MaterialNavigationDrawerItem item)
     {
         try
         {
@@ -1105,7 +1105,10 @@ public class MaterialNavigationDrawer : ContentView
         {
             var itemLayout = CreateItemLayout(item);
             var itemContent = CreateItemContent(item);
-            itemLayout.Content = itemContent;
+            if (itemLayout is not null)
+            {
+                itemLayout.Content = itemContent;
+            }
 
             return itemLayout;
         });
@@ -1304,7 +1307,7 @@ public class MaterialNavigationDrawer : ContentView
         }
     }
 
-    private object GetIconSource(object[] values, Type targetType, object parameter, CultureInfo culture)
+    private object? GetIconSource(object[] values, Type targetType, object parameter, CultureInfo culture)
     {
         try
         {
@@ -1326,9 +1329,9 @@ public class MaterialNavigationDrawer : ContentView
 
     #region Converters
 
-    private class MultiValueConverter(Func<object[], Type, object, CultureInfo, object> convert) : IMultiValueConverter
+    private class MultiValueConverter(Func<object[], Type, object, CultureInfo, object?> convert) : IMultiValueConverter
     {
-        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        public object? Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
         {
             return convert(values, targetType, parameter, culture);
         }

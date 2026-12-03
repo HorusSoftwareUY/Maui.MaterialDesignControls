@@ -159,31 +159,31 @@
 
         //Disabled colors
         /// <summary>
-        /// Background color for disabled controls: <see cref="OnSurface"/> at 12% opacity (read-only).
+        /// Background color for disabled controls: <see cref="OnSurface">OnSurface</see> at 12% opacity (read-only).
         /// </summary>
         public static Color DisabledBackgroundOnSurface => OnSurface.WithAlpha(0.12f);
         /// <summary>
-        /// Foreground (content) color for disabled controls: <see cref="OnSurface"/> at 38% opacity (read-only).
+        /// Foreground (content) color for disabled controls: <see cref="OnSurface">OnSurface</see> at 38% opacity (read-only).
         /// </summary>
         public static Color DisabledForegroundOnSurface => OnSurface.WithAlpha(0.38f);
         /// <summary>
-        /// Background color for disabled controls: <see cref="Surface"/> at 12% opacity (read-only).
+        /// Background color for disabled controls: <see cref="Surface">Surface</see> at 12% opacity (read-only).
         /// </summary>
         public static Color DisabledBackgroundSurface => Surface.WithAlpha(0.12f);
         /// <summary>
-        /// Foreground (content) color for disabled controls: <see cref="Surface"/> at 38% opacity (read-only).
+        /// Foreground (content) color for disabled controls: <see cref="Surface">Surface</see> at 38% opacity (read-only).
         /// </summary>
         public static Color DisabledForegroundSurface => Surface.WithAlpha(0.38f);
         /// <summary>
-        /// Background color for disabled controls: <see cref="SurfaceContainerHighest"/> at 90% opacity (read-only).
+        /// Background color for disabled controls: <see cref="SurfaceContainerHighest">SurfaceContainerHighest</see> at 90% opacity (read-only).
         /// </summary>
         public static Color DisabledBackgroundSurfaceContainerHighest => SurfaceContainerHighest.WithAlpha(0.9f);
         /// <summary>
-        /// Foreground (content) color for disabled controls: <see cref="SurfaceContainerHighest"/> at 12% opacity (read-only).
+        /// Foreground (content) color for disabled controls: <see cref="SurfaceContainerHighest">SurfaceContainerHighest</see> at 12% opacity (read-only).
         /// </summary>
         public static Color DisabledForegroundSurfaceContainerHighest => SurfaceContainerHighest.WithAlpha(0.12f);
         /// <summary>
-        /// Shadow color for disabled controls: <see cref="Shadow"/> at 38% opacity (read-only).
+        /// Shadow color for disabled controls: <see cref="Shadow">Shadow</see> at 38% opacity (read-only).
         /// </summary>
         public static Color DisabledShadow => Shadow.WithAlpha(0.38f);
 
@@ -386,31 +386,31 @@
 
         //Disabled colors
         /// <summary>
-        /// Background color for disabled controls: <see cref="OnSurface"/> at 12% opacity (read-only).
+        /// Background color for disabled controls: <see cref="OnSurface">OnSurface</see> at 12% opacity (read-only).
         /// </summary>
         public static Color DisabledBackgroundOnSurface => OnSurface.WithAlpha(0.12f);
         /// <summary>
-        /// Foreground (content) color for disabled controls: <see cref="OnSurface"/> at 38% opacity (read-only).
+        /// Foreground (content) color for disabled controls: <see cref="OnSurface">OnSurface</see> at 38% opacity (read-only).
         /// </summary>
         public static Color DisabledForegroundOnSurface => OnSurface.WithAlpha(0.38f);
         /// <summary>
-        /// Background color for disabled controls: <see cref="Surface"/> at 12% opacity (read-only).
+        /// Background color for disabled controls: <see cref="Surface">Surface</see> at 12% opacity (read-only).
         /// </summary>
         public static Color DisabledBackgroundSurface => Surface.WithAlpha(0.12f);
         /// <summary>
-        /// Foreground (content) color for disabled controls: <see cref="Surface"/> at 38% opacity (read-only).
+        /// Foreground (content) color for disabled controls: <see cref="Surface">Surface</see> at 38% opacity (read-only).
         /// </summary>
         public static Color DisabledForegroundSurface => Surface.WithAlpha(0.38f);
         /// <summary>
-        /// Background color for disabled controls: <see cref="SurfaceContainerHighest"/> at 90% opacity (read-only).
+        /// Background color for disabled controls: <see cref="SurfaceContainerHighest">SurfaceContainerHighest</see> at 90% opacity (read-only).
         /// </summary>
         public static Color DisabledBackgroundSurfaceContainerHighest => SurfaceContainerHighest.WithAlpha(0.9f);
         /// <summary>
-        /// Foreground (content) color for disabled controls: <see cref="SurfaceContainerHighest"/> at 12% opacity (read-only).
+        /// Foreground (content) color for disabled controls: <see cref="SurfaceContainerHighest">SurfaceContainerHighest</see> at 12% opacity (read-only).
         /// </summary>
         public static Color DisabledForegroundSurfaceContainerHighest => SurfaceContainerHighest.WithAlpha(0.12f);
         /// <summary>
-        /// Shadow color for disabled controls: <see cref="Shadow"/> at 38% opacity (read-only).
+        /// Shadow color for disabled controls: <see cref="Shadow">Shadow</see> at 38% opacity (read-only).
         /// </summary>
         public static Color DisabledShadow => Shadow.WithAlpha(0.38f);
 

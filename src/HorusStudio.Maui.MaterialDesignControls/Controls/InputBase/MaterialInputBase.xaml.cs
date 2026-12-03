@@ -53,136 +53,136 @@ public abstract partial class MaterialInputBase : IValidableView
     #region Attributes
 
     /// <summary>
-    /// Default value of <see cref="Type"/>.
+    /// Default value of <see cref="Type">Type</see>.
     /// </summary>
     protected const MaterialInputType DefaultInputType = MaterialInputType.Filled;
     /// <summary>
-    /// Default value of <see cref="IsEnabled"/>.
+    /// Default value of <see cref="IsEnabled">IsEnabled</see>.
     /// </summary>
     protected const bool DefaultIsEnabled = true;
     /// <summary>
-    /// Default value of <see cref="TextColor"/>.
+    /// Default value of <see cref="TextColor">TextColor</see>.
     /// </summary>
     /// <remarks>
     /// The OnSurface color of the current app theme.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultTextColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurface, Dark = MaterialDarkTheme.OnSurface }.GetValueForCurrentTheme<Color>();
     /// <summary>
-    /// Default value of <see cref="LeadingIconTintColor"/> and <see cref="TrailingIconTintColor"/>.
+    /// Default value of <see cref="LeadingIconTintColor">LeadingIconTintColor</see> and <see cref="TrailingIconTintColor">TrailingIconTintColor</see>.
     /// </summary>
     /// <remarks>
     /// The OnSurfaceVariant color of the current app theme.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultIconTintColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
     /// <summary>
-    /// Default value of <see cref="Background"/>.
+    /// Default value of <see cref="Background">Background</see>.
     /// </summary>
     /// <remarks>
-    /// The default background of an <see cref="Entry"/>. While the property keeps this value, the input applies the Material value for its type and state.
+    /// The default background of an <see cref="Entry">Entry</see>. While the property keeps this value, the input applies the Material value for its type and state.
     /// </remarks>
     protected static readonly Brush? DefaultBackground = Entry.BackgroundProperty.DefaultValue as Brush;
     /// <summary>
-    /// Default value of <see cref="BorderWidth"/>.
+    /// Default value of <see cref="BorderWidth">BorderWidth</see>.
     /// </summary>
     /// <remarks>
     /// While the property keeps this value, the input applies the Material value for its type and state.
     /// </remarks>
     protected const double DefaultBorderWidth = 1;
     /// <summary>
-    /// Default value of <see cref="BorderColor"/>.
+    /// Default value of <see cref="BorderColor">BorderColor</see>.
     /// </summary>
     /// <remarks>
     /// The OnSurfaceVariant color of the current app theme.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultBorderColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
     /// <summary>
-    /// Default value of <see cref="CornerRadius"/>.
+    /// Default value of <see cref="CornerRadius">CornerRadius</see>.
     /// </summary>
     /// <remarks>
     /// While the property keeps this value, the input applies the Material value for its type and state.
     /// </remarks>
     protected static readonly CornerRadius DefaultCornerRadius = new(0);
     /// <summary>
-    /// Default value of <see cref="HorizontalTextAlignment"/>.
+    /// Default value of <see cref="HorizontalTextAlignment">HorizontalTextAlignment</see>.
     /// </summary>
     protected const TextAlignment DefaultHorizontalTextAlignment = TextAlignment.Start;
     /// <summary>
-    /// Default value of <see cref="FontFamily"/>, <see cref="PlaceholderFontFamily"/>, <see cref="LabelFontFamily"/> and <see cref="SupportingFontFamily"/>.
+    /// Default value of <see cref="FontFamily">FontFamily</see>, <see cref="PlaceholderFontFamily">PlaceholderFontFamily</see>, <see cref="LabelFontFamily">LabelFontFamily</see> and <see cref="SupportingFontFamily">SupportingFontFamily</see>.
     /// </summary>
     /// <remarks>
-    /// Its value is <see cref="MaterialFontFamily.Default"/>.
+    /// Its value is <see cref="MaterialFontFamily.Default">MaterialFontFamily.Default</see>.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultFontFamily = _ => MaterialFontFamily.Default;
     /// <summary>
-    /// Default value of <see cref="FontSize"/> and <see cref="PlaceholderSize"/>.
+    /// Default value of <see cref="FontSize">FontSize</see> and <see cref="PlaceholderSize">PlaceholderSize</see>.
     /// </summary>
     /// <remarks>
-    /// Its value is <see cref="MaterialFontSize.BodyLarge"/>.
+    /// Its value is <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see>.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultFontSize = _ => MaterialFontSize.BodyLarge;
     /// <summary>
-    /// Default value of <see cref="PlaceholderColor"/>.
+    /// Default value of <see cref="PlaceholderColor">PlaceholderColor</see>.
     /// </summary>
     /// <remarks>
     /// The OnSurfaceVariant color of the current app theme.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultPlaceholderColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
     /// <summary>
-    /// Default value of <see cref="LabelColor"/>.
+    /// Default value of <see cref="LabelColor">LabelColor</see>.
     /// </summary>
     /// <remarks>
     /// The OnSurfaceVariant color of the current app theme.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultLabelColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
     /// <summary>
-    /// Default value of <see cref="LabelSize"/>.
+    /// Default value of <see cref="LabelSize">LabelSize</see>.
     /// </summary>
     /// <remarks>
-    /// Its value is <see cref="MaterialFontSize.BodySmall"/>.
+    /// Its value is <see cref="MaterialFontSize.BodySmall">MaterialFontSize.BodySmall</see>.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultLabelSize = _ => MaterialFontSize.BodySmall;
     /// <summary>
-    /// Default value of <see cref="LabelMargin"/>.
+    /// Default value of <see cref="LabelMargin">LabelMargin</see>.
     /// </summary>
     /// <remarks>
     /// Outlined inputs use a left margin aligned with the supporting text instead.
     /// </remarks>
     protected static readonly Thickness DefaultLabelMargin = new (0);
     /// <summary>
-    /// Default value of <see cref="LabelPadding"/>.
+    /// Default value of <see cref="LabelPadding">LabelPadding</see>.
     /// </summary>
     protected static readonly Thickness DefaultLabelPadding = new (0);
     /// <summary>
-    /// Default value of <see cref="SupportingColor"/>.
+    /// Default value of <see cref="SupportingColor">SupportingColor</see>.
     /// </summary>
     /// <remarks>
     /// The OnSurfaceVariant color of the current app theme.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultSupportingTextColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
     /// <summary>
-    /// Default value of <see cref="SupportingSize"/>.
+    /// Default value of <see cref="SupportingSize">SupportingSize</see>.
     /// </summary>
     /// <remarks>
-    /// Its value is <see cref="MaterialFontSize.BodySmall"/>.
+    /// Its value is <see cref="MaterialFontSize.BodySmall">MaterialFontSize.BodySmall</see>.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultSupportingSize = _ => MaterialFontSize.BodySmall;
     /// <summary>
-    /// Default value of <see cref="SupportingMargin"/>.
+    /// Default value of <see cref="SupportingMargin">SupportingMargin</see>.
     /// </summary>
     protected static readonly Thickness DefaultSupportingMargin = new (16, 4);
     /// <summary>
-    /// Default value of <see cref="HeightRequest"/>.
+    /// Default value of <see cref="HeightRequest">HeightRequest</see>.
     /// </summary>
     protected const double DefaultHeightRequest = 48.0;
     /// <summary>
-    /// Default value of <see cref="AlwaysShowLabel"/>.
+    /// Default value of <see cref="AlwaysShowLabel">AlwaysShowLabel</see>.
     /// </summary>
     protected const bool DefaultAlwaysShowLabel = false;
     /// <summary>
-    /// Default value of <see cref="ErrorIcon"/>.
+    /// Default value of <see cref="ErrorIcon">ErrorIcon</see>.
     /// </summary>
     /// <remarks>
-    /// Its value is <see cref="MaterialIcon.Error"/>.
+    /// Its value is <see cref="MaterialIcon.Error">MaterialIcon.Error</see>.
     /// </remarks>
     protected static readonly BindableProperty.CreateDefaultValueDelegate DefaultErrorIcon = _ => MaterialIcon.Error;
     private static readonly BindableProperty.CreateDefaultValueDelegate DefaultErrorAnimationType = _ => MaterialAnimation.ErrorAnimationType;
@@ -1218,7 +1218,7 @@ public abstract partial class MaterialInputBase : IValidableView
     #region Constructor
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MaterialInputBase"/> class.
+    /// Initializes a new instance of the <see cref="MaterialInputBase">MaterialInputBase</see> class.
     /// </summary>
     protected MaterialInputBase()
     {
@@ -1302,7 +1302,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Called when the input is added to a window, before <see cref="SetControlTemplate(MaterialInputType)"/>.
+    /// Called when the input is added to a window, before <see cref="SetControlTemplate(MaterialInputType)">SetControlTemplate</see>.
     /// Subscribe here to the events of the inner control, such as its focus changes.
     /// </summary>
     protected abstract void OnControlAppearing();
@@ -1314,7 +1314,7 @@ public abstract partial class MaterialInputBase : IValidableView
 
     /// <summary>
     /// Called when the input is removed from its window.
-    /// Unsubscribe here from the events subscribed in <see cref="OnControlAppearing"/>.
+    /// Unsubscribe here from the events subscribed in <see cref="OnControlAppearing">OnControlAppearing</see>.
     /// </summary>
     protected abstract void OnControlDisappearing();
 
@@ -1402,7 +1402,7 @@ public abstract partial class MaterialInputBase : IValidableView
     /// <summary>
     /// Gets the name of the visual state that matches the current focus, error and enabled state.
     /// </summary>
-    /// <returns>One of the <see cref="MaterialInputCommonStates"/> names.</returns>
+    /// <returns>One of the <see cref="MaterialInputCommonStates">MaterialInputCommonStates</see> names.</returns>
     protected string GetCurrentVisualState()
     {
         if (IsFocused)
@@ -1423,14 +1423,14 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Applies <see cref="IsEnabled"/> to the inner control.
+    /// Applies <see cref="IsEnabled">IsEnabled</see> to the inner control.
     /// Called when the type or the enabled state changes.
     /// </summary>
     protected abstract void SetControlIsEnabled();
     
     /// <summary>
-    /// Handles a focus change of the inner control: updates <see cref="IsFocused"/>, the visual state and the layout,
-    /// then runs <see cref="FocusedCommand"/> or <see cref="UnfocusedCommand"/> and raises <see cref="Focused"/> or <see cref="Unfocused"/>.
+    /// Handles a focus change of the inner control: updates <see cref="IsFocused">IsFocused</see>, the visual state and the layout,
+    /// then runs <see cref="FocusedCommand">FocusedCommand</see> or <see cref="UnfocusedCommand">UnfocusedCommand</see> and raises <see cref="Focused">Focused</see> or <see cref="Unfocused">Unfocused</see>.
     /// </summary>
     /// <param name="sender">The inner control.</param>
     /// <param name="e">The focus event data.</param>
@@ -1459,7 +1459,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
     
     /// <summary>
-    /// Determines whether <see cref="FocusedCommand"/> runs when the input gets focus.
+    /// Determines whether <see cref="FocusedCommand">FocusedCommand</see> runs when the input gets focus.
     /// </summary>
     /// <returns><see langword="true"/> when the command is set and can run; otherwise, <see langword="false"/>.</returns>
     protected virtual bool CanExecuteFocusedCommand()
@@ -1468,7 +1468,7 @@ public abstract partial class MaterialInputBase : IValidableView
     }
 
     /// <summary>
-    /// Determines whether <see cref="UnfocusedCommand"/> runs when the input loses focus.
+    /// Determines whether <see cref="UnfocusedCommand">UnfocusedCommand</see> runs when the input loses focus.
     /// </summary>
     /// <returns><see langword="true"/> when the command is set and can run; otherwise, <see langword="false"/>.</returns>
     protected virtual bool CanExecuteUnfocusedCommand()
@@ -1587,7 +1587,7 @@ public abstract partial class MaterialInputBase : IValidableView
     /// <returns>A list with the CommonStates visual state group.</returns>
     /// <remarks>
     /// The library no longer uses this method. The inputs take their visual states from their default styles, such as
-    /// <see cref="MaterialTextFieldStyles"/>, which follow light and dark theme changes. This method reads the colors of the
+    /// <see cref="MaterialTextFieldStyles">MaterialTextFieldStyles</see>, which follow light and dark theme changes. This method reads the colors of the
     /// current theme once, so its states keep those colors after the theme changes. It will be removed in a future major version.
     /// </remarks>
     [Obsolete("The inputs no longer use these visual states: they come from the default style of each input, which follows theme changes. This method will be removed in a future major version.")]

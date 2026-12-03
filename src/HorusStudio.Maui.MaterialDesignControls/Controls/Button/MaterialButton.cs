@@ -345,7 +345,7 @@ public class MaterialButton : ContentView, ITouchableView
     /// </summary>
     public static readonly BindableProperty IsBusyProperty = BindableProperty.Create(nameof(IsBusy), typeof(bool), typeof(MaterialButton), defaultValue: false, propertyChanged: (bindable, _, newValue) =>
     {
-        if (bindable is MaterialButton self)
+        if (bindable is MaterialButton { _button: not null } self)
         {
             self._button.IsVisible = !(bool)newValue;
             self._activityIndicatorContainer.IsVisible = !self._button.IsVisible;
@@ -1067,7 +1067,7 @@ public class MaterialButton : ContentView, ITouchableView
     #endregion Layout
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MaterialButton"/> class.
+    /// Initializes a new instance of the <see cref="MaterialButton">MaterialButton</see> class.
     /// </summary>
     public MaterialButton()
     {
@@ -1173,7 +1173,7 @@ public class MaterialButton : ContentView, ITouchableView
             return;
         }
 
-        if (_backgroundColors.TryGetValue(type, out object background) && background != null)
+        if (_backgroundColors.TryGetValue(type, out object? background) && background != null)
         {
             if (!object.Equals(Background, DefaultBackground))
             {
@@ -1195,7 +1195,7 @@ public class MaterialButton : ContentView, ITouchableView
             return;
         }
 
-        if (_backgroundColors.TryGetValue(type, out object background) && background != null)
+        if (_backgroundColors.TryGetValue(type, out object? background) && background != null)
         {
             if (object.Equals(BackgroundColor, DefaultBackgroundColor))
             {
@@ -1229,7 +1229,7 @@ public class MaterialButton : ContentView, ITouchableView
             return;
         }
 
-        if (_textColors.TryGetValue(type, out object text) && text != null)
+        if (_textColors.TryGetValue(type, out object? text) && text != null)
         {
             if (object.Equals(TextColor, DefaultTextColor))
             {
@@ -1258,7 +1258,7 @@ public class MaterialButton : ContentView, ITouchableView
 
     private void SetIconTintColor(MaterialButtonType type)
     {
-        if (_textColors.TryGetValue(type, out object tint) && tint != null)
+        if (_textColors.TryGetValue(type, out object? tint) && tint != null)
         {
             if (object.Equals(IconTintColor, DefaultTintColor))
             {
@@ -1292,7 +1292,7 @@ public class MaterialButton : ContentView, ITouchableView
             return;
         }
 
-        if (_borderColors.TryGetValue(type, out object border) && border != null)
+        if (_borderColors.TryGetValue(type, out object? border) && border != null)
         {
             if (BorderColor is null || BorderColor.Equals(DefaultBorderColor))
             {

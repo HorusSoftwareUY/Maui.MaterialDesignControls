@@ -4,6 +4,8 @@
 		<TargetFrameworks>$(NetVersion)-android;$(NetVersion)-ios;$(NetVersion)-maccatalyst</TargetFrameworks>
 <!--		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows')) or '$(EnableWindowsTargeting)' == 'true'">$(TargetFrameworks);$(NetVersion)-windows10.0.19041;$(NetVersion)-windows10.0.20348</TargetFrameworks>-->
 		<RootNamespace>HorusStudio.Maui.MaterialDesignControls</RootNamespace>
+		<!-- XC0023 reports bindings with x:DataType={x:Null}, which turn off compilation on purpose (e.g. Text in MaterialInputBase.xaml). -->
+		<NoWarn>$(NoWarn);XC0023</NoWarn>
 	</PropertyGroup>
 	
 	<ItemGroup>

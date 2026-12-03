@@ -38,10 +38,12 @@ public partial class MaterialSliderHandler
                 var trackShape = new RoundRectShape(radius, new Android.Graphics.RectF(), radius);
 
                 var background = new ShapeDrawable(trackShape);
-                background.SetColorFilter(new PorterDuffColorFilter(inactiveTrackColor, PorterDuff.Mode.SrcIn));
+                // PorterDuff.Mode.SrcIn is a Java enum constant: never null.
+                var srcIn = PorterDuff.Mode.SrcIn!;
+                background.SetColorFilter(new PorterDuffColorFilter(inactiveTrackColor, srcIn));
 
                 var progress = new ShapeDrawable(trackShape);
-                progress.SetColorFilter(new PorterDuffColorFilter(activeTrackColor, PorterDuff.Mode.SrcIn));
+                progress.SetColorFilter(new PorterDuffColorFilter(activeTrackColor, srcIn));
                 var clippedProgress = new ClipDrawable(progress, GravityFlags.Start, ClipDrawableOrientation.Horizontal);
 
                 var progressDrawable = new LayerDrawable(new Drawable[] { background, clippedProgress });
@@ -67,7 +69,7 @@ public partial class MaterialSliderHandler
             {
                 var thumbDrawable = new VerticalBarDrawable(customSlider.ThumbColor.ToPlatform(), customSlider.ThumbWidth, customSlider.ThumbHeight, customSlider.TrackCornerRadius, customSlider.TrackHeight, customSlider.ThumbBackgroundColor?.ToPlatform() ?? Color.Transparent);
                 control.SetThumb(thumbDrawable);
-                control.Thumb.SetColorFilter(new PorterDuffColorFilter(customSlider.ThumbColor.ToPlatform(), PorterDuff.Mode.SrcIn));
+                control.Thumb?.SetColorFilter(new PorterDuffColorFilter(customSlider.ThumbColor.ToPlatform(), PorterDuff.Mode.SrcIn!));
             }
             else
             {
@@ -81,23 +83,23 @@ public partial class MaterialSliderHandler
             if (customSlider.UserInteractionEnabled)
             {
                 control.SplitTrack = true;
-                control.Thumb.Mutate().SetAlpha(255);
+                control.Thumb?.Mutate().SetAlpha(255);
             }
             else
             {
                 control.SplitTrack = false;
-                control.Thumb.Mutate().SetAlpha(0);
+                control.Thumb?.Mutate().SetAlpha(0);
                 control.Enabled = false;
             }
         }
     }
 
-    private static async Task<Drawable> GetDrawableAsync(ImageSource imageSource, int width, int height, IMauiContext context, Context androidContext)
+    private static async Task<Drawable?> GetDrawableAsync(ImageSource? imageSource, int width, int height, IMauiContext? context, Context? androidContext)
     {
-        if (imageSource == null)
+        if (imageSource == null || context == null)
             return null;
 
-        var serviceProvider = MauiApplication.Current.Services;
+        var serviceProvider = context.Services;
         var provider = serviceProvider.GetRequiredService<IImageSourceServiceProvider>();
         var service = provider.GetRequiredImageSourceService(imageSource);
 
@@ -108,10 +110,10 @@ public partial class MaterialSliderHandler
 
         var drawable = result.Value;
 
-        if (drawable is BitmapDrawable bitmapDrawable)
+        if (drawable is BitmapDrawable { Bitmap: { } sourceBitmap })
         {
-            var bitmap = Bitmap.CreateScaledBitmap(bitmapDrawable.Bitmap, width * 2, height * 2, true);
-            return new BitmapDrawable(androidContext.Resources, bitmap);
+            var bitmap = Bitmap.CreateScaledBitmap(sourceBitmap, width * 2, height * 2, true);
+            return new BitmapDrawable(androidContext?.Resources, bitmap);
         }
 
         return drawable;
@@ -162,7 +164,7 @@ class VerticalBarDrawable : Drawable
         _paint.Alpha = alpha;
     }
 
-    public override void SetColorFilter(ColorFilter colorFilter)
+    public override void SetColorFilter(ColorFilter? colorFilter)
     {
         _paint.SetColorFilter(colorFilter);
     }

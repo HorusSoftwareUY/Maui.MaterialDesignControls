@@ -8,7 +8,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 public partial class MaterialSliderHandler : SliderHandler
 {
     /// <summary>
-    /// Property mapper for <see cref="MaterialSliderHandler"/>. It chains <see cref="SliderHandler.Mapper"/>,
+    /// Property mapper for <see cref="MaterialSliderHandler">MaterialSliderHandler</see>. It chains <see cref="SliderHandler.Mapper">SliderHandler.Mapper</see>,
     /// so customizations added here only apply to Material controls, never to standard MAUI sliders.
     /// </summary>
     public static new readonly PropertyMapper<ISlider, ISliderHandler> Mapper = new(SliderHandler.Mapper)
@@ -26,7 +26,7 @@ public partial class MaterialSliderHandler : SliderHandler
     };
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MaterialSliderHandler"/> class.
+    /// Initializes a new instance of the <see cref="MaterialSliderHandler">MaterialSliderHandler</see> class.
     /// </summary>
     public MaterialSliderHandler() : base(Mapper, CommandMapper)
     {

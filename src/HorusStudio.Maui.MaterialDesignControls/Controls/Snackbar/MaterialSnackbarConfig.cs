@@ -240,7 +240,7 @@ public class MaterialSnackbarConfig(string message)
     private MaterialSnackbarPosition? _position;
     private TimeSpan? _duration;
     private int? _spacing;
-    private string _automationId;
+    private string? _automationId;
     
     #endregion Attributes
     
@@ -438,7 +438,7 @@ public class MaterialSnackbarConfig(string message)
     /// will be mapped to the native Android property ContentDescription (content-desc),
     /// unlike most other controls where it maps to the Id (resource-id) property.
     /// </remarks>
-    public string AutomationId
+    public string? AutomationId
     {
         get => _automationId; 
         set => _automationId = value;

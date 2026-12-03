@@ -4,11 +4,11 @@
 	{
         #region Attributes and Properties
 
-        private CustomActivityIndicatorDrawable _circularProgressBarDrawable;
+        private CustomActivityIndicatorDrawable? _circularProgressBarDrawable;
 
-        private GraphicsView _graphicsView;
+        private GraphicsView? _graphicsView;
 
-        private ActivityIndicator _activityIndicator;
+        private ActivityIndicator? _activityIndicator;
 
         private const string CircularAnimationName = "CircularAnimation";
 

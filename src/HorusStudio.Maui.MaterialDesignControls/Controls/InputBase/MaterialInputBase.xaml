@@ -4,7 +4,8 @@
              x:Class="HorusStudio.Maui.MaterialDesignControls.MaterialInputBase"
              xmlns:converters="clr-namespace:HorusStudio.Maui.MaterialDesignControls.Converters"
              xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls"
-             x:Name="InputBase">
+             x:Name="InputBase"
+             x:DataType="material:MaterialInputBase">
     <ContentView.Resources>
         <Thickness x:Key="DefaultHorizontalPadding">16,0</Thickness>
         <Thickness x:Key="DefaultVerticalPadding">0,8</Thickness>
@@ -19,6 +20,7 @@
         <converters:AutomationIdConverter x:Key="AutomationIdConverter" />
         <material:HalfHeightToMarginConverter x:Key="HalfHeightToMarginConverter" />
         
+        <!-- The bindings are compiled against MaterialInputBase. Text is declared by each input, so its bindings use x:DataType={x:Null} and are resolved at runtime. -->
         <Style x:Key="MainBorder" TargetType="material:BorderButton">
             <Setter Property="HeightRequest" Value="{Binding HeightRequest, Source={x:Reference InputBase}}" />
             <Setter Property="Background" Value="{Binding Background, Source={x:Reference InputBase}}" />
@@ -45,7 +47,7 @@
                 <MultiTrigger TargetType="StackLayout">
                     <MultiTrigger.Conditions>
                         <BindingCondition Binding="{Binding IsFocused, Source={x:Reference InputBase}}" Value="false" />
-                        <BindingCondition Binding="{Binding Text, Source={x:Reference InputBase}, Converter={StaticResource IsNotNullOrEmpty}}" Value="false" />
+                        <BindingCondition Binding="{Binding Text, Source={x:Reference InputBase}, x:DataType={x:Null}, Converter={StaticResource IsNotNullOrEmpty}}" Value="false" />
                     </MultiTrigger.Conditions>
                     <Setter Property="Margin" Value="{StaticResource DefaultVerticalPadding}" />
                 </MultiTrigger>
@@ -81,7 +83,7 @@
                 <MultiTrigger TargetType="Label">
                     <MultiTrigger.Conditions>
                         <BindingCondition Binding="{Binding IsFocused, Source={x:Reference InputBase}}" Value="false" />
-                        <BindingCondition Binding="{Binding Text, Source={x:Reference InputBase}, Converter={StaticResource IsNotNullOrEmpty}}" Value="false" />
+                        <BindingCondition Binding="{Binding Text, Source={x:Reference InputBase}, x:DataType={x:Null}, Converter={StaticResource IsNotNullOrEmpty}}" Value="false" />
                     </MultiTrigger.Conditions>
                     <Setter Property="IsVisible" Value="true" />
                 </MultiTrigger>
@@ -128,7 +130,7 @@
                 <MultiTrigger TargetType="Label">
                     <MultiTrigger.Conditions>
                         <BindingCondition Binding="{Binding IsFocused, Source={x:Reference InputBase}}" Value="false" />
-                        <BindingCondition Binding="{Binding Text, Source={x:Reference InputBase}, Converter={StaticResource IsNotNullOrEmpty}}" Value="false" />
+                        <BindingCondition Binding="{Binding Text, Source={x:Reference InputBase}, x:DataType={x:Null}, Converter={StaticResource IsNotNullOrEmpty}}" Value="false" />
                         <BindingCondition Binding="{Binding AlwaysShowLabel, Source={x:Reference InputBase}}" Value="false" />
                     </MultiTrigger.Conditions>
                     <Setter Property="IsVisible" Value="false" />
@@ -152,7 +154,7 @@
                 <MultiTrigger TargetType="Grid">
                     <MultiTrigger.Conditions>
                         <BindingCondition Binding="{Binding IsFocused, Source={x:Reference InputBase}}" Value="false" />
-                        <BindingCondition Binding="{Binding Text, Source={x:Reference InputBase}, Converter={StaticResource IsNotNullOrEmpty}}" Value="false" />
+                        <BindingCondition Binding="{Binding Text, Source={x:Reference InputBase}, x:DataType={x:Null}, Converter={StaticResource IsNotNullOrEmpty}}" Value="false" />
                         <BindingCondition Binding="{Binding AlwaysShowLabel, Source={x:Reference InputBase}}" Value="false" />
                     </MultiTrigger.Conditions>
                     <Setter Property="Opacity" Value="0" />
@@ -239,7 +241,7 @@
                         x:Name="InputBorder" 
                         IsEnabled="{Binding IsEnabled, Source={x:Reference InputBase}}" 
                         Style="{StaticResource OutlinedBorder}"
-                        Margin="{Binding Source={x:Reference OutlinedHint}, Path=Height, Converter={StaticResource HalfHeightToMarginConverter}}">
+                        Margin="{Binding Source={x:Reference OutlinedHint}, Path=Height, x:DataType=Label, Converter={StaticResource HalfHeightToMarginConverter}}">
                         <StackLayout Style="{StaticResource MainContent}">
                             <material:MaterialIconButton Style="{StaticResource LeadingIcon}" />
                             
