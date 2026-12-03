@@ -8,6 +8,8 @@ Inherits from: MaterialProgressIndicator → [ContentView](https://learn.microso
 
 <br>
 
+Remarks: This control shows an indeterminate progress animation while it is visible.
+
 ![](https://raw.githubusercontent.com/HorusSoftwareUY/MaterialDesignControlsPlugin/develop/screenshots/MaterialProgressIndictor.gif)
 
 ### XAML sample
@@ -43,6 +45,10 @@ Gets or sets the height of the progress indicator.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
+Default value: -1
+
+Remarks: When it is -1, the height depends on Type: 48 for Circular and 4 for Linear.
+
 <br>
 
 ### <a id="properties-indicatorcolor"/>**IndicatorColor**
@@ -58,7 +64,7 @@ Default value: Theme: Light: MaterialLightTheme.Primary - Dark: MaterialDarkThem
 
 ### <a id="properties-isvisible"/>**IsVisible**
 
-Gets or sets if progress indicator is visible.
+Gets or sets whether the progress indicator is visible. The animation runs only while it is visible.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -89,8 +95,8 @@ Property type: MaterialProgressIndicatorType<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| Circular | 0 | Circular |
-| Linear | 1 | Linear |
+| Circular | 0 | Circular progress indicator. |
+| Linear | 1 | Linear progress indicator. |
 
 Default value: MaterialProgressIndicatorType.Circular
 
@@ -102,5 +108,9 @@ Gets or sets the width of the progress indicator.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
+
+Default value: -1
+
+Remarks: When it is -1, the width depends on Type: 48 for Circular, and the available width for Linear.
 
 <br>

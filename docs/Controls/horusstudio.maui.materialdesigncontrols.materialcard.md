@@ -25,7 +25,7 @@ xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=H
         <material:MaterialLabel
             Text="Elevated cards provide separation from a patterned background."/>
     </VerticalStackLayout>
-</material:MaterialCard/>
+</material:MaterialCard>
 ```
 
 ### C# sample
@@ -33,7 +33,7 @@ xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=H
 ```csharp
 var label = new MaterialLabel()
 {
-    Text = "This a card."
+    Text = "This is a card."
 };
 
 var vStack = new VerticalStackLayout()
@@ -59,7 +59,7 @@ Gets or sets a color that describes the background color of the card.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Default value: Theme: Light: MaterialLightTheme.SurfaceContainerHighest - Dark: MaterialDarkTheme.SurfaceContainerHighest
+Default value: Light: MaterialLightTheme.SurfaceContainerHighest - Dark: MaterialDarkTheme.SurfaceContainerHighest
 
 <br>
 
@@ -70,7 +70,7 @@ Gets or sets a color that describes the border stroke color of the card.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Remarks: This property has no effect if IBorderElement.BorderWidth is set to 0.
+Remarks: This property has no effect if BorderWidth is set to 0.
 
 <br>
 
@@ -87,11 +87,19 @@ Remarks: Set this value to a non-zero value in order to have a visible border.
 
 ### <a id="properties-command"/>**Command**
 
-Gets or sets the command to invoke when the card is clicked. This is a bindable property.
+Gets or sets the command to invoke when the card is tapped.
+ The command runs only when ICommand.CanExecute returns true; it doesn't change IsEnabled.
+ This is a bindable property.
 
 Property type: ICommand<br>
 
-Remarks: This property is used to associate a command with an instance of a card. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel. VisualElement.IsEnabled is controlled by the Command.CanExecute(object) if set.
+Default value: null
+
+Remarks: The command runs when the finger is lifted inside the card without scrolling. It doesn't run when the touch is cancelled.
+
+- <para>The card reacts to touches only when this command or a touch event handler (<see cref="E:HorusStudio.Maui.MaterialDesignControls.MaterialCard.Clicked">Clicked</see>, <see cref="E:HorusStudio.Maui.MaterialDesignControls.MaterialCard.Pressed">Pressed</see>, <see cref="E:HorusStudio.Maui.MaterialDesignControls.MaterialCard.Released">Released</see> or <see cref="E:HorusStudio.Maui.MaterialDesignControls.MaterialCard.Touch">Touch</see>) is set.</para>
+
+- <para>This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.</para>
 
 <br>
 
@@ -113,6 +121,8 @@ Gets or sets the corner radius for the card, in device-independent units.
 
 Property type: [CornerRadius](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.cornerradius)<br>
 
+Default value: CornerRadius(12)
+
 <br>
 
 ### <a id="properties-shadow"/>**Shadow**
@@ -131,11 +141,14 @@ Gets or sets a color that describes the shadow color of the card.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
+Remarks: This property only has an effect when the card has a shadow, for example with the Elevated type or when Shadow is set.
+
 <br>
 
 ### <a id="properties-touchanimation"/>**TouchAnimation**
 
-Gets or sets a custom animation to be executed when card is clicked.
+Gets or sets a custom animation to be executed when the card is touched.
+ When set, it overrides TouchAnimationType.
  This is a bindable property.
 
 Property type: ITouchAnimation<br>
@@ -146,19 +159,20 @@ Default value: null
 
 ### <a id="properties-touchanimationtype"/>**TouchAnimationType**
 
-Gets or sets an animation to be executed when card is clicked.
+Gets or sets the animation to be executed when the card is touched.
+ The animation runs when the card is pressed and reverts when it's released.
  This is a bindable property.
 
 Property type: TouchAnimationTypes<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| None | 0 | None: no animation runs. |
-| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity over the target element. |
-| Scale | 2 | Scale: Represents an animation that simulates a "sink" or "sunken" effect by scaling the target element. |
-| Bounce | 3 | Bounce: Represents an animation that simulates a "sink" or "sunken" effect with a "bounce" effect when the user releases the target element. |
+| None | 0 | None: No animation runs. |
+| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity of the target element. |
+| Scale | 2 | Scale: Represents an animation that simulates a "sunken" effect by scaling the target element down while it is pressed. |
+| Bounce | 3 | Bounce: Represents an animation that scales the target element down when it is pressed and bounces it back when it is released. |
 
-Default value: TouchAnimationTypes.Fade
+Default value: MaterialAnimation.TouchAnimationType (TouchAnimationTypes.Fade unless configured)
 
 <br>
 
@@ -171,10 +185,10 @@ Property type: MaterialCardType<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| Elevated | 0 | Elevated |
-| Filled | 1 | Filled |
-| Outlined | 2 | Outlined |
-| Custom | 3 | Custom |
+| Elevated | 0 | Elevated card. |
+| Filled | 1 | Filled card. |
+| Outlined | 2 | Outlined card. |
+| Custom | 3 | Custom card. |
 
 Default value: MaterialCardType.Filled
 
@@ -184,7 +198,8 @@ Default value: MaterialCardType.Filled
 
 ### <a id="events-clicked"/>**Clicked**
 
-Occurs when the card is clicked/tapped.
+Occurs when the card is tapped: the finger is lifted inside the card without scrolling.
+ It's raised after Command runs, together with Released.
 
 <br>
 
@@ -196,16 +211,17 @@ Occurs when the card is pressed.
 
 ### <a id="events-released"/>**Released**
 
-Occurs when the card is released.
+Occurs when the card is released: the finger is lifted inside the card without scrolling.
+ It's raised after Command runs, together with Clicked. A cancelled touch doesn't raise it.
 
 <br>
 
 ### <a id="events-touch"/>**Touch**
 
-Occurs when the card is touched.
+Occurs when the card is touched: pressed, released, cancelled or ignored.
 
 <br>
 
 ## Known issues and pending features
 
-* Disable color styles looks a bit weird with the opacities that the guideline specifies, we have to review them.
+* Disabled-state colors look a bit off with the opacities the guidelines specify; they need to be reviewed.

@@ -1,6 +1,6 @@
 # MaterialCheckBoxStyles
 
-Default style of .
+Default style of MaterialCheckBox.
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
@@ -8,7 +8,7 @@ Inherits from: MaterialCheckBoxStyles → [ResourceDictionary](https://learn.mic
 
 <br>
 
-Remarks: adds it to the application resources when the app starts.
+Remarks: UseMaterialDesignControls adds it to the application resources when the app starts.
  The setters of an implicit style you define for the control are added on top of it.
 
 ## Properties

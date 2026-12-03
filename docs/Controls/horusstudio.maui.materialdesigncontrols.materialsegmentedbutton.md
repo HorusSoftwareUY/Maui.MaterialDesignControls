@@ -38,7 +38,7 @@ var segmentedButtons = new MaterialSegmentedButton
 
 ### <a id="properties-allowmultiselect"/>**AllowMultiSelect**
 
-Gets or sets if the segmented button allows multiple selection.
+Gets or sets whether the segmented button allows multiple selection.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -49,14 +49,14 @@ Default value: false
 
 ### <a id="properties-backgroundcolor"/>**BackgroundColor**
 
-Gets or sets the Background color for the segmented button.
+Gets or sets the background color for the segmented button.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Default value: Theme: Light = MaterialLightTheme.Surface - Dark = MaterialDarkTheme.Surface
+Default value: Light: MaterialLightTheme.Surface - Dark: MaterialDarkTheme.Surface
 
-Remarks: This property has no effect if type is set to Outlined.
+Remarks: This property has no effect if Type is set to Outlined.
 
 <br>
 
@@ -67,13 +67,9 @@ Gets or sets the border color for the segmented button.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Default value: Theme: Light = MaterialLightTheme.Outline - Dark = MaterialDarkTheme.Outline
+Default value: Light: MaterialLightTheme.Outline - Dark: MaterialDarkTheme.Outline
 
-Remarks:
-
-- <para>This property has no effect if <see cref="P:Microsoft.Maui.Controls.IBorderElement.BorderWidth">IBorderElement.BorderWidth</see> is set to 0.</para>
-
-- <para>On Android this property will not have an effect unless <see cref="P:Microsoft.Maui.Controls.VisualElement.BackgroundColor">background color</see> is set to a non-default color.</para>
+Remarks: This property has no effect if BorderWidth is set to 0.
 
 <br>
 
@@ -114,7 +110,7 @@ Default value: 40
 
 ### <a id="properties-isenabled"/>**IsEnabled**
 
-Gets or sets if the segmented button is enabled.
+Gets or sets whether the segmented button is enabled.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -125,7 +121,7 @@ Default value: true
 
 ### <a id="properties-itemssource"/>**ItemsSource**
 
-Gets or sets items' source to define segments.
+Gets or sets the items that define the segments.
  This is a bindable property.
 
 Property type: [IEnumerable&lt;MaterialSegmentedButtonItem&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1)<br>
@@ -136,57 +132,61 @@ Default value: null
 
 ### <a id="properties-itemtemplate"/>**ItemTemplate**
 
-Gets or sets the item template for each item from ItemsSource.
+Gets or sets the template used to render each item from ItemsSource.
  This is a bindable property.
 
 Property type: [DataTemplate](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.datatemplate)<br>
 
 Default value: null
 
+Remarks: When null, each item is rendered with a MaterialSegmentedButtonItemView.
+
 <br>
 
 ### <a id="properties-selecteditem"/>**SelectedItem**
 
-Gets or sets the selected button.
+Gets or sets the selected segment.
  This is a bindable property.
 
 Property type: MaterialSegmentedButtonItem<br>
 
 Default value: null
 
-Remarks: Used only when AllowMultiSelect=false.
+Remarks: Used only when AllowMultiSelect is false.
 
 <br>
 
 ### <a id="properties-selecteditems"/>**SelectedItems**
 
-Gets or sets the selected buttons.
+Gets or sets the selected segments.
  This is a bindable property.
 
 Property type: [IEnumerable&lt;MaterialSegmentedButtonItem&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1)<br>
 
-Default value: Array.Empty
+Default value: An empty collection
 
-Remarks: Used only when AllowMultiSelect=true.
+Remarks: Used only when AllowMultiSelect is true.
 
 <br>
 
 ### <a id="properties-selectioncommand"/>**SelectionCommand**
 
-Gets or sets the command invoked when the selection of segmented button changes.
+Gets or sets the command invoked when the selection of the segmented button changes.
+ The command runs only when ICommand.CanExecute returns true; it doesn't change IsEnabled.
  This is a bindable property.
 
 Property type: ICommand<br>
 
 Default value: null
 
-Remarks: If AllowMultiSelect=true, then [IEnumerable{MaterialSegmentedButton}](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1); MaterialSegmentedButtonItem otherwise.
+Remarks: The command parameter is the selected items (SelectedItems, an [IEnumerable](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1) of MaterialSegmentedButtonItem) when AllowMultiSelect is true; otherwise, it's the selected item (SelectedItem).
 
 <br>
 
 ### <a id="properties-touchanimation"/>**TouchAnimation**
 
-Gets or sets a custom animation to be executed when is clicked.
+Gets or sets a custom animation to be executed when a segment is touched.
+ When set, it overrides TouchAnimationType.
  This is a bindable property.
 
 Property type: ITouchAnimation<br>
@@ -197,19 +197,20 @@ Default value: null
 
 ### <a id="properties-touchanimationtype"/>**TouchAnimationType**
 
-Gets or sets an animation to be executed when is clicked.
+Gets or sets the animation to be executed when a segment is touched.
+ The animation runs when the segment is pressed and reverts when it's released.
  This is a bindable property.
 
 Property type: TouchAnimationTypes<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| None | 0 | None: no animation runs. |
-| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity over the target element. |
-| Scale | 2 | Scale: Represents an animation that simulates a "sink" or "sunken" effect by scaling the target element. |
-| Bounce | 3 | Bounce: Represents an animation that simulates a "sink" or "sunken" effect with a "bounce" effect when the user releases the target element. |
+| None | 0 | None: No animation runs. |
+| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity of the target element. |
+| Scale | 2 | Scale: Represents an animation that simulates a "sunken" effect by scaling the target element down while it is pressed. |
+| Bounce | 3 | Bounce: Represents an animation that scales the target element down when it is pressed and bounces it back when it is released. |
 
-Default value: TouchAnimationTypes.Fade
+Default value: MaterialAnimation.TouchAnimationType (TouchAnimationTypes.Fade unless configured)
 
 <br>
 
@@ -222,10 +223,10 @@ Property type: MaterialSegmentedButtonType<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| Outlined | 0 | Outlined segmented button |
-| Filled | 1 | Filled segmented button |
+| Outlined | 0 | Outlined segmented button. |
+| Filled | 1 | Filled segmented button. |
 
-Default value: MaterialButtonType.Outlined
+Default value: MaterialSegmentedButtonType.Outlined
 
 <br>
 
@@ -233,17 +234,18 @@ Default value: MaterialButtonType.Outlined
 
 ### <a id="events-selectionchanged"/>**SelectionChanged**
 
-Occurs when the selection of one of the segmented buttons changes.
+Occurs when the selection of the segmented button changes. It's raised after SelectionCommand runs.
 
 <br>
 
 ### <a id="events-touch"/>**Touch**
 
-Occurs when the segmented button is touched.
+Occurs when a segment is touched: pressed, released, cancelled or ignored.
+ The sender is the touched segment.
 
 <br>
 
 ## Known issues and pending features
 
-* [iOS] FontAttributes doesn't work (MAUI issue)
- * [iOS] TextDecorations doesn't work correctly when different values are set for different VisualStates
+* [iOS] FontAttributes doesn't work (MAUI issue).
+ * [iOS] TextDecorations doesn't work correctly when different values are set for different VisualStates.

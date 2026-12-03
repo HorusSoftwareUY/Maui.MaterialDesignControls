@@ -16,14 +16,14 @@ Inherits from: MaterialBadge → [ContentView](https://learn.microsoft.com/en-us
 xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
 
 <material:MaterialBadge
-       Type="MaterialBadgeType.Large"
+       Type="Large"
        Text="999+"/>
 ```
 
 ### C# sample
 
 ```csharp
-var badgeSmall = new MaterialBadge()
+var badge = new MaterialBadge()
 {
     Type = MaterialBadgeType.Large, 
     Text = "999+"
@@ -37,10 +37,11 @@ var badgeSmall = new MaterialBadge()
 ### <a id="properties-automationid"/>**AutomationId**
 
 Gets or sets a value that allows the automation framework to find and interact with this element.
+ This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
-Remarks: This value may only be set once on an element.
+Remarks: This value may only be set once on an element. The badge's text label uses the same value.
 
 <br>
 
@@ -57,12 +58,14 @@ Default value: Light: MaterialLightTheme.Error - Dark: MaterialDarkTheme.Error
 
 ### <a id="properties-cornerradius"/>**CornerRadius**
 
-Gets or sets the corner radius for the Badge, in device-independent units.
+Gets or sets the corner radius for the badge, in device-independent units.
  This is a bindable property.
 
 Property type: [CornerRadius](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.cornerradius)<br>
 
-Default value: 8
+Default value: CornerRadius(8)
+
+Remarks: Setting Type resets it: 3 for Small badges and 8 for Large badges.
 
 <br>
 
@@ -86,22 +89,20 @@ Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.doub
 
 Default value: MaterialFontSize.LabelSmall / Tablet: 14 - Phone: 11
 
-Remarks: The font size may be affected by the following cases:
-
-- <para>Badge type is small, the font size not change.</para>
-
-- <para>Badge type is Large, the font is changed.</para>
+Remarks: Small badges show no text, so this property only applies to Large badges.
 
 <br>
 
 ### <a id="properties-padding"/>**Padding**
 
-Gets or sets the padding for the Badge.
+Gets or sets the padding for the badge.
  This is a bindable property.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
 
-Default value: 16,0
+Default value: Thickness(4,0)
+
+Remarks: Small badges set it to 0.
 
 <br>
 
@@ -112,24 +113,22 @@ Gets or sets the text displayed as the content of the badge.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
-Default value: string.Empty
+Default value: [string.Empty](https://docs.microsoft.com/en-us/dotnet/api/system.string.empty)
+
+Remarks: The text is displayed only when Type is Large.
 
 <br>
 
 ### <a id="properties-textcolor"/>**TextColor**
 
-Gets or sets the color for the text of the Badge.
+Gets or sets the color for the text of the badge.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
 Default value: Light: MaterialLightTheme.OnError - Dark: MaterialDarkTheme.OnError
 
-Remarks: The text color may be affected by the following cases:
-
-- <para>Badge type is small, the text color is not defined.</para>
-
-- <para>Badge type is Large, the text color is defined.</para>
+Remarks: Small badges show no text, so this property only applies to Large badges.
 
 <br>
 
@@ -142,9 +141,11 @@ Property type: MaterialBadgeType<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| Small | 0 | Small Badge |
-| Large | 1 | Large Badge |
+| Small | 0 | Small badge: a dot without text. |
+| Large | 1 | Large badge: displays its text. |
 
 Default value: MaterialBadgeType.Large
+
+Remarks: Changing the type also resets the size and CornerRadius. A Small badge hides its text and sets Padding to 0.
 
 <br>

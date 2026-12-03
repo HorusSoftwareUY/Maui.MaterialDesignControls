@@ -9,7 +9,7 @@ Inherits from: MaterialViewGroup → [Object](https://learn.microsoft.com/en-us/
 
 <br>
 
-Remarks: We reuse some code from MAUI official repository: [See here.](https://github.com/dotnet/maui/blob/10.0.0-preview.5.25306.5/src/Controls/src/Core/RadioButton/RadioButtonGroup.cs)
+Remarks: We reuse some code from the official MAUI repository: [See here.](https://github.com/dotnet/maui/blob/10.0.0-preview.5.25306.5/src/Controls/src/Core/RadioButton/RadioButtonGroup.cs)
 
 ### Chip XAML samples
 
@@ -58,4 +58,4 @@ xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=H
 
 ## Known issues and pending features
 
-* The SelectedValues property only supports binding to properties of type IList{object} or to classes that inherit from it.
+* The SelectedValues attached property only supports binding to properties of type [IList<object>](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ilist-1) or to classes that inherit from it.

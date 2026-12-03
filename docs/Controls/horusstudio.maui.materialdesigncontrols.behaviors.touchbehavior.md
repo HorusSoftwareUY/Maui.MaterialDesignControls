@@ -1,6 +1,6 @@
 # TouchBehavior
 
-Platform behavior that turns the native touches of an ITouchableView into  events (Android, iOS and Mac Catalyst).
+Platform behavior that turns the native touches of an ITouchableView into TouchEventType events (Android, iOS and Mac Catalyst).
 
 Namespace: HorusStudio.Maui.MaterialDesignControls.Behaviors
 

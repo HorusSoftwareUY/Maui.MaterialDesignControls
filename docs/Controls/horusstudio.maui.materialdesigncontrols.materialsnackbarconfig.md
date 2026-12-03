@@ -16,8 +16,8 @@ Inherits from: MaterialSnackbarConfig → [Object](https://learn.microsoft.com/e
 IMaterialSnackbar _snackbar = ...
 var config = new MaterialSnackbarConfig("Lorem ipsum dolor sit amet")
 {
-    LeadingIcon = new MaterialSnackbarConfig.IconConfig("info.png", () => Console.WriteLine("Leading icon tapped!"))),
-    TrailingIcon = new MaterialSnackbarConfig.IconConfig("ic_close.png", () => Console.WriteLine("Trailing icon tapped!")))
+    LeadingIcon = new MaterialSnackbarConfig.IconConfig("info.png", () => Console.WriteLine("Leading icon tapped!")),
+    TrailingIcon = new MaterialSnackbarConfig.IconConfig("ic_close.png", () => Console.WriteLine("Trailing icon tapped!"))
 };
 _snackbar.Show(config);
 ```
@@ -28,7 +28,7 @@ _snackbar.Show(config);
 
 ### <a id="properties-action"/>**Action**
 
-Gets or sets configuration for custom action, if available.
+Gets or sets the configuration of the action button, if any.
 
 Property type: ActionConfig<br>
 
@@ -38,13 +38,13 @@ Default value: null
 
 ### <a id="properties-automationid"/>**AutomationId**
 
-Gets or sets a value that allows the automation framework to find and interact with this element.
+Gets or sets a value that allows the automation framework to find and interact with the snackbar.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
-Remarks: This value may only be set once on an element.
- 
- When set on this control, the AutomationId is also used as a base identifier for its internal elements:
+Default value: null
+
+Remarks: When set, the AutomationId is also used as a base identifier for its internal elements:
  - The snackbar's message label uses the identifier "{AutomationId}_Message".
  - The snackbar's leading icon uses the identifier "{AutomationId}_LeadingIcon".
  - The snackbar's trailing icon uses the identifier "{AutomationId}_TrailingIcon".
@@ -60,7 +60,7 @@ Remarks: This value may only be set once on an element.
 
 ### <a id="properties-backgroundcolor"/>**BackgroundColor**
 
-Gets or sets a color that describes the background color of snackbar.
+Gets or sets the background color of the snackbar.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
@@ -70,7 +70,7 @@ Default value: Light: MaterialLightTheme.InverseSurface - Dark: MaterialDarkThem
 
 ### <a id="properties-characterspacing"/>**CharacterSpacing**
 
-Gets or sets character spacing for snackbar.
+Gets or sets the text character spacing of the snackbar.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
@@ -80,7 +80,7 @@ Default value: 0
 
 ### <a id="properties-cornerradius"/>**CornerRadius**
 
-Gets or sets corner radius for snackbar
+Gets or sets the corner radius of the snackbar.
 
 Property type: [Single](https://learn.microsoft.com/en-us/dotnet/api/system.single)<br>
 
@@ -150,18 +150,19 @@ Default value: 8
 
 ### <a id="properties-defaultduration"/>**DefaultDuration**
 
-Duration applied by default to every Snackbar that doesn't set one.
+Duration to be applied by default to every Snackbar that doesn't set one.
 
 Property type: [TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan)<br>
 
 Default value: 3 seconds
 
+Remarks: A value less than or equal to zero keeps the snackbar visible until it is dismissed.
+
 <br>
 
 ### <a id="properties-defaultfontattributes"/>**DefaultFontAttributes**
 
-Gets or sets a value that indicates whether the font for the text of this snackbar is bold, italic, or neither.
- This is a bindable property.
+Font attributes (bold, italic or neither) to be applied by default to the text of every Snackbar that doesn't set them.
 
 Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.fontattributes)<br>
 
@@ -201,7 +202,7 @@ Default value: 24
 
 ### <a id="properties-defaultlinebreakmode"/>**DefaultLineBreakMode**
 
-Determines how Text is shown by default when the length is overflowing the size of this snackbar.
+Line break mode to be applied by default to the Message of every Snackbar that doesn't set one.
 
 Property type: [LineBreakMode](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.linebreakmode)<br>
 
@@ -237,8 +238,8 @@ Property type: MaterialSnackbarPosition<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| Bottom | 0 | Display at bottom of screen |
-| Top | 1 | Display at top of screen |
+| Bottom | 0 | Displayed at the bottom of the screen. |
+| Top | 1 | Displayed at the top of the screen. |
 
 Default value: MaterialSnackbarPosition.Bottom
 
@@ -266,18 +267,19 @@ Default value: Light: MaterialLightTheme.InverseOnSurface - Dark: MaterialDarkTh
 
 ### <a id="properties-duration"/>**Duration**
 
-Gets or sets time that snackbar will be displayed.
+Gets or sets how long the snackbar is displayed.
 
 Property type: [TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan)<br>
 
 Default value: 3 seconds
 
+Remarks: A value less than or equal to zero keeps the snackbar visible until it is dismissed.
+
 <br>
 
 ### <a id="properties-fontattributes"/>**FontAttributes**
 
-Gets or sets a value that indicates whether the font for the text of this snackbar is bold, italic, or neither.
- This is a bindable property.
+Gets or sets a value that indicates whether the font for the text of the snackbar is bold, italic, or neither.
 
 Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.fontattributes)<br>
 
@@ -287,7 +289,7 @@ Default value: FontAttributes.None
 
 ### <a id="properties-fontsize"/>**FontSize**
 
-Gets or sets text size for snackbar.
+Gets or sets the text font size of the snackbar.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
@@ -297,7 +299,7 @@ Default value: MaterialFontSize.BodyMedium
 
 ### <a id="properties-leadingicon"/>**LeadingIcon**
 
-Gets or sets configuration for leading icon, if available.
+Gets or sets the configuration of the leading icon, if any.
 
 Property type: IconConfig<br>
 
@@ -307,7 +309,7 @@ Default value: null
 
 ### <a id="properties-linebreakmode"/>**LineBreakMode**
 
-Determines how Text is shown when the length is overflowing the size of this snackbar.
+Gets or sets how the Message is shown when its length overflows the size of the snackbar.
 
 Property type: [LineBreakMode](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.linebreakmode)<br>
 
@@ -317,7 +319,7 @@ Default value: LineBreakMode.WordWrap
 
 ### <a id="properties-margin"/>**Margin**
 
-Gets or sets snackbar margin.
+Gets or sets the margin of the snackbar.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
 
@@ -327,7 +329,7 @@ Default value: 24
 
 ### <a id="properties-message"/>**Message**
 
-Gets text to be displayed on snackbar.
+Gets the text to be displayed on the snackbar.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
@@ -335,17 +337,19 @@ Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.stri
 
 ### <a id="properties-ondismissed"/>**OnDismissed**
 
-Action to be executed when snackbar is dismissed.
+Gets or sets an action to be executed when the snackbar is dismissed.
 
 Property type: [Action](https://learn.microsoft.com/en-us/dotnet/api/system.action)<br>
 
 Default value: null
 
+Remarks: It is invoked whether the snackbar was shown with Show or ShowAsync, and whether it is dismissed by its duration, its action button or a cancellation.
+
 <br>
 
 ### <a id="properties-padding"/>**Padding**
 
-Gets or sets snackbar padding.
+Gets or sets the padding of the snackbar.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
 
@@ -355,14 +359,14 @@ Default value: 16
 
 ### <a id="properties-position"/>**Position**
 
-Gets or sets snackbar position on screen.
+Gets or sets the position of the snackbar on the screen.
 
 Property type: MaterialSnackbarPosition<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| Bottom | 0 | Display at bottom of screen |
-| Top | 1 | Display at top of screen |
+| Bottom | 0 | Displayed at the bottom of the screen. |
+| Top | 1 | Displayed at the top of the screen. |
 
 Default value: MaterialSnackbarPosition.Bottom
 
@@ -370,7 +374,7 @@ Default value: MaterialSnackbarPosition.Bottom
 
 ### <a id="properties-spacing"/>**Spacing**
 
-Gets or sets space between snackbar components.
+Gets or sets the space between the snackbar components.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
@@ -380,7 +384,7 @@ Default value: 16
 
 ### <a id="properties-textcolor"/>**TextColor**
 
-Gets or sets a color for text on snackbar.
+Gets or sets the text color of the snackbar.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
@@ -390,7 +394,7 @@ Default value: Light: MaterialLightTheme.InverseOnSurface - Dark: MaterialDarkTh
 
 ### <a id="properties-trailingicon"/>**TrailingIcon**
 
-Gets or sets configuration for trailing icon, if available.
+Gets or sets the configuration of the trailing icon, if any.
 
 Property type: IconConfig<br>
 

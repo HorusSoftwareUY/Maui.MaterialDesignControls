@@ -10,7 +10,7 @@ Namespace: HorusStudio.Maui.MaterialDesignControls
 
 ### <a id="properties-erroranimation"/>**ErrorAnimation**
 
-Gets or sets a custom animation to be executed when the control has an error.
+Gets or sets a custom animation to be executed when the control has an error. When set, it takes precedence over ErrorAnimationType.
 
 Property type: IErrorAnimation<br>
 
@@ -24,9 +24,9 @@ Property type: ErrorAnimationTypes<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| None | 0 | None: no animation runs. |
-| Shake | 1 | Shake: Represents an animation that simulates a "shake" effect by moving the target element back and forth along the X-axis. |
-| Heart | 2 | Breath: represents an animation that performs a "heartbeat" effect by scaling the target element in a pulsating manner. |
-| Jump | 3 | Jump: represents an animation that creates a "jump" effect by translating the target element along the Y-axis. |
+| None | 0 | None: No animation runs. |
+| Shake | 1 | Shake: Represents an animation that simulates a "shake" effect by moving the target element back and forth along the X-axis. It runs for 1500 ms. |
+| Heart | 2 | Heart: Represents an animation that performs a "heartbeat" effect by scaling the target element in a pulsating manner. It runs for 1200 ms. |
+| Jump | 3 | Jump: Represents an animation that creates a "jump" effect by translating the target element along the Y-axis. It runs for 1200 ms. |
 
 <br>

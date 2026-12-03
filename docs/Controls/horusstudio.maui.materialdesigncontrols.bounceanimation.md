@@ -1,6 +1,6 @@
 # BounceAnimation
 
-Represents an animation that simulates a "sink" or "sunken" effect with a "bounce" effect when the user releases the target element.
+Represents an animation that scales the target element down when it is pressed and bounces it back when it is released.
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
@@ -28,7 +28,7 @@ Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32
 
 ### <a id="properties-scale"/>**Scale**
 
-Gets or sets the target scale of the animation.
+Gets or sets the scale the target element shrinks to while it is pressed.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 

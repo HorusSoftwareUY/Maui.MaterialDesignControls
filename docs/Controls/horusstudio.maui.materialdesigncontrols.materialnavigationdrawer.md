@@ -16,7 +16,6 @@ Inherits from: MaterialNavigationDrawer → [ContentView](https://learn.microsof
 xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
 
 <material:MaterialNavigationDrawer
-        Headline="Mail"
         Command="{Binding TestCommand}"
         ItemsSource="{Binding Items}" />
 ```
@@ -26,7 +25,6 @@ xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=H
 ```csharp
 var navigationDrawer = new MaterialNavigationDrawer
 {
-    Headline="Mail"
     Command = TestCommand,
     ItemsSource = Items
 };
@@ -38,7 +36,7 @@ var navigationDrawer = new MaterialNavigationDrawer
 
 ### <a id="properties-activeindicatorbackgroundcolor"/>**ActiveIndicatorBackgroundColor**
 
-Defines the active background color.
+Gets or sets the background color of the active indicator (the selected item).
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -49,7 +47,7 @@ Default value: Light: MaterialLightTheme.PrimaryContainer - Dark: MaterialDarkTh
 
 ### <a id="properties-activeindicatorcornerradius"/>**ActiveIndicatorCornerRadius**
 
-Defines the active indicator corner radius.
+Gets or sets the corner radius of the active indicator.
  This is a bindable property.
 
 Property type: [Single](https://learn.microsoft.com/en-us/dotnet/api/system.single)<br>
@@ -60,7 +58,7 @@ Default value: 28.0f
 
 ### <a id="properties-activeindicatorlabelcolor"/>**ActiveIndicatorLabelColor**
 
-Defines the active indicator label color.
+Gets or sets the label and icon color of the selected item.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -76,7 +74,7 @@ Gets or sets the background color for the badge.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Default value: Light: Colors.Transparent - Dark: Colors.Transparent
+Default value: Colors.Transparent
 
 <br>
 
@@ -93,12 +91,12 @@ Default value: MaterialFontFamily.Default
 
 ### <a id="properties-badgefontsize"/>**BadgeFontSize**
 
-Gets or sets font size for the badge label.
+Gets or sets the font size for the badge label.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
-Default value: MaterialFontSize.LabelLarge
+Default value: MaterialFontSize.LabelLarge / Tablet: 17 - Phone: 14
 
 <br>
 
@@ -115,32 +113,37 @@ Default value: Light: MaterialLightTheme.OnSurfaceVariant - Dark: MaterialDarkTh
 
 ### <a id="properties-badgetype"/>**BadgeType**
 
-Gets or sets the Badge type.
+Gets or sets the badge type.
  This is a bindable property.
 
 Property type: MaterialBadgeType<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| Small | 0 | Small Badge |
-| Large | 1 | Large Badge |
+| Small | 0 | Small badge: a dot without text. |
+| Large | 1 | Large badge: displays its text. |
+
+Default value: MaterialBadgeType.Large
 
 <br>
 
 ### <a id="properties-command"/>**Command**
 
-Gets or sets the command for each item.
+Gets or sets the command to invoke when an enabled item is tapped.
  This is a bindable property.
 
 Property type: ICommand<br>
 
 Default value: null
 
+Remarks: The tapped MaterialNavigationDrawerItem is passed as the command parameter, and it is selected before the command runs.
+ The command runs only when ICommand.CanExecute returns true.
+
 <br>
 
 ### <a id="properties-disabledlabelcolor"/>**DisabledLabelColor**
 
-Gets or sets the text color for the label when is disabled.
+Gets or sets the text and icon color for items that are disabled.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -162,12 +165,12 @@ Default value: Light: MaterialLightTheme.OutlineVariant - Dark: MaterialDarkThem
 
 ### <a id="properties-dividertype"/>**DividerType**
 
-Gets or sets if dividers are visible between sections, items or not visible.
+Gets or sets whether dividers are displayed between sections, between items, or not at all.
  This is a bindable property.
 
 Property type: MaterialNavigationDrawerDividerType<br>
 
-Default value: Dividers between sections: NavigationDrawerDividerType.Section
+Default value: Dividers between sections: MaterialNavigationDrawerDividerType.Section
 
 <br>
 
@@ -184,18 +187,19 @@ Default value: MaterialFontTracking.TitleSmall
 
 ### <a id="properties-headlinefontattributes"/>**HeadlineFontAttributes**
 
-Gets or sets the text style of the label.
+Gets or sets the text style of the headline.
  This is a bindable property.
 
 Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.fontattributes)<br>
 
-Default value: null
+Default value: FontAttributes.None
 
 <br>
 
 ### <a id="properties-headlinefontautoscalingenabled"/>**HeadlineFontAutoScalingEnabled**
 
-Defines whether an app's UI reflects text scaling preferences set in the operating system.
+Gets or sets whether the headline reflects the text scaling preferences set in the operating system.
+ This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -216,12 +220,12 @@ Default value: MaterialFontFamily.Default
 
 ### <a id="properties-headlinefontsize"/>**HeadlineFontSize**
 
-Defines the font size of the label.
+Gets or sets the font size of the headline.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
-Default value: MaterialFontSize.TitleSmall
+Default value: MaterialFontSize.TitleSmall / Tablet: 17 - Phone: 14
 
 <br>
 
@@ -249,7 +253,7 @@ Default value: Light: MaterialLightTheme.Primary - Dark: MaterialDarkTheme.Prima
 
 ### <a id="properties-headlinetexttransform"/>**HeadlineTextTransform**
 
-Defines the casing of the label.
+Gets or sets the casing of the headline.
  This is a bindable property.
 
 Property type: [TextTransform](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.texttransform)<br>
@@ -282,21 +286,27 @@ Default value: 56.0
 
 ### <a id="properties-itemssource"/>**ItemsSource**
 
-Gets or sets the items' source.
+Gets or sets the items displayed by the navigation drawer.
  This is a bindable property.
 
 Property type: [IEnumerable&lt;MaterialNavigationDrawerItem&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1)<br>
+
+Default value: null
+
+Remarks: Items are grouped into sections by their Headline.
 
 <br>
 
 ### <a id="properties-itemtemplate"/>**ItemTemplate**
 
-Gets or sets the item template for each item from ItemsSource.
+Gets or sets the template used to display each item from ItemsSource.
  This is a bindable property.
 
 Property type: [DataTemplate](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.datatemplate)<br>
 
 Default value: null
+
+Remarks: When it is null, a default item layout is used.
 
 <br>
 
@@ -313,7 +323,7 @@ Default value: MaterialFontTracking.LabelLarge
 
 ### <a id="properties-labelcolor"/>**LabelColor**
 
-Gets or sets the text color for each item.
+Gets or sets the text and icon color for each item that is not selected.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -329,13 +339,14 @@ Gets or sets the text style of each item.
 
 Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.fontattributes)<br>
 
-Default value: null
+Default value: FontAttributes.None
 
 <br>
 
 ### <a id="properties-labelfontautoscalingenabled"/>**LabelFontAutoScalingEnabled**
 
-Defines whether an app's UI reflects text scaling preferences set in the operating system.
+Gets or sets whether the item labels reflect the text scaling preferences set in the operating system.
+ This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -361,13 +372,13 @@ Gets or sets the font size for each item.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
-Default value: MaterialFontSize.LabelLarge / Tablet: 14 - Phone: 11
+Default value: MaterialFontSize.LabelLarge / Tablet: 17 - Phone: 14
 
 <br>
 
 ### <a id="properties-labeltexttransform"/>**LabelTextTransform**
 
-Defines the casing of the label of each item.
+Gets or sets the casing of the label of each item.
  This is a bindable property.
 
 Property type: [TextTransform](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.texttransform)<br>
@@ -378,18 +389,20 @@ Default value: TextTransform.Default
 
 ### <a id="properties-sectiontemplate"/>**SectionTemplate**
 
-Gets or sets the section template.
+Gets or sets the template used to display each section headline.
  This is a bindable property.
 
 Property type: [DataTemplate](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.datatemplate)<br>
 
 Default value: null
 
+Remarks: When it is null, a default headline label is used.
+
 <br>
 
 ### <a id="properties-touchanimation"/>**TouchAnimation**
 
-Gets or sets a custom animation to be executed when an icon is clicked.
+Gets or sets a custom animation to be executed when an item is touched.
  This is a bindable property.
 
 Property type: ITouchAnimation<br>
@@ -400,17 +413,17 @@ Default value: null
 
 ### <a id="properties-touchanimationtype"/>**TouchAnimationType**
 
-Gets or sets an animation to be executed when an icon is clicked.
+Gets or sets an animation to be executed when an item is touched.
  This is a bindable property.
 
 Property type: TouchAnimationTypes<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| None | 0 | None: no animation runs. |
-| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity over the target element. |
-| Scale | 2 | Scale: Represents an animation that simulates a "sink" or "sunken" effect by scaling the target element. |
-| Bounce | 3 | Bounce: Represents an animation that simulates a "sink" or "sunken" effect with a "bounce" effect when the user releases the target element. |
+| None | 0 | None: No animation runs. |
+| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity of the target element. |
+| Scale | 2 | Scale: Represents an animation that simulates a "sunken" effect by scaling the target element down while it is pressed. |
+| Bounce | 3 | Bounce: Represents an animation that scales the target element down when it is pressed and bounces it back when it is released. |
 
 Default value: TouchAnimationTypes.Fade
 

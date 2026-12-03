@@ -1,6 +1,6 @@
 # MaterialElevation
 
-Elevation is the distance between two surfaces on the z-axis [see here.](https://m3.material.io/styles/elevation/overview)
+Elevation is the distance between two surfaces on the z-axis. See the [Material Design elevation guidelines](https://m3.material.io/styles/elevation/overview).
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
@@ -8,42 +8,52 @@ Namespace: HorusStudio.Maui.MaterialDesignControls
 
 ## Properties
 
-#### Level1
+### <a id="properties-level1"/>**Level1**
+
+Gets or sets the shadow of elevation level 1.
 
 Property type: [Shadow](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.shadow)<br>
 
-Default value: <br> Brush = Material.Shadow <br> Radius = Android: 5 / MacOS,Windows,iOS: 1.5f <br> Opacity = Android: 0.3f / MacOS,Windows,iOS: 0.35f <br> Offset = Android: new Point(-0.5, 2) / MacOS,Windows,iOS: new Point(0, 1.5)
+Default value: <br> Brush = MaterialLightTheme.Shadow <br> Radius = Android: 5 / iOS and Mac Catalyst: 1.5f <br> Opacity = Android: 0.3f / iOS and Mac Catalyst: 0.35f <br> Offset = Android: new Point(-0.5, 2) / iOS and Mac Catalyst: new Point(0, 1.5)
 
 <br>
 
-#### Level2
+### <a id="properties-level2"/>**Level2**
+
+Gets or sets the shadow of elevation level 2.
 
 Property type: [Shadow](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.shadow)<br>
 
-Default value: <br> Brush = Material.Shadow <br> Radius = Android: 7 / MacOS,Windows,iOS: 1.8f <br> Opacity = Android: 0.35f / MacOS,Windows,iOS: 0.38f <br> Offset = Android: new Point(-1, 2.5) / MacOS,Windows,iOS: new Point(0, 2)
+Default value: <br> Brush = MaterialLightTheme.Shadow <br> Radius = Android: 7 / iOS and Mac Catalyst: 1.8f <br> Opacity = Android: 0.35f / iOS and Mac Catalyst: 0.38f <br> Offset = Android: new Point(-1, 2.5) / iOS and Mac Catalyst: new Point(0, 2)
 
 <br>
 
-#### Level3
+### <a id="properties-level3"/>**Level3**
+
+Gets or sets the shadow of elevation level 3.
 
 Property type: [Shadow](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.shadow)<br>
 
-Default value: <br> Brush = Material.Shadow <br> Radius = Android: 10 / MacOS,Windows,iOS: 2.4f <br> Opacity = Android: 0.4f / MacOS,Windows,iOS: 0.38f <br> Offset = Android: new Point(-1.5, 4) / MacOS,Windows,iOS: new Point(0, 2.4)
+Default value: <br> Brush = MaterialLightTheme.Shadow <br> Radius = Android: 10 / iOS and Mac Catalyst: 2.4f <br> Opacity = Android: 0.4f / iOS and Mac Catalyst: 0.38f <br> Offset = Android: new Point(-1.5, 4) / iOS and Mac Catalyst: new Point(0, 2.4)
 
 <br>
 
-#### Level4
+### <a id="properties-level4"/>**Level4**
+
+Gets or sets the shadow of elevation level 4.
 
 Property type: [Shadow](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.shadow)<br>
 
-Default value: <br> Brush = Material.Shadow <br> Radius = Android: 12 / MacOS,Windows,iOS: 2.8f <br> Opacity = Android: 0.45f / MacOS,Windows,iOS: 0.4f <br> Offset = Android: new Point(-2.5, 4.5) / MacOS,Windows,iOS: new Point(0, 2.6)
+Default value: <br> Brush = MaterialLightTheme.Shadow <br> Radius = Android: 12 / iOS and Mac Catalyst: 2.8f <br> Opacity = Android: 0.45f / iOS and Mac Catalyst: 0.4f <br> Offset = Android: new Point(-2.5, 4.5) / iOS and Mac Catalyst: new Point(0, 2.6)
 
 <br>
 
-#### Level5
+### <a id="properties-level5"/>**Level5**
+
+Gets or sets the shadow of elevation level 5.
 
 Property type: [Shadow](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.shadow)<br>
 
-Default value: <br> Brush = Material.Shadow <br> Radius = Android: 16 / MacOS,Windows,iOS: 3.4f <br> Opacity = Android: 0.5f / MacOS,Windows,iOS: 0.45f <br> Offset = Android: new Point(-3.5, 5) / MacOS,Windows,iOS: new Point(0, 3)
+Default value: <br> Brush = MaterialLightTheme.Shadow <br> Radius = Android: 16 / iOS and Mac Catalyst: 3.4f <br> Opacity = Android: 0.5f / iOS and Mac Catalyst: 0.45f <br> Offset = Android: new Point(-3.5, 5) / iOS and Mac Catalyst: new Point(0, 3)
 
 <br>

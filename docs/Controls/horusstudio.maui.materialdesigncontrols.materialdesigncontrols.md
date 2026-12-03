@@ -1,6 +1,6 @@
 # MaterialDesignControls
 
-Material Design Controls initializer class
+Material Design Controls initializer class.
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
