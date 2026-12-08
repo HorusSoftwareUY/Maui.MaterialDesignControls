@@ -23,6 +23,7 @@
 - [MaterialSwitch] Fix crash when the switch has no text
 - [MaterialSwitch] Fix lost toggles when tapped quickly, and a toggled switch looking off after a scroll started on it
 - [MaterialSlider] [iOS] Fix crash when ThumbBackgroundColor is null and ThumbImageSource is set
+- [MaterialSlider] [iOS/macOS] Draw the thumb and track with UIGraphicsImageRenderer (the API used before is not supported on iOS 17+)
 - [MaterialSnackbar] [iOS] Fix crash when Duration is zero or negative (the snackbar stays until dismissed) and dismiss running more than once
 - [MaterialProgressIndicator] [iOS/macOS] Fix crash when closing a window while a circular indicator is spinning
 - [MaterialButton] [iOS] Improve performance and quality of icons, which were resized on every property change
