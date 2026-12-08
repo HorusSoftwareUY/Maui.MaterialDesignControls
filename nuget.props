@@ -45,8 +45,8 @@
 - [MaterialNavigationDrawerItem] GetHashCode ignores case like Equals, so equal items are found in dictionaries and sets
 - [MaterialInputBase] GetBaseStyles is obsolete and will be removed in a future major version: the inputs no longer use it and take their visual states from their default styles
 - [BEHAVIOR CHANGE] Material handlers no longer modify the global MAUI mappers: standard Entry, Editor, Picker, DatePicker and TimePicker keep their native look
-- [BEHAVIOR CHANGE] A touch is Released only when the finger is lifted inside the control without moving (scrolling or dragging) and without a second finger; otherwise it is Cancelled or Ignored, and commands don't run
-- [BEHAVIOR CHANGE] [MaterialButton] Command and Clicked run on the native click (also from the keyboard and screen readers), not on Released
+- [BEHAVIOR CHANGE] A touch is Released only when the finger is lifted inside the control without moving (scrolling or dragging) and without a second finger; otherwise it is Cancelled or Ignored, and commands don't run. MaterialButton follows the native button instead (see below)
+- [BEHAVIOR CHANGE] [MaterialButton] Command and Clicked run on the native click (also from the keyboard and screen readers), not on Released: like a native button, they don't run when a scroll starts on the button, and they run when the finger moves but is lifted on it. Released can be raised for a touch that doesn't end in a click (e.g. a scroll), so use Command or Clicked to react to taps
 - [BEHAVIOR CHANGE] [MaterialButton/MaterialCard/MaterialIconButton/MaterialViewButton] Released and Clicked are both raised when both have subscribers
 - [BEHAVIOR CHANGE] [MaterialChip] Clicked is raised once (it was raised twice) and the Touch sender is the chip instead of its inner card
 - [BEHAVIOR CHANGE] Touch events and commands no longer wait for the touch animation to start
