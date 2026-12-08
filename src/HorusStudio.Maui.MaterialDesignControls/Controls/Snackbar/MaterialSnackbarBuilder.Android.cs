@@ -66,10 +66,14 @@ class MaterialSnackbarBuilder
             _leadingIconView = activity.CreateImageButton(config.LeadingIcon.Source, config.LeadingIcon.Size,
                 config.LeadingIcon.Color, new Thickness(0), config.LeadingIcon.Action);
             
-            if (_leadingIconView is not null && !string.IsNullOrEmpty(config.AutomationId))
-                _leadingIconView.ContentDescription = $"{config.AutomationId}_LeadingIcon";
-            
-            root.AddView(_leadingIconView);
+            // The icon is null when its source can't be loaded: the snackbar is shown without it.
+            if (_leadingIconView is not null)
+            {
+                if (!string.IsNullOrEmpty(config.AutomationId))
+                    _leadingIconView.ContentDescription = $"{config.AutomationId}_LeadingIcon";
+
+                root.AddView(_leadingIconView);
+            }
         }
         
         var messageContainer = new LinearLayout(activity)
@@ -98,10 +102,13 @@ class MaterialSnackbarBuilder
             _trailingIconView = activity.CreateImageButton(config.TrailingIcon.Source, config.TrailingIcon.Size,
                 config.TrailingIcon.Color, new Thickness(0), config.TrailingIcon.Action);
             
-            if (_trailingIconView is not null && !string.IsNullOrEmpty(config.AutomationId))
-                _trailingIconView.ContentDescription = $"{config.AutomationId}_TrailingIcon";
-            
-            root.AddView(_trailingIconView);
+            if (_trailingIconView is not null)
+            {
+                if (!string.IsNullOrEmpty(config.AutomationId))
+                    _trailingIconView.ContentDescription = $"{config.AutomationId}_TrailingIcon";
+
+                root.AddView(_trailingIconView);
+            }
         }
         
         _textView!.SetMargin(new Thickness(_leadingIconView is not null ? config.Spacing : 0,0,0,0));

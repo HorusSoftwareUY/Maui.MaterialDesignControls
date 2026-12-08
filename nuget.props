@@ -25,6 +25,7 @@
 - [MaterialSlider] [iOS] Fix crash when ThumbBackgroundColor is null and ThumbImageSource is set
 - [MaterialSlider] [iOS/macOS] Draw the thumb and track with UIGraphicsImageRenderer (the API used before is not supported on iOS 17+)
 - [MaterialSnackbar] [iOS] Fix crash when Duration is zero or negative (the snackbar stays until dismissed) and dismiss running more than once
+- [MaterialSnackbar] [Android] Fix crash when the leading or trailing icon can't be loaded (the snackbar is shown without it)
 - [MaterialProgressIndicator] [iOS/macOS] Fix crash when closing a window while a circular indicator is spinning
 - [MaterialButton] [iOS] Improve performance and quality of icons, which were resized on every property change
 - [MaterialInputBase] Fix TrailingIconCommandParameter registered with the LeadingIconCommandParameter name
@@ -44,7 +45,7 @@
 - [MaterialNavigationDrawerItem] GetHashCode ignores case like Equals, so equal items are found in dictionaries and sets
 - [MaterialInputBase] GetBaseStyles is obsolete and will be removed in a future major version: the inputs no longer use it and take their visual states from their default styles
 - [BEHAVIOR CHANGE] Material handlers no longer modify the global MAUI mappers: standard Entry, Editor, Picker, DatePicker and TimePicker keep their native look
-- [BEHAVIOR CHANGE] A touch is Released only when the finger is lifted inside the control without scrolling; otherwise it is Cancelled or Ignored, and commands don't run
+- [BEHAVIOR CHANGE] A touch is Released only when the finger is lifted inside the control without moving (scrolling or dragging) and without a second finger; otherwise it is Cancelled or Ignored, and commands don't run
 - [BEHAVIOR CHANGE] [MaterialButton] Command and Clicked run on the native click (also from the keyboard and screen readers), not on Released
 - [BEHAVIOR CHANGE] [MaterialButton/MaterialCard/MaterialIconButton/MaterialViewButton] Released and Clicked are both raised when both have subscribers
 - [BEHAVIOR CHANGE] [MaterialChip] Clicked is raised once (it was raised twice) and the Touch sender is the chip instead of its inner card
