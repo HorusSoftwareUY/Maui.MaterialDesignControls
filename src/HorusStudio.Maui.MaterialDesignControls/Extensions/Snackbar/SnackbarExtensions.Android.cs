@@ -42,7 +42,11 @@ public static class SnackbarExtensions
         return button;
     }
     
+    // SnackbarContentLayout is public, but Google considers it internal. Changing the parameter type would break this
+    // public method.
+#pragma warning disable XAOBS001
     public static ImageButton? AddIcon(this SnackbarContentLayout contentLayout, 
+#pragma warning restore XAOBS001
         Activity activity, 
         ImageSource source,
         int size, 

@@ -12,7 +12,7 @@ Inherits from: IconTintColorBehavior → [PlatformBehavior&lt;View&gt;](https://
 
 ### <a id="properties-isenabled"/>**IsEnabled**
 
-Property that represents if the Icon will be tinted with the TintColor.
+Gets or sets whether the icon is tinted with TintColor.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -22,8 +22,10 @@ Default value: true
 
 ### <a id="properties-tintcolor"/>**TintColor**
 
-Property that represents the color that Icon will be tinted.
+Gets or sets the color used to tint the icon.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
+
+Default value: null
 
 <br>

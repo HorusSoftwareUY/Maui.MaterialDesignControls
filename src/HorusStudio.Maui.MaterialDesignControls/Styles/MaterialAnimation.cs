@@ -5,9 +5,15 @@
     /// </summary>
     public static class MaterialAnimation
     {
+        /// <summary>
+        /// Gets or sets the default animation that touchable controls run when they are pressed.
+        /// </summary>
         /// <default><see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see></default>
         public static TouchAnimationTypes TouchAnimationType { get; set; } = TouchAnimationTypes.Fade;
 
+        /// <summary>
+        /// Gets or sets the default animation that validable controls run when they have an error.
+        /// </summary>
         /// <default><see cref="ErrorAnimationTypes.None">ErrorAnimationTypes.None</see></default>
         public static ErrorAnimationTypes ErrorAnimationType { get; set; } = ErrorAnimationTypes.None;
 

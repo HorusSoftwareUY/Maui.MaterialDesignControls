@@ -21,7 +21,7 @@ static class Logger
 	
 	public static void Debug(string message, [CallerFilePath] string? callerFilePath = null, [CallerMemberName] string? callerMemberName = null) => InternalDebug(message, callerFilePath, callerMemberName);
 	
-	public static void DebugWithCallerInfo(string message, string callerName, string callerMethodName) => InternalDebug(message, callerName, callerMethodName);
+	public static void DebugWithCallerInfo(string message, string? callerName, string? callerMethodName) => InternalDebug(message, callerName, callerMethodName);
 
 	public static void LogException(Exception exception, object? sender = null, [CallerFilePath] string? callerFilePath = null, [CallerMemberName] string? callerMemberName = null) => InternalException(exception, sender, callerFilePath, callerMemberName);
 	

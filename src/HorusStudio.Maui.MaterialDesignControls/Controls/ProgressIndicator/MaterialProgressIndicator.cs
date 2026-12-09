@@ -2,17 +2,21 @@
 
 namespace HorusStudio.Maui.MaterialDesignControls
 {
+    /// <summary>
+    /// Defines the <see cref="MaterialProgressIndicator">progress indicator</see> types.
+    /// </summary>
     public enum MaterialProgressIndicatorType
     {
-        /// <summary> Circular </summary>
-        Circular, 
-        /// <summary> Linear </summary>
+        /// <summary>Circular progress indicator.</summary>
+        Circular,
+        /// <summary>Linear progress indicator.</summary>
         Linear
     }
 
     /// <summary>
     /// Progress indicators show the status of a process and follow Material Design Guidelines. <see href="https://m3.material.io/components/progress-indicators/overview">See more</see>.
     /// </summary>
+    /// <remarks>This control shows an indeterminate progress animation while it is visible.</remarks>
     /// <example>
     ///
     /// <img>https://raw.githubusercontent.com/HorusSoftwareUY/MaterialDesignControlsPlugin/develop/screenshots/MaterialProgressIndictor.gif</img>
@@ -189,7 +193,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets if progress indicator is visible.
+        /// Gets or sets whether the progress indicator is visible. The animation runs only while it is visible.
         /// This is a bindable property.
         /// </summary>
         /// <default>
@@ -205,6 +209,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the height of the progress indicator.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// -1
+        /// </default>
+        /// <remarks>When it is -1, the height depends on <see cref="Type">Type</see>: 48 for Circular and 4 for Linear.</remarks>
         public new double HeightRequest
         {
             get => (double)GetValue(HeightRequestProperty);
@@ -215,6 +223,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the width of the progress indicator.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// -1
+        /// </default>
+        /// <remarks>When it is -1, the width depends on <see cref="Type">Type</see>: 48 for Circular, and the available width for Linear.</remarks>
         public new double WidthRequest
         {
             get => (double)GetValue(WidthRequestProperty);
@@ -232,6 +244,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         #region Constructors
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaterialProgressIndicator">MaterialProgressIndicator</see> class.
+        /// </summary>
         public MaterialProgressIndicator()
         {
             this.SetAppTheme(IndicatorColorProperty, ((AppThemeBindingExtension)DefaultIndicatorColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultIndicatorColor.Invoke(this)).Dark);
@@ -249,8 +264,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         #region Methods
 
+        /// <inheritdoc />
         protected override void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
+            // Always notify first: bindings, triggers and the handler rely on PropertyChanged.
+            base.OnPropertyChanged(propertyName);
+
             if (propertyName == nameof(Window)
                 && Window == null)
             {
@@ -268,6 +287,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
             }
         }
 
+        /// <summary>
+        /// Rebuilds the indicator for the given type and starts its animation.
+        /// It is called by the control when <see cref="Type">Type</see> changes; it is not meant to be called directly.
+        /// </summary>
+        /// <param name="type">The progress indicator type to build.</param>
         public void UpdateLayoutAfterTypeChanged(MaterialProgressIndicatorType type)
         {
             switch (type)

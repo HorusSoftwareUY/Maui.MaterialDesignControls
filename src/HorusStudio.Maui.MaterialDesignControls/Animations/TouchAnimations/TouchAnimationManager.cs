@@ -4,9 +4,17 @@ namespace HorusStudio.Maui.MaterialDesignControls
 {
     internal static class TouchAnimationManager
     {
-        internal static async Task AnimateAsync(View view, TouchEventType gestureType)
+        /// <summary>
+        /// Starts the touch animation for the gesture and returns immediately.
+        /// </summary>
+        /// <remarks>
+        /// Touch events arrive on the UI thread, so the animation starts synchronously and in the same order as
+        /// the gestures: a release always replaces the press animation instead of racing it. The caller doesn't
+        /// wait for the animation to finish, so events and commands aren't delayed by it.
+        /// </remarks>
+        internal static void Animate(View view, TouchEventType gestureType)
         {
-            if (view == null)
+            if (view is not ITouchableView touchableElement)
             {
                 return;
             }
@@ -14,78 +22,52 @@ namespace HorusStudio.Maui.MaterialDesignControls
             switch (gestureType)
             {
                 case TouchEventType.Pressed:
-                    await BeginPressAnimation(view);
+                    if (touchableElement.IsEnabled)
+                    {
+                        Run(view, GetAnimation(touchableElement), static (animation, target) => animation.BeginPressAnimation(target));
+                    }
                     break;
                 case TouchEventType.Cancelled:
                 case TouchEventType.Released:
                 case TouchEventType.Ignored:
-                    await BeginReleaseAnimation(view);
+                    Run(view, GetAnimation(touchableElement), static (animation, target) => animation.BeginReleaseAnimation(target));
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(gestureType), gestureType, null);
             }
         }
 
-        private static async Task BeginPressAnimation(View view)
+        private static ITouchAnimation? GetAnimation(ITouchableView touchableElement)
         {
-            var touchableElement = view as ITouchableView;
-
-            if (touchableElement != null
-                && touchableElement.IsEnabled)
+            if (touchableElement.TouchAnimation != null)
             {
-                if (touchableElement.TouchAnimation != null)
-                {
-                    await touchableElement.TouchAnimation.BeginPressAnimation(view);
-                }
-                else if (touchableElement.TouchAnimationType != TouchAnimationTypes.None)
-                {
-                    switch (touchableElement.TouchAnimationType)
-                    {
-                        case TouchAnimationTypes.Fade:
-                            var fadeAnimation = new FadeAnimation();
-                            await fadeAnimation.BeginPressAnimation(view);
-                            break;
-                        case TouchAnimationTypes.Scale:
-                            var scaleAnimation = new ScaleAnimation();
-                            await scaleAnimation.BeginPressAnimation(view);
-                            break;
-                        case TouchAnimationTypes.Bounce:
-                            var bounceAnimation = new BounceAnimation();
-                            await bounceAnimation.BeginPressAnimation(view);
-                            break;
-                    }
-                }
+                return touchableElement.TouchAnimation;
             }
+
+            return touchableElement.TouchAnimationType switch
+            {
+                TouchAnimationTypes.Fade => new FadeAnimation(),
+                TouchAnimationTypes.Scale => new ScaleAnimation(),
+                TouchAnimationTypes.Bounce => new BounceAnimation(),
+                _ => null
+            };
         }
 
-        private static async Task BeginReleaseAnimation(View view)
+        private static async void Run(View view, ITouchAnimation? animation, Func<ITouchAnimation, View, Task> begin)
         {
-            var touchableElement = view as ITouchableView;
-
-            if (touchableElement != null)
+            if (animation == null)
             {
-                if (touchableElement.TouchAnimation != null)
-                {
-                    await touchableElement.TouchAnimation.BeginReleaseAnimation(view);
-                }
-                else if (touchableElement.TouchAnimationType != TouchAnimationTypes.None)
-                {
-                    switch (touchableElement.TouchAnimationType)
-                    {
-                        case TouchAnimationTypes.Fade:
-                            var fadeAnimation = new FadeAnimation();
-                            await fadeAnimation.BeginReleaseAnimation(view);
-                            break;
-                        case TouchAnimationTypes.Scale:
-                            var scaleAnimation = new ScaleAnimation();
-                            await scaleAnimation.BeginReleaseAnimation(view);
-                            break;
-                        case TouchAnimationTypes.Bounce:
-                            var bounceAnimation = new BounceAnimation();
-                            await bounceAnimation.BeginReleaseAnimation(view);
-                            break;
-                    }
-                }
+                return;
+            }
+
+            try
+            {
+                // Starts synchronously up to the animation's first await; only the completion is awaited here.
+                await begin(animation, view);
+            }
+            catch (Exception ex)
+            {
+                Utils.Logger.LogException("ERROR running touch animation", ex, view);
             }
         }
     }

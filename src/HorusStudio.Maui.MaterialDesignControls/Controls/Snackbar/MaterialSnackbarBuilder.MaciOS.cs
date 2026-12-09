@@ -11,8 +11,9 @@ class MaterialSnackbarBuilder : UIView
     
     private const int TextMaxLines = 20;
     
-    private const bool UseBlur = false;
-    private const bool UseAnimation = true;
+    // Not const, so the compiler does not report the branch that is turned off as unreachable code.
+    private static readonly bool UseBlur = false;
+    private static readonly bool UseAnimation = true;
     private const UIBlurEffectStyle BlurEffectStyle = UIBlurEffectStyle.Dark;
     private static TimeSpan AnimationDuration { get; set; } = TimeSpan.FromMilliseconds(300);
 
@@ -20,28 +21,36 @@ class MaterialSnackbarBuilder : UIView
     
     #region Attributes
     
-    private readonly System.Timers.Timer _timer;
+    // Null when Duration <= 0: the snackbar stays until it is dismissed, as on Android.
+    private readonly System.Timers.Timer? _timer;
     private readonly Action? _onDismissed;
     private TaskCompletionSource? _showCompletionSource;
-    
+    private bool _isDismissed;
+    private readonly float _cornerRadius;
+
     #endregion
-    
+
     public MaterialSnackbarBuilder(MaterialSnackbarConfig config)
     {
-        _timer = new System.Timers.Timer(config.Duration) { AutoReset = false };
-        _timer.Elapsed += (s, a) =>
+        if (config.Duration > TimeSpan.Zero)
         {
-            Dismiss();
-        };
+            _timer = new System.Timers.Timer(config.Duration) { AutoReset = false };
+            _timer.Elapsed += (s, a) =>
+            {
+                Dismiss();
+            };
+        }
         _onDismissed = config.OnDismissed;
         
-        config.CornerRadius /= 2;
+        // Halved on iOS and Mac, without changing the config: a config reused for several snackbars used to get a
+        // smaller radius each time.
+        _cornerRadius = config.CornerRadius / 2;
         Build(config);
     }
     
     public void Show()
     {
-        _timer.Start();
+        _timer?.Start();
         if (UseAnimation)
         {
             Alpha = 0f;
@@ -67,6 +76,15 @@ class MaterialSnackbarBuilder : UIView
     {
         UIApplication.SharedApplication.SafeInvokeOnMainThread(() =>
         {
+            // Dismiss can come from the action, the timer or a cancellation: run it only once.
+            if (_isDismissed)
+            {
+                return;
+            }
+            _isDismissed = true;
+            _timer?.Stop();
+            _timer?.Dispose();
+
             if (UseAnimation)
             {
                 Animate(AnimationDuration.TotalSeconds, () =>
@@ -80,13 +98,9 @@ class MaterialSnackbarBuilder : UIView
             }
 
             RemoveFromSuperview();
-            
-            if (_showCompletionSource != null)
-            {
-                _showCompletionSource.SetResult();
-                _showCompletionSource = null;
-                return;
-            };
+
+            _showCompletionSource?.TrySetResult();
+            _showCompletionSource = null;
             _onDismissed?.Invoke();
         });
     }
@@ -100,7 +114,7 @@ class MaterialSnackbarBuilder : UIView
         if (window == null) return;
         window.AddSubview(this);
 
-        this.SetRoundedBackground(materialSnackbarConfig.BackgroundColor, materialSnackbarConfig.CornerRadius);
+        this.SetRoundedBackground(materialSnackbarConfig.BackgroundColor, _cornerRadius);
         this.SetMargin(window, materialSnackbarConfig.Margin, materialSnackbarConfig.Position);
        
         var popup = CreateLayout(materialSnackbarConfig);
@@ -172,7 +186,7 @@ class MaterialSnackbarBuilder : UIView
             TranslatesAutoresizingMaskIntoConstraints = false,
             ClipsToBounds = true
         };
-        effectsView.Layer.CornerRadius = materialSnackbarConfig.CornerRadius;
+        effectsView.Layer.CornerRadius = _cornerRadius;
 
         this.AddSubview(effectsView);
 
@@ -218,9 +232,14 @@ class MaterialSnackbarBuilder : UIView
     {
         if (string.IsNullOrEmpty(iconSource)) return null;
         
-        var icon = new UIImage(iconSource)
+        var icon = UIKit.ImageExtensions.FromSource(iconSource)?
             .ScaleTo(iconSize)
             .ImageWithRenderingMode(UIImageRenderingMode.AlwaysTemplate);
+        if (icon is null)
+        {
+            Utils.Logger.Debug($"Icon '{iconSource}' not found");
+            return null;
+        }
         
         var image = new UIImageView
         {
@@ -281,7 +300,7 @@ class MaterialSnackbarBuilder : UIView
 
     private static UIView ConfigureText(MaterialSnackbarConfig materialSnackbarConfig)
     {
-        UIFont font = null;
+        UIFont? font = null;
         font ??= UIFont.SystemFontOfSize((nfloat)materialSnackbarConfig.FontSize);
 
         var label = new UILabel

@@ -8,8 +8,11 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 public partial class MaterialPickerHandler
 {
-    private Android.Views.Window.ICallback _windowCallback;
+    private Android.Views.Window.ICallback? _windowCallback;
     
+    /// <summary>
+    /// Removes the native background, border tint and padding of the platform view.
+    /// </summary>
     public static void MapBorder(IPickerHandler handler, IPicker picker)
     {
         handler.PlatformView.Background = null;
@@ -18,6 +21,9 @@ public partial class MaterialPickerHandler
         handler.PlatformView.SetPadding(0, 0, 0, 0);
     }
 
+    /// <summary>
+    /// Applies the horizontal text alignment of the inner control to the platform view.
+    /// </summary>
     public new static void MapHorizontalTextAlignment(IPickerHandler handler, IPicker picker)
     {
         if (picker is CustomPicker customPicker)
@@ -39,12 +45,15 @@ public partial class MaterialPickerHandler
                 {
                     
                     
-                    _windowCallback = Platform.CurrentActivity.Window.Callback;
-                    Platform.CurrentActivity.Window.Callback = new CustomWindowCallback(_windowCallback, () =>
+                    if (Platform.CurrentActivity?.Window is { } window)
                     {
-                        VirtualView.Unfocus();
-                        RestoreWindowCallback();
-                    });
+                        _windowCallback = window.Callback;
+                        window.Callback = new CustomWindowCallback(_windowCallback, () =>
+                        {
+                            VirtualView.Unfocus();
+                            RestoreWindowCallback();
+                        });
+                    }
                 }
                 else
                 {
@@ -62,8 +71,8 @@ public partial class MaterialPickerHandler
 
     private void RestoreWindowCallback()
     {
-        if (_windowCallback != null)
-            Platform.CurrentActivity.Window.Callback = _windowCallback;
+        if (_windowCallback != null && Platform.CurrentActivity?.Window is { } window)
+            window.Callback = _windowCallback;
 
         _windowCallback = null;
     }
@@ -71,10 +80,10 @@ public partial class MaterialPickerHandler
 
 class CustomWindowCallback : Java.Lang.Object, Android.Views.Window.ICallback
 {
-    private readonly Android.Views.Window.ICallback _originalCallback;
+    private readonly Android.Views.Window.ICallback? _originalCallback;
     private readonly System.Action _pickerUnfocus;
 
-    public CustomWindowCallback(Android.Views.Window.ICallback originalCallback, System.Action pickerUnfocus)
+    public CustomWindowCallback(Android.Views.Window.ICallback? originalCallback, System.Action pickerUnfocus)
     {
         _originalCallback = originalCallback;
         _pickerUnfocus = pickerUnfocus;
@@ -103,15 +112,15 @@ class CustomWindowCallback : Java.Lang.Object, Android.Views.Window.ICallback
     public bool OnPreparePanel(int featureId, Android.Views.View? view, IMenu menu) => _originalCallback?.OnPreparePanel(featureId, view, menu) ?? false;
     public bool OnSearchRequested() => _originalCallback?.OnSearchRequested() ?? false;
     public bool OnSearchRequested(SearchEvent? searchEvent) => _originalCallback?.OnSearchRequested(searchEvent) ?? false;
-    public void OnWindowAttributesChanged(WindowManagerLayoutParams attrs) => _originalCallback?.OnWindowAttributesChanged(attrs);
-    public bool DispatchKeyEvent(KeyEvent e) => _originalCallback?.DispatchKeyEvent(e) ?? false;
-    public bool DispatchKeyShortcutEvent(KeyEvent e) => _originalCallback?.DispatchKeyShortcutEvent(e) ?? false;
+    public void OnWindowAttributesChanged(WindowManagerLayoutParams? attrs) => _originalCallback?.OnWindowAttributesChanged(attrs);
+    public bool DispatchKeyEvent(KeyEvent? e) => _originalCallback?.DispatchKeyEvent(e) ?? false;
+    public bool DispatchKeyShortcutEvent(KeyEvent? e) => _originalCallback?.DispatchKeyShortcutEvent(e) ?? false;
     public bool DispatchPopulateAccessibilityEvent(AccessibilityEvent? e) => _originalCallback?.DispatchPopulateAccessibilityEvent(e) ?? false;
-    public bool DispatchTouchEvent(MotionEvent e) => _originalCallback?.DispatchTouchEvent(e) ?? false;
-    public bool DispatchTrackballEvent(MotionEvent e) => _originalCallback?.DispatchTrackballEvent(e) ?? false;
-    public bool DispatchGenericMotionEvent(MotionEvent e) => _originalCallback?.DispatchGenericMotionEvent(e) ?? false;
-    public ActionMode OnWindowStartingActionMode(ActionMode.ICallback callback) => _originalCallback?.OnWindowStartingActionMode(callback);
-    public ActionMode OnWindowStartingActionMode(ActionMode.ICallback callback, int type) => _originalCallback?.OnWindowStartingActionMode(callback, (ActionModeType)type);
-    public void OnActionModeStarted(ActionMode mode) => _originalCallback?.OnActionModeStarted(mode);
-    public void OnActionModeFinished(ActionMode mode) => _originalCallback?.OnActionModeFinished(mode);
+    public bool DispatchTouchEvent(MotionEvent? e) => _originalCallback?.DispatchTouchEvent(e) ?? false;
+    public bool DispatchTrackballEvent(MotionEvent? e) => _originalCallback?.DispatchTrackballEvent(e) ?? false;
+    public bool DispatchGenericMotionEvent(MotionEvent? e) => _originalCallback?.DispatchGenericMotionEvent(e) ?? false;
+    public ActionMode? OnWindowStartingActionMode(ActionMode.ICallback? callback) => _originalCallback?.OnWindowStartingActionMode(callback);
+    public ActionMode? OnWindowStartingActionMode(ActionMode.ICallback? callback, int type) => _originalCallback?.OnWindowStartingActionMode(callback, (ActionModeType)type);
+    public void OnActionModeStarted(ActionMode? mode) => _originalCallback?.OnActionModeStarted(mode);
+    public void OnActionModeFinished(ActionMode? mode) => _originalCallback?.OnActionModeFinished(mode);
 }

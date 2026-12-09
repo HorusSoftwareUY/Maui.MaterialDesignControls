@@ -3,11 +3,15 @@ using HorusStudio.Maui.MaterialDesignControls.Behaviors;
 
 namespace HorusStudio.Maui.MaterialDesignControls
 {
+    /// <summary>
+    /// Default view used to render each <see cref="MaterialSegmentedButtonItem">MaterialSegmentedButtonItem</see> of a <see cref="MaterialSegmentedButton">MaterialSegmentedButton</see>: the item icon and text.
+    /// Use it in styles to customize the segments, or set <see cref="MaterialSegmentedButton.ItemTemplate">ItemTemplate</see> to replace it.
+    /// </summary>
     public class MaterialSegmentedButtonItemView : ContentView
 	{
         #region Attributes
 
-        private readonly static string DefaultFontFamily = MaterialFontFamily.Default;
+        private readonly static string? DefaultFontFamily = MaterialFontFamily.Default;
         private readonly static double DefaultFontSize = MaterialFontSize.LabelLarge;
         private readonly static Color DefaultBackgroundColor = new AppThemeBindingExtension { Light = MaterialLightTheme.Surface, Dark = MaterialDarkTheme.Surface }.GetValueForCurrentTheme<Color>();
         private readonly static Color DefaultTextColor = new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurface, Dark = MaterialDarkTheme.OnSurface }.GetValueForCurrentTheme<Color>();
@@ -20,47 +24,47 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// <summary>
         /// The backing store for the <see cref="FontFamily">FontFamily</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty FontFamilyProperty = BindableProperty.Create(nameof(FontFamily), typeof(string), typeof(MaterialSegmentedButton), defaultValue: DefaultFontFamily);
+        public static readonly BindableProperty FontFamilyProperty = BindableProperty.Create(nameof(FontFamily), typeof(string), typeof(MaterialSegmentedButtonItemView), defaultValue: DefaultFontFamily);
 
         /// <summary>
         /// The backing store for the <see cref="FontSize">FontSize</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty FontSizeProperty = BindableProperty.Create(nameof(FontSize), typeof(double), typeof(MaterialSegmentedButton), defaultValue: DefaultFontSize);
+        public static readonly BindableProperty FontSizeProperty = BindableProperty.Create(nameof(FontSize), typeof(double), typeof(MaterialSegmentedButtonItemView), defaultValue: DefaultFontSize);
 
         /// <summary>
         /// The backing store for the <see cref="CharacterSpacing">CharacterSpacing</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty CharacterSpacingProperty = BindableProperty.Create(nameof(CharacterSpacing), typeof(double), typeof(MaterialSegmentedButton), Button.CharacterSpacingProperty.DefaultValue);
+        public static readonly BindableProperty CharacterSpacingProperty = BindableProperty.Create(nameof(CharacterSpacing), typeof(double), typeof(MaterialSegmentedButtonItemView), Button.CharacterSpacingProperty.DefaultValue);
 
         /// <summary>
         /// The backing store for the <see cref="FontAttributes">FontAttributes</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty FontAttributesProperty = BindableProperty.Create(nameof(FontAttributes), typeof(FontAttributes), typeof(MaterialSegmentedButton), defaultValue: Button.FontAttributesProperty.DefaultValue);
+        public static readonly BindableProperty FontAttributesProperty = BindableProperty.Create(nameof(FontAttributes), typeof(FontAttributes), typeof(MaterialSegmentedButtonItemView), defaultValue: Button.FontAttributesProperty.DefaultValue);
 
         /// <summary>
         /// The backing store for the <see cref="TextTransform">TextTransform</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty TextTransformProperty = BindableProperty.Create(nameof(TextTransform), typeof(TextTransform), typeof(MaterialSegmentedButton), defaultValue: Button.TextTransformProperty.DefaultValue);
+        public static readonly BindableProperty TextTransformProperty = BindableProperty.Create(nameof(TextTransform), typeof(TextTransform), typeof(MaterialSegmentedButtonItemView), defaultValue: Button.TextTransformProperty.DefaultValue);
 
         /// <summary>
         /// The backing store for the <see cref="TextDecorations">TextDecorations</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty TextDecorationsProperty = BindableProperty.Create(nameof(TextDecorations), typeof(TextDecorations), typeof(MaterialSegmentedButton), defaultValue: TextDecorations.None);
+        public static readonly BindableProperty TextDecorationsProperty = BindableProperty.Create(nameof(TextDecorations), typeof(TextDecorations), typeof(MaterialSegmentedButtonItemView), defaultValue: TextDecorations.None);
 
         /// <summary>
         /// The backing store for the <see cref="BackgroundColor">BackgroundColor</see> bindable property.
         /// </summary>
-        public new static readonly BindableProperty BackgroundColorProperty = BindableProperty.Create(nameof(BackgroundColor), typeof(Color), typeof(MaterialSegmentedButton), defaultValue: DefaultBackgroundColor);
+        public new static readonly BindableProperty BackgroundColorProperty = BindableProperty.Create(nameof(BackgroundColor), typeof(Color), typeof(MaterialSegmentedButtonItemView), defaultValue: DefaultBackgroundColor);
 
         /// <summary>
         /// The backing store for the <see cref="TextColor">TextColor</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty TextColorProperty = BindableProperty.Create(nameof(TextColor), typeof(Color), typeof(MaterialSegmentedButton), defaultValue: DefaultTextColor);
+        public static readonly BindableProperty TextColorProperty = BindableProperty.Create(nameof(TextColor), typeof(Color), typeof(MaterialSegmentedButtonItemView), defaultValue: DefaultTextColor);
 
         /// <summary>
         /// The backing store for the <see cref="IconSize">IconSize</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty IconSizeProperty = BindableProperty.Create(nameof(IconSize), typeof(double), typeof(MaterialSegmentedButton), defaultValue: DefaultIconSize);
+        public static readonly BindableProperty IconSizeProperty = BindableProperty.Create(nameof(IconSize), typeof(double), typeof(MaterialSegmentedButtonItemView), defaultValue: DefaultIconSize);
 
         #endregion
 
@@ -97,6 +101,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the spacing between characters for the segment text.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// 0
+        /// </default>
         public double CharacterSpacing
         {
             get => (double)GetValue(CharacterSpacingProperty);
@@ -138,9 +145,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// Theme: Light = <see cref="MaterialLightTheme.Surface">MaterialLightTheme.Surface</see> - Dark = <see cref="MaterialDarkTheme.Surface">MaterialDarkTheme.Surface</see>
+        /// Light: <see cref="MaterialLightTheme.Surface">MaterialLightTheme.Surface</see> - Dark: <see cref="MaterialDarkTheme.Surface">MaterialDarkTheme.Surface</see>
         /// </default>
-        /// <remarks>This property has no effect if <see cref="MaterialSegmentedButton.Type">type</see> is set to <see cref="MaterialSegmentedButtonType.Outlined">Outlined</see>.</remarks>
+        /// <remarks>This property has no effect if <see cref="MaterialSegmentedButton.Type">Type</see> is set to <see cref="MaterialSegmentedButtonType.Outlined">Outlined</see>.</remarks>
         public new Color BackgroundColor
         {
             get => (Color)GetValue(BackgroundColorProperty);
@@ -152,7 +159,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// Theme: Light = <see cref="MaterialLightTheme.OnSurface">MaterialLightTheme.OnSurface</see> - Dark = <see cref="MaterialDarkTheme.OnSurface">MaterialDarkTheme.OnSurface</see>
+        /// Light: <see cref="MaterialLightTheme.OnSurface">MaterialLightTheme.OnSurface</see> - Dark: <see cref="MaterialDarkTheme.OnSurface">MaterialDarkTheme.OnSurface</see>
         /// </default>
         public Color TextColor
         {
@@ -259,13 +266,14 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         private class ItemSelectedToIconVisibleConverter(MaterialSegmentedButtonItem item) : IValueConverter
         {
-            public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+            // Bound to the item's IsSelected (bool) property, so value is always a boxed bool
+            public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
             {
-                if ((bool)value && item.SelectedIcon != null)
+                if ((bool)value! && item.SelectedIcon != null)
                 {
                     return true;
                 }
-                else if (!(bool)value && item.UnselectedIcon != null)
+                else if (!(bool)value! && item.UnselectedIcon != null)
                 {
                     return true;
                 }
@@ -275,7 +283,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
                 }
             }
 
-            public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+            public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
             {
                 throw new NotImplementedException();
             }
@@ -283,12 +291,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         private class ItemSelectedToIconConverter(MaterialSegmentedButtonItem item) : IValueConverter
         {
-            public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+            // Bound to the item's IsSelected (bool) property, so value is always a boxed bool
+            public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
             {
-                return (bool)value ? item.SelectedIcon : item.UnselectedIcon;
+                return (bool)value! ? item.SelectedIcon : item.UnselectedIcon;
             }
 
-            public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+            public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
             {
                 throw new NotImplementedException();
             }

@@ -6,19 +6,20 @@
     public class JumpAnimation : IErrorAnimation
     {
         /// <summary>
-        /// Gets or sets the Y-axis movement of the animation.
+        /// Gets or sets the vertical offset of the jump in device-independent units. Negative values move the element up.
         /// </summary>
         public double Movement { get; set; } = -25;
 
         /// <summary>
-        /// Gets or sets the duration of the animation in milliseconds.
+        /// Gets or sets the duration of the animation in milliseconds. <see cref="ErrorAnimationTypes.Jump">ErrorAnimationTypes.Jump</see> uses 1200 ms.
         /// </summary>
         public int Duration { get; set; } = 1000;
 
         /// <summary>
-        /// Run the animation on the target element
+        /// Runs the animation on the target element.
         /// </summary>
-        /// <param name="validableView">Target element</param>
+        /// <param name="validableView">Target element.</param>
+        /// <returns>A task that completes once the animation has been started; it doesn't wait for the animation to end.</returns>
         public Task BeginAnimation(IValidableView validableView)
         {
             if (validableView == null)

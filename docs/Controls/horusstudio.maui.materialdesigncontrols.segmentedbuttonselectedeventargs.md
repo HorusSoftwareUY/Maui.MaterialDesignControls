@@ -1,6 +1,6 @@
 # SegmentedButtonSelectedEventArgs
 
-Event argument raised when the selection of one of the segmented buttons changes.
+Provides data for the SelectionChanged event.
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
@@ -12,7 +12,7 @@ Inherits from: SegmentedButtonSelectedEventArgs → [EventArgs](https://learn.mi
 
 ### <a id="properties-selecteditem"/>**SelectedItem**
 
-Gets the selected item when AllowMultiSelect=false.
+Gets the selected item when AllowMultiSelect is false; otherwise, null.
 
 Property type: MaterialSegmentedButtonItem<br>
 
@@ -20,7 +20,7 @@ Property type: MaterialSegmentedButtonItem<br>
 
 ### <a id="properties-selecteditems"/>**SelectedItems**
 
-Gets the selected items collection when AllowMultiSelect=true.
+Gets the selected items when AllowMultiSelect is true; otherwise, null.
 
 Property type: [IEnumerable&lt;MaterialSegmentedButtonItem&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1)<br>
 

@@ -1,6 +1,7 @@
 using Android.App;
 using Android.Views;
 using Google.Android.Material.Snackbar;
+using HorusStudio.Maui.MaterialDesignControls.Behaviors;
 using HorusStudio.Maui.MaterialDesignControls.Utils;
 
 namespace HorusStudio.Maui.MaterialDesignControls;
@@ -11,6 +12,7 @@ class FloatingButton : Snackbar.Callback
     
     private readonly Snackbar? _snackbar;
     private readonly MaterialFloatingButton _fab;
+    private bool _isShown;
     
     #endregion
     
@@ -30,6 +32,7 @@ class FloatingButton : Snackbar.Callback
         try
         {
             Logger.Debug("Showing FAB");
+            _isShown = true;
             _snackbar?.Show();
             Logger.Debug("FAB showed");
         }
@@ -45,6 +48,9 @@ class FloatingButton : Snackbar.Callback
         try
         {
             Logger.Debug("Dismissing FAB");
+            // From now on touch animations still running (e.g. the release of the tap that navigated away)
+            // must not bring the view back.
+            _isShown = false;
             _snackbar?.Dismiss();
             Logger.Debug("FAB dismissed");
         }
@@ -55,6 +61,15 @@ class FloatingButton : Snackbar.Callback
         }
     }
     
+    public void ApplyTouchFeedback(double opacity, double scale)
+    {
+        if (!_isShown || _snackbar?.View is not { } view) return;
+
+        view.Alpha = (float)opacity;
+        view.ScaleX = (float)scale;
+        view.ScaleY = (float)scale;
+    }
+
     #region Snackbar.Callback
 
     public override void OnShown(Snackbar? control)
@@ -62,7 +77,12 @@ class FloatingButton : Snackbar.Callback
         base.OnShown(control);
         try
         {
-            control?.View?.Animate()?.Alpha(1f).SetDuration(300).Start();
+            if (control?.View is { } view)
+            {
+                view.ScaleX = (float)_fab.Scale;
+                view.ScaleY = (float)_fab.Scale;
+                view.Animate()?.Alpha((float)_fab.Opacity).SetDuration(300).Start();
+            }
         }
         catch (Exception ex)
         {
@@ -105,8 +125,12 @@ class FloatingButton : Snackbar.Callback
                 -2
             );
 
+            // The FAB is drawn on the snackbar layout. Google considers these types internal and there is no public
+            // alternative to them.
+#pragma warning disable XAOBS001
             if (snackbar.View is Snackbar.SnackbarLayout snackbarView &&
                 snackbarView.GetChildAt(0) is SnackbarContentLayout snackbarContent)
+#pragma warning restore XAOBS001
             {
                 var insets = rootView!.GetInsets();
 
@@ -120,19 +144,20 @@ class FloatingButton : Snackbar.Callback
 
                 var iconView = snackbarContent.AddIcon(activity, fab.Icon, Convert.ToInt32(fab.IconSize), fab.IconColor,
                     fab.Padding,
-                    () =>
-                    {
-                        if (fab.IsEnabled && (fab.Command?.CanExecute(fab.CommandParameter) ?? false))
-                        {
-                            fab.Command?.Execute(fab.CommandParameter);
-                        }
-                    }, 0);
+                    // The click runs the command: it is what TalkBack activates too.
+                    fab.OnClicked, 0);
 
                 if (iconView?.LayoutParameters != null)
                     iconView.LayoutParameters.Width = ViewGroup.LayoutParams.MatchParent;
                 
-                if (!string.IsNullOrEmpty(fab.AutomationId))
+                if (iconView != null && !string.IsNullOrEmpty(fab.AutomationId))
                     iconView.ContentDescription = fab.AutomationId;
+
+                if (iconView != null)
+                {
+                    // Only observes the touches (touch animation and Touch event), so the click still happens.
+                    _ = new TouchTracker(iconView, fab, consumeEvents: false);
+                }
             }
 
             Logger.Debug("FAB created");

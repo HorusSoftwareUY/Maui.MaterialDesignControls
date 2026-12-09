@@ -1,6 +1,6 @@
 # ScaleAnimation
 
-Represents an animation that simulates a "sink" or "sunken" effect by scaling the target element.
+Represents an animation that simulates a "sunken" effect by scaling the target element down while it is pressed.
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
@@ -12,7 +12,7 @@ Inherits from: ScaleAnimation → [Object](https://learn.microsoft.com/en-us/dot
 
 ### <a id="properties-duration"/>**Duration**
 
-Gets or sets the duration of the animation in milliseconds.
+Gets or sets the duration of the press and release animations in milliseconds.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
@@ -20,7 +20,7 @@ Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32
 
 ### <a id="properties-scale"/>**Scale**
 
-Gets or sets the target scale of the animation.
+Gets or sets the scale the target element shrinks to while it is pressed.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 

@@ -7,7 +7,7 @@ using Microsoft.Maui.Controls.Shapes;
 namespace HorusStudio.Maui.MaterialDesignControls
 {
     /// <summary>
-    /// Switches allow the selection of an item on or off, and follow Material Design Guidelines. <see href="https://m3.material.io/components/switch/overview">See more</see>.
+    /// Switches toggle the selection of an item on or off, and follow Material Design Guidelines. <see href="https://m3.material.io/components/switch/overview">See more</see>.
     /// </summary>
     /// <example>
     ///
@@ -25,9 +25,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
     /// 
     /// <h3>C# sample</h3>
     /// <code>
-    /// var switch = new MaterialSwitch()
+    /// var materialSwitch = new MaterialSwitch()
     /// {
-    ///     IsToggled = True
+    ///     IsToggled = true
     /// };
     ///</code>
     ///
@@ -272,7 +272,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
             }
         });
 
-        // <summary>
+        /// <summary>
         /// The backing store for the <see cref="TouchAnimationType">TouchAnimationType</see> bindable property.
         /// </summary>
         public static readonly BindableProperty TouchAnimationTypeProperty = BindableProperty.Create(nameof(TouchAnimationType), typeof(TouchAnimationTypes), typeof(MaterialSwitch), defaultValueCreator: DefaultTouchAnimationType);
@@ -295,6 +295,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets a color that describes the track color of the switch.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// Theme: Light: <see cref="MaterialLightTheme.SurfaceContainerHighest">MaterialLightTheme.SurfaceContainerHighest</see> - Dark: <see cref="MaterialDarkTheme.SurfaceContainerHighest">MaterialDarkTheme.SurfaceContainerHighest</see>
+        /// </default>
+        /// <remarks>The default style changes this color with the visual state: the On state uses <see cref="MaterialLightTheme.Primary">Primary</see>.</remarks>
         public Color TrackColor
         {
             get => (Color)GetValue(TrackColorProperty);
@@ -305,7 +309,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the desired width of the track.
         /// This is a bindable property.
         /// </summary>
-        /// <remarks>The default and minimum value is 52.</remarks>
+        /// <default>
+        /// iOS / Mac Catalyst: 52 - Android: 56
+        /// </default>
+        /// <remarks>The default value is also the minimum value: smaller values are ignored.</remarks>
         public double TrackWidthRequest
         {
             get => (double)GetValue(TrackWidthRequestProperty);
@@ -316,7 +323,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the desired height of the track.
         /// This is a bindable property.
         /// </summary>
-        /// <remarks>The default and minimum value is 32.</remarks>
+        /// <default>
+        /// iOS / Mac Catalyst: 32 - Android: 36
+        /// </default>
+        /// <remarks>The default value is also the minimum value: smaller values are ignored.</remarks>
         public double TrackHeightRequest
         {
             get => (double)GetValue(TrackHeightRequestProperty);
@@ -327,7 +337,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets a color that describes the border stroke color of the switch.
         /// This is a bindable property.
         /// </summary>
-        /// <remarks>This property has no effect if <see cref="IBorderElement.BorderWidth">IBorderElement.BorderWidth</see> is set to 0.</remarks>
+        /// <default>
+        /// Theme: Light: <see cref="MaterialLightTheme.Outline">MaterialLightTheme.Outline</see> - Dark: <see cref="MaterialDarkTheme.Outline">MaterialDarkTheme.Outline</see>
+        /// </default>
+        /// <remarks>This property has no effect if <see cref="BorderWidth">BorderWidth</see> is set to 0. The default style changes this color with the visual state.</remarks>
         public Color BorderColor
         {
             get => (Color)GetValue(BorderColorProperty);
@@ -338,6 +351,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the width of the border.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// 2
+        /// </default>
         /// <remarks>Set this value to a non-zero value in order to have a visible border.</remarks>
         public double BorderWidth
         {
@@ -346,10 +362,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets if switch is on 'On' state or on 'Off'.
-        /// The default value is <see langword="false">false</see>.
+        /// Gets or sets whether the switch is on.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see langword="false">False</see>
+        /// </default>
+        /// <remarks>The value changes as soon as the toggle starts, before the thumb animation ends.</remarks>
         public bool IsToggled
         {
             get => (bool)GetValue(IsToggledProperty);
@@ -357,13 +376,17 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the command to invoke when the switch's IsToggled property changes.
+        /// Gets or sets the command to invoke when the user toggles the switch.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see langword="null">Null</see>
+        /// </default>
         /// <remarks>
         /// This property is used to associate a command with an instance of a switch.
         /// This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.
-        /// The command parameter is of type <see cref="bool">bool</see> and corresponds to the value of the <see cref="IsToggled">IsToggled</see> property.
+        /// The command runs only when the user taps the switch (not when <see cref="IsToggled">IsToggled</see> is set in code), and only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>.
+        /// The command parameter is of type <see cref="bool">bool</see> and corresponds to the new value of the <see cref="IsToggled">IsToggled</see> property.
         /// </remarks>
         public ICommand ToggledCommand
         {
@@ -375,6 +398,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets a color that describes the thumb color of the switch.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// Theme: Light: <see cref="MaterialLightTheme.Outline">MaterialLightTheme.Outline</see> - Dark: <see cref="MaterialDarkTheme.Outline">MaterialDarkTheme.Outline</see>
+        /// </default>
+        /// <remarks>The default style changes this color with the visual state: the On state uses <see cref="MaterialLightTheme.OnPrimary">OnPrimary</see>.</remarks>
         public Color ThumbColor
         {
             get => (Color)GetValue(ThumbColorProperty);
@@ -382,9 +409,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Allows you to display a image on the switch's thumb when it is on the ON state.
+        /// Gets or sets an image to display on the switch's thumb when it is in the On state.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see langword="null">Null</see>
+        /// </default>
         public ImageSource SelectedIcon
         {
             get => (ImageSource)GetValue(SelectedIconProperty);
@@ -392,9 +422,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Allows you to display a image on the switch's thumb when it is on the OFF state.
+        /// Gets or sets an image to display on the switch's thumb when it is in the Off state.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see langword="null">Null</see>
+        /// </default>
+        /// <remarks>When it is <see langword="null"/>, the thumb is drawn smaller in the Off state.</remarks>
         public ImageSource UnselectedIcon
         {
             get => (ImageSource)GetValue(UnselectedIconProperty);
@@ -418,6 +452,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the <see cref="Color">color</see> for the text of the switch.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// Theme: Light: <see cref="MaterialLightTheme.OnSurface">MaterialLightTheme.OnSurface</see> - Dark: <see cref="MaterialDarkTheme.OnSurface">MaterialDarkTheme.OnSurface</see>
+        /// </default>
         public Color TextColor
         {
             get => (Color)GetValue(TextColorProperty);
@@ -428,6 +465,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the size of the font for the text of this switch.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="MaterialFontSize.BodyLarge">MaterialFontSize.BodyLarge</see> / Tablet: 19 - Phone: 16
+        /// </default>
         [System.ComponentModel.TypeConverter(typeof(FontSizeConverter))]
         public double FontSize
         {
@@ -439,6 +479,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the font family for the text of this switch.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="MaterialFontFamily.Default">MaterialFontFamily.Default</see>
+        /// </default>
         public string FontFamily
         {
             get => (string)GetValue(FontFamilyProperty);
@@ -449,6 +492,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets a value that indicates whether the font for the text of this switch is bold, italic, or neither.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="FontAttributes.None">FontAttributes.None</see>
+        /// </default>
         public FontAttributes FontAttributes
         {
             get => (FontAttributes)GetValue(FontAttributesProperty);
@@ -459,6 +505,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets a value that indicates the horizontal alignment of the text and supporting text.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="TextAlignment.Start">TextAlignment.Start</see>
+        /// </default>
         public TextAlignment HorizontalTextAlignment
         {
             get => (TextAlignment)GetValue(HorizontalTextAlignmentProperty);
@@ -466,9 +515,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Determines if the Text and SupportingText are displayed to the right or left of the switch.
-        /// The default value is Left. This is a bindable property.
+        /// Gets or sets whether the text and supporting text are displayed to the left or right of the switch.
+        /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="TextSide.Left">TextSide.Left</see>
+        /// </default>
         public TextSide TextSide
         {
             get => (TextSide)GetValue(TextSideProperty);
@@ -476,7 +528,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the supporting text displayed next to the switch and under the Text.
+        /// Gets or sets the supporting text displayed next to the switch and under the text.
         /// This is a bindable property.
         /// </summary>
         /// <default>
@@ -492,6 +544,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the <see cref="Color">color</see> for the supporting text of the switch.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// Theme: Light: <see cref="MaterialLightTheme.OnSurfaceVariant">MaterialLightTheme.OnSurfaceVariant</see> - Dark: <see cref="MaterialDarkTheme.OnSurfaceVariant">MaterialDarkTheme.OnSurfaceVariant</see>
+        /// </default>
         public Color SupportingTextColor
         {
             get => (Color)GetValue(SupportingTextColorProperty);
@@ -502,6 +557,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the size of the font for the supporting text of this switch.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="MaterialFontSize.BodySmall">MaterialFontSize.BodySmall</see> / Tablet: 15 - Phone: 12
+        /// </default>
         [System.ComponentModel.TypeConverter(typeof(FontSizeConverter))]
         public double SupportingFontSize
         {
@@ -513,6 +571,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets the font family for the supporting text of this switch.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="MaterialFontFamily.Default">MaterialFontFamily.Default</see>
+        /// </default>
         public string SupportingFontFamily
         {
             get => (string)GetValue(SupportingFontFamilyProperty);
@@ -523,6 +584,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// Gets or sets a value that indicates whether the font for the supporting text of this switch is bold, italic, or neither.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="FontAttributes.None">FontAttributes.None</see>
+        /// </default>
         public FontAttributes SupportingFontAttributes
         {
             get => (FontAttributes)GetValue(SupportingFontAttributesProperty);
@@ -530,9 +594,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the spacing between the switch and the texts (Text and SupportingText).
+        /// Gets or sets the spacing between the switch and its texts (<see cref="Text">Text</see> and <see cref="SupportingText">SupportingText</see>).
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// 16
+        /// </default>
         public double Spacing
         {
             get => (double)GetValue(SpacingProperty);
@@ -540,9 +607,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the spacing between the Text and SupportingText.
+        /// Gets or sets the spacing between the <see cref="Text">Text</see> and the <see cref="SupportingText">SupportingText</see>.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// 4
+        /// </default>
         public double TextSpacing
         {
             get => (double)GetValue(TextSpacingProperty);
@@ -550,7 +620,8 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets if switch is on 'OnDisabled' state or 'OffDisabled'.
+        /// Gets or sets whether the switch is enabled.
+        /// When it is <see langword="false"/>, the switch shows the OnDisabled or OffDisabled visual state.
         /// This is a bindable property.
         /// </summary>
         /// <default>
@@ -563,7 +634,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets an animation to be executed when element is clicked.
+        /// Gets or sets an animation to be executed when the switch is touched.
         /// This is a bindable property.
         /// </summary>
         /// <default>
@@ -576,11 +647,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets a custom animation to be executed when element is clicked.
+        /// Gets or sets a custom animation to be executed when the switch is touched.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// Null
+        /// <see langword="null">Null</see>
         /// </default>
         public ITouchAnimation TouchAnimation
         {
@@ -590,12 +661,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
         
         /// <summary>
         /// Gets or sets a value that allows the automation framework to find and interact with this element.
+        /// This is a bindable property.
         /// </summary>
         /// <remarks>
         /// This value may only be set once on an element.
-        /// 
+        ///
         /// When set on this control, the <see cref="AutomationId">AutomationId</see> is also used as a base identifier for its internal elements:
-        /// - The <see cref="Switch">Switch</see> control uses the same <see cref="AutomationId">AutomationId</see> value.
+        /// - The switch (track and thumb) uses the same <see cref="AutomationId">AutomationId</see> value.
         /// - The switch's text label uses the identifier "{AutomationId}_Text".
         /// - The supporting text label uses the identifier "{AutomationId}_SupportingText".
         /// 
@@ -612,12 +684,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
         #region Events
 
         /// <summary>
-        /// Occurs when the switch is toggled.
+        /// Occurs when the user toggles the switch by tapping it.
         /// </summary>
+        /// <remarks>It is not raised when <see cref="IsToggled">IsToggled</see> is set in code.</remarks>
         public event EventHandler<ToggledEventArgs>? Toggled;
 
         /// <summary>
-        /// Occurs when the switch is touched.
+        /// Occurs when the switch is touched, while it is enabled.
         /// </summary>
         public event EventHandler<TouchEventArgs>? Touch;
 
@@ -639,6 +712,9 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         #region Constructors
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaterialSwitch">MaterialSwitch</see> class.
+        /// </summary>
         public MaterialSwitch()
         {
             this.SetAppTheme(TextColorProperty, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Dark);
@@ -656,6 +732,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         #region Methods
 
+        /// <inheritdoc />
         protected override void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             base.OnPropertyChanged(propertyName);
@@ -669,6 +746,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
             }
         }
 
+        /// <inheritdoc />
         protected override void OnBindingContextChanged()
         {
             base.OnBindingContextChanged();
@@ -833,7 +911,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
                 Grid.SetColumn(_switch, 0);
                 Grid.SetRowSpan(_switch, 2);
             }
-            Grid.SetRowSpan(_textLabel, _supportingTextLabel?.IsVisible ?? false ? 1 : 2);
+            // The text layout is created lazily: with no texts there's no label yet.
+            if (_textLabel != null)
+            {
+                Grid.SetRowSpan(_textLabel, _supportingTextLabel?.IsVisible ?? false ? 1 : 2);
+            }
         }
 
         private void SetTrackAndThumbSizes()
@@ -864,7 +946,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
             _xReference = ((_track.WidthRequest - _thumb.WidthRequest) / 2) - 5;
             _thumb.TranslationX = !_isOnToggledState ? -_xReference : _xReference;
 
-            if (_rightColumnMainContainer != null)
+            if (_leftColumnMainContainer != null && _rightColumnMainContainer != null)
             {
                 if (TextSide == TextSide.Left)
                 {
@@ -922,7 +1004,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
                 _supportingTextLabel.IsVisible = !string.IsNullOrEmpty(SupportingText);
             }
 
-            Grid.SetRowSpan(_textLabel, _supportingTextLabel?.IsVisible ?? false ? 1 : 2);
+            // The text layout is created lazily: with no texts there's no label yet.
+            if (_textLabel != null)
+            {
+                Grid.SetRowSpan(_textLabel, _supportingTextLabel?.IsVisible ?? false ? 1 : 2);
+            }
         }
 
         private void SetBorderWidth()
@@ -945,95 +1031,63 @@ namespace HorusStudio.Maui.MaterialDesignControls
             }
         }
 
-        private void GoToOffState(bool animate)
+        private void GoToOffState(bool animate) => GoToState(isOn: false, animate);
+
+        private void GoToOnState(bool animate) => GoToState(isOn: true, animate);
+
+        private void GoToState(bool isOn, bool animate)
         {
             if (_thumb == null)
             {
                 return;
             }
 
-            if (animate && Math.Abs(_thumb.TranslationX + _xReference) > 0.0)
+            // The target state is recorded before the thumb moves. It used to change only when the animation
+            // finished, so a toggle arriving while the thumb was still moving was compared against the old state
+            // and lost, and the finished animation then forced IsToggled back.
+            _isOnToggledState = isOn;
+            IsToggled = isOn;
+            this.AbortAnimation(SwitchAnimationName);
+
+            var targetX = isOn ? _xReference : -_xReference;
+            var animationManager = animate
+                ? Application.Current?.Handler?.MauiContext?.Services.GetService<Microsoft.Maui.Animations.IAnimationManager>()
+                : null;
+
+            if (animationManager != null && Math.Abs(_thumb.TranslationX - targetX) > 0.0)
             {
-                this.AbortAnimation(SwitchAnimationName);
-
-                var animationManager = Application.Current?.Handler?.MauiContext?.Services.GetService<Microsoft.Maui.Animations.IAnimationManager>();
-                if (animationManager is null) return;
-
                 var animation = new Animation
                 {
-                    {0, 1, new Animation(v => _thumb.TranslationX = v, _thumb.TranslationX, -_xReference)}
+                    {0, 1, new Animation(v => _thumb.TranslationX = v, _thumb.TranslationX, targetX)}
                 };
 
                 if (ReduceThumbSize)
                 {
-                    animation.Add(0, 1, new Animation(v => _thumb.Scale = v, 1, ThumbUnselectedWithoutIconScale));
+                    // From the current scale, so a toggle that interrupts another one doesn't jump.
+                    var targetScale = isOn ? 1 : ThumbUnselectedWithoutIconScale;
+                    animation.Add(0, 1, new Animation(v => _thumb.Scale = v, _thumb.Scale, targetScale));
                 }
 
                 animation.Commit(this, SwitchAnimationName, 16, ToggleAnimationDuration, null, (_, _) =>
                 {
-                    this.AbortAnimation(SwitchAnimationName);
-                    _isOnToggledState = false;
-                    IsToggled = false;
-                    SetVisualState();
+                    // An animation replaced by a newer toggle also lands here; its state is no longer current.
+                    if (_isOnToggledState == isOn)
+                    {
+                        SetThumbSize();
+                        SetVisualState();
+                    }
                 });
             }
             else
             {
-                _thumb.TranslationX = -_xReference;
-                this.AbortAnimation(SwitchAnimationName);
-                _isOnToggledState = false;
-                IsToggled = false;
+                _thumb.TranslationX = targetX;
+                // Only when not animating: setting the final size before the animation's first frame made the
+                // reduced thumb flash at its end size and jump back.
+                SetThumbSize();
                 SetVisualState();
             }
 
             SetIconSource();
-            SetThumbSize();
-        }
-
-        private void GoToOnState(bool animate)
-        {
-            if (_thumb == null)
-            {
-                return;
-            }
-
-            if (animate && Math.Abs(_thumb.TranslationX - _xReference) > 0.0)
-            {
-                this.AbortAnimation(SwitchAnimationName);
-                IsToggled = true;
-
-                var animationManager = Application.Current?.Handler?.MauiContext?.Services.GetService<Microsoft.Maui.Animations.IAnimationManager>();
-                if (animationManager is null) return;
-
-                var animation = new Animation
-                {
-                    {0, 1, new Animation(v => _thumb.TranslationX = v, _thumb.TranslationX, _xReference)}
-                };
-
-                if (ReduceThumbSize)
-                {
-                    animation.Add(0, 1, new Animation(v => _thumb.Scale = v, ThumbUnselectedWithoutIconScale));
-                }
-
-                animation.Commit(this, SwitchAnimationName, 16, ToggleAnimationDuration, null, (_, _) =>
-                {
-                    this.AbortAnimation(SwitchAnimationName);
-                    _isOnToggledState = true;
-                    IsToggled = true;
-                    SetVisualState();
-                });
-            }
-            else
-            {
-                _thumb.TranslationX = _xReference;
-                this.AbortAnimation(SwitchAnimationName);
-                _isOnToggledState = true;
-                IsToggled = true;
-                SetVisualState();
-            }
-
-            SetIconSource();
-            SetThumbSize();
         }
 
         private void SetIconSource()
@@ -1102,12 +1156,16 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         #region ITouchable
 
-        public async void OnTouch(TouchEventType gestureType)
+        /// <inheritdoc />
+        public void OnTouch(TouchEventType gestureType)
         {
             Utils.Logger.Debug($"Gesture: {gestureType}");
 
+            // Animate before the IsEnabled check: a control disabled while pressed must still come back from the
+            // press animation. The manager skips the press animation when disabled, and a release without a press
+            // does nothing.
+            TouchAnimationManager.Animate(this, gestureType);
             if (!IsEnabled) return;
-            await TouchAnimationManager.AnimateAsync(this, gestureType);
 
             Touch?.Invoke(this, new TouchEventArgs(gestureType));
 
@@ -1124,10 +1182,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
                         ToggledCommand?.Execute(IsToggled);
                     }
 
-                    VisualStateManager.GoToState(this, ButtonCommonStates.Normal);
+                    SetVisualState();
                     break;
                 default:
-                    VisualStateManager.GoToState(this, ButtonCommonStates.Normal);
+                    // Back to the state that matches the value (On/Off/disabled). The "Normal" state has no setters,
+                    // so going to it dropped the On colors: a cancelled touch (a scroll starting on the switch) left
+                    // a toggled switch looking off.
+                    SetVisualState();
                     break;
             }
         }
@@ -1145,14 +1206,21 @@ namespace HorusStudio.Maui.MaterialDesignControls
         #endregion Styles
     }
 
+    /// <summary>
+    /// Defines the visual state names used by <see cref="MaterialSwitch">MaterialSwitch</see>.
+    /// </summary>
     public class SwitchCommonStates : VisualStateManager.CommonStates
     {
+        /// <summary>The switch is enabled and on.</summary>
         public const string On = "On";
 
+        /// <summary>The switch is enabled and off.</summary>
         public const string Off = "Off";
 
+        /// <summary>The switch is disabled and on.</summary>
         public const string OnDisabled = "OnDisabled";
 
+        /// <summary>The switch is disabled and off.</summary>
         public const string OffDisabled = "OffDisabled";
     }
 }

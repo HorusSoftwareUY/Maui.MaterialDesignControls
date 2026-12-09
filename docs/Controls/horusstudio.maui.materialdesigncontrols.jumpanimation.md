@@ -12,7 +12,7 @@ Inherits from: JumpAnimation → [Object](https://learn.microsoft.com/en-us/dotn
 
 ### <a id="properties-duration"/>**Duration**
 
-Gets or sets the duration of the animation in milliseconds.
+Gets or sets the duration of the animation in milliseconds. ErrorAnimationTypes.Jump uses 1200 ms.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
@@ -20,7 +20,7 @@ Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32
 
 ### <a id="properties-movement"/>**Movement**
 
-Gets or sets the Y-axis movement of the animation.
+Gets or sets the vertical offset of the jump in device-independent units. Negative values move the element up.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 

@@ -7,6 +7,11 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 public partial class MaterialSliderHandler : ISliderHandler
 {
+    /// <summary>
+    /// Applies the Material design properties (track, thumb and user interaction) of the slider to the native view.
+    /// </summary>
+    /// <param name="handler">The slider handler.</param>
+    /// <param name="slider">The cross-platform slider.</param>
     public static async void MapDesignProperties(ISliderHandler handler, ISlider slider)
     {
         if (slider is CustomSlider customSlider && handler.PlatformView is UISlider control)
@@ -21,20 +26,18 @@ public partial class MaterialSliderHandler : ISliderHandler
                 nfloat thumbWidthWithPadding = customSlider.ThumbWidth + 2 * padding;
                 nfloat thumbHeightWithPadding = (customSlider.ThumbHeight * 0.8f) + 2 * padding;
 
-                UIGraphics.BeginImageContextWithOptions(new CGSize(thumbWidthWithPadding, thumbHeightWithPadding), false, 0.0f);
-                var thumbContext = UIGraphics.GetCurrentContext();
-
                 UIColor backgroundColor = customSlider.ThumbBackgroundColor?.ToPlatform() ?? UIColor.Clear;
-                thumbContext.SetFillColor(backgroundColor.CGColor);
-                thumbContext.FillRect(new CGRect(0, 0, thumbWidthWithPadding, thumbHeightWithPadding));
+                var thumbImage = SliderImageRenderer.Render(new CGSize(thumbWidthWithPadding, thumbHeightWithPadding), thumbContext =>
+                {
+                    thumbContext.SetFillColor(backgroundColor.CGColor);
+                    thumbContext.FillRect(new CGRect(0, 0, thumbWidthWithPadding, thumbHeightWithPadding));
 
-                thumbContext.SetFillColor(customSlider.ThumbColor.ToPlatform().CGColor);
-                UIBezierPath thumbPath = UIBezierPath.FromRoundedRect(new CGRect(padding, 3, customSlider.ThumbWidth, customSlider.ThumbHeight * 0.8f), customSlider.TrackCornerRadius);
-                thumbContext.AddPath(thumbPath.CGPath);
-                thumbContext.FillPath();
-
-                var thumbImage = UIGraphics.GetImageFromCurrentImageContext();
-                UIGraphics.EndImageContext();
+                    thumbContext.SetFillColor(customSlider.ThumbColor.ToPlatform().CGColor);
+                    UIBezierPath thumbPath = UIBezierPath.FromRoundedRect(new CGRect(padding, 3, customSlider.ThumbWidth, customSlider.ThumbHeight * 0.8f), customSlider.TrackCornerRadius);
+                    if (thumbPath.CGPath is { } thumbCGPath)
+                        thumbContext.AddPath(thumbCGPath);
+                    thumbContext.FillPath();
+                });
 
                 control.SetThumbImage(thumbImage, UIControlState.Normal);
                 control.SetThumbImage(thumbImage, UIControlState.Highlighted);
@@ -47,17 +50,15 @@ public partial class MaterialSliderHandler : ISliderHandler
                 {
                     CGSize thumbSize = new CGSize(customSlider.ThumbWidth, customSlider.ThumbHeight);
 
-                    UIColor backgroundColor = customSlider.ThumbBackgroundColor.ToPlatform();
+                    UIColor backgroundColor = customSlider.ThumbBackgroundColor?.ToPlatform() ?? UIColor.Clear;
 
-                    UIGraphics.BeginImageContextWithOptions(thumbSize, false, 0.0f);
+                    var resizedImage = SliderImageRenderer.Render(thumbSize, context =>
+                    {
+                        context.SetFillColor(backgroundColor.CGColor);
+                        context.FillRect(new CGRect(0, 0, thumbSize.Width, thumbSize.Height));
 
-                    using var context = UIGraphics.GetCurrentContext();
-                    context.SetFillColor(backgroundColor.CGColor);
-                    context.FillRect(new CGRect(0, 0, thumbSize.Width, thumbSize.Height));
-
-                    image.Draw(new CGRect(0, 1, thumbSize.Width, thumbSize.Height));
-                    UIImage resizedImage = UIGraphics.GetImageFromCurrentImageContext();
-                    UIGraphics.EndImageContext();
+                        image.Draw(new CGRect(0, 1, thumbSize.Width, thumbSize.Height));
+                    });
 
                     control.SetThumbImage(resizedImage, UIControlState.Normal);
                     control.SetThumbImage(resizedImage, UIControlState.Highlighted);
@@ -67,25 +68,38 @@ public partial class MaterialSliderHandler : ISliderHandler
     }
 }
 
+/// <summary>
+/// Extension methods for <see cref="UISlider">UISlider</see>.
+/// </summary>
 public static class UISliderExtensions
 {
+    /// <summary>
+    /// Draws the minimum and maximum track images of the slider with the given height, colors and corner radius.
+    /// </summary>
+    /// <param name="slider">The native slider.</param>
+    /// <param name="height">The track height.</param>
+    /// <param name="minimumTrackColor">The color of the active (minimum) track.</param>
+    /// <param name="maximumTrackColor">The color of the inactive (maximum) track.</param>
+    /// <param name="cornerRadius">The track corner radius.</param>
     public static void SetTrackDesign(this UISlider slider, double height, UIColor minimumTrackColor, UIColor maximumTrackColor, int cornerRadius)
     {
+        var trackSize = new CGSize(slider.Bounds.Width, height * 0.9f);
+
         // Minimum track image
-        UIGraphics.BeginImageContextWithOptions(new CGSize(slider.Bounds.Width, height * 0.9f), false, 0);
-        var minPath = UIBezierPath.FromRoundedRect(new CGRect(0, 0, slider.Bounds.Width, height * 0.7f), UIRectCorner.AllCorners, new CGSize(cornerRadius * 0.335f, cornerRadius * 0.335f));
-        minimumTrackColor.SetFill();
-        minPath.Fill();
-        UIImage minTrackImage = UIGraphics.GetImageFromCurrentImageContext();
-        UIGraphics.EndImageContext();
+        var minTrackImage = SliderImageRenderer.Render(trackSize, _ =>
+        {
+            var minPath = UIBezierPath.FromRoundedRect(new CGRect(0, 0, slider.Bounds.Width, height * 0.7f), UIRectCorner.AllCorners, new CGSize(cornerRadius * 0.335f, cornerRadius * 0.335f));
+            minimumTrackColor.SetFill();
+            minPath.Fill();
+        });
 
         // Maximum track image
-        UIGraphics.BeginImageContextWithOptions(new CGSize(slider.Bounds.Width, height * 0.9f), false, 0);
-        var maxPath = UIBezierPath.FromRoundedRect(new CGRect(0, 0, slider.Bounds.Width, height * 0.7f), UIRectCorner.AllCorners, new CGSize(cornerRadius * 0.335f, cornerRadius * 0.335f));
-        maximumTrackColor.SetFill();
-        maxPath.Fill();
-        UIImage maxTrackImage = UIGraphics.GetImageFromCurrentImageContext();
-        UIGraphics.EndImageContext();
+        var maxTrackImage = SliderImageRenderer.Render(trackSize, _ =>
+        {
+            var maxPath = UIBezierPath.FromRoundedRect(new CGRect(0, 0, slider.Bounds.Width, height * 0.7f), UIRectCorner.AllCorners, new CGSize(cornerRadius * 0.335f, cornerRadius * 0.335f));
+            maximumTrackColor.SetFill();
+            maxPath.Fill();
+        });
 
         // Apply the images to the slider
         slider.SetMinTrackImage(minTrackImage, UIControlState.Normal);
@@ -93,4 +107,22 @@ public static class UISliderExtensions
     }
 }
 
+/// <summary>
+/// Draws the slider images with <see cref="UIGraphicsImageRenderer">UIGraphicsImageRenderer</see>. UIGraphics.BeginImageContextWithOptions, used
+/// before, is not supported on iOS and Mac Catalyst 17 or later.
+/// </summary>
+static class SliderImageRenderer
+{
+    /// <summary>
+    /// Draws an image of the given size, with the screen scale and a transparent background.
+    /// </summary>
+    /// <returns>The image, or null when the size is empty (for example, a slider not laid out yet), as the image
+    /// context returned before.</returns>
+    internal static UIImage? Render(CGSize size, Action<CGContext> draw)
+    {
+        if (size.Width <= 0 || size.Height <= 0) return null;
 
+        using var renderer = new UIGraphicsImageRenderer(size);
+        return renderer.CreateImage(rendererContext => draw(rendererContext.CGContext));
+    }
+}

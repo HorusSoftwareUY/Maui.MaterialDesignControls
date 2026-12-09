@@ -27,7 +27,7 @@ xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=H
 var label = new MaterialLabel()
 {
  Type = LabelTypes.HeadlineLarge,
- Text = "This Material Label"
+ Text = "Headline large"
 };
 ```
 
@@ -42,23 +42,31 @@ Gets or sets the font family for the label.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
+Default value: MaterialFontFamily.Default
+
+Remarks: Setting it overrides the font family set by Type.
+
 <br>
 
 ### <a id="properties-fontfamilymedium"/>**FontFamilyMedium**
 
-Gets or sets the medium font family for the label.
+Gets or sets the medium font family for the label, used by the Title medium, Title small and Label types.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
+
+Default value: MaterialFontFamily.Medium
 
 <br>
 
 ### <a id="properties-fontfamilyregular"/>**FontFamilyRegular**
 
-Gets or sets the regular font family for the label.
+Gets or sets the regular font family for the label, used by the Display, Headline, Title large and Body types.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
+
+Default value: MaterialFontFamily.Regular
 
 <br>
 
@@ -69,12 +77,14 @@ Gets or sets the color for the text of the label.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
+Default value: Theme: Light: MaterialLightTheme.Text - Dark: MaterialDarkTheme.Text
+
 <br>
 
 ### <a id="properties-type"/>**Type**
 
 Gets or sets the label type according to LabelTypes.
- This property internally handles FontFamily, CharacterSpacing and FontSize properties.
+ This is a bindable property.
 
 Property type: LabelTypes<br>
 
@@ -98,8 +108,10 @@ Property type: LabelTypes<br>
 
 Default value: LabelTypes.BodyMedium
 
+Remarks: Setting the type sets the font family (FontFamilyRegular or FontFamilyMedium), the character spacing and the font size of the label.
+
 <br>
 
 ## Known issues and pending features
 
-* [iOS] FontAttributes and SupportingFontAttributes don't work (MAUI issue).
+* [iOS] FontAttributes doesn't work (MAUI issue).

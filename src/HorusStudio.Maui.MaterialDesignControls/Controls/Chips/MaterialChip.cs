@@ -4,18 +4,21 @@ using HorusStudio.Maui.MaterialDesignControls.Converters;
 
 namespace HorusStudio.Maui.MaterialDesignControls;
 
+/// <summary>
+/// Defines the <see cref="MaterialChip">chip</see> types.
+/// </summary>
 public enum MaterialChipType
 {
-    /// <summary>Filter chips</summary>
+    /// <summary>Filter chips: they can be selected and deselected.</summary>
     Filter,
-    /// <summary>Assist, input and suggestion chips</summary>
+    /// <summary>Assist, input and suggestion chips.</summary>
     Normal
 }
 
 /// <summary>
 /// Chips help people enter information, make selections, filter content, or trigger actions and follow Material Design Guidelines. <see href="https://m3.material.io/components/chips/overview">See more.</see>
 /// </summary>
-/// <remarks>The <see href="docs/Controls/horusstudio.maui.materialdesigncontrols.materialviewgroup.md">MaterialViewGroup</see> class allows grouping chips, providing control over the selection type (Single or Multiple), item selection through bindings, and commands that trigger when the selection changes.</remarks>
+/// <remarks>The <see href="horusstudio.maui.materialdesigncontrols.materialviewgroup.md">MaterialViewGroup</see> class allows grouping chips, providing control over the selection type (Single or Multiple), item selection through bindings, and commands that trigger when the selection changes.</remarks>
 /// <example>
 ///
 /// <img>https://raw.githubusercontent.com/HorusSoftwareUY/MaterialDesignControlsPlugin/develop/screenshots/MaterialChip.gif</img>
@@ -40,7 +43,7 @@ public enum MaterialChipType
 ///     Type = MaterialChipType.Normal,
 ///     LeadingIcon = "plus.png",
 ///     Text = "Suggestion both",
-///     TrailingIcon="horus_logo.png"
+///     TrailingIcon = "horus_logo.png"
 /// };
 ///</code>
 ///
@@ -62,7 +65,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     private static readonly BindableProperty.CreateDefaultValueDelegate DefaultTouchAnimationType = _ => MaterialAnimation.TouchAnimationType;
     private static readonly ImageSource DefaultLeadingIcon = null!;
     private static readonly ImageSource DefaultTrailingIcon = null!;
-    private static readonly BindableProperty.CreateDefaultValueDelegate DefaultIconTintColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.Primary, Dark = MaterialLightTheme.Primary }.GetValueForCurrentTheme<Color>();
+    private static readonly BindableProperty.CreateDefaultValueDelegate DefaultIconTintColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.Primary, Dark = MaterialDarkTheme.Primary }.GetValueForCurrentTheme<Color>();
     private static readonly double DefaultIconSize = 18;
     private static readonly string DefaultText = string.Empty;
     private static readonly BindableProperty.CreateDefaultValueDelegate DefaultTextColor = _ => new AppThemeBindingExtension { Light = MaterialLightTheme.OnSurfaceVariant, Dark = MaterialDarkTheme.OnSurfaceVariant }.GetValueForCurrentTheme<Color>();
@@ -79,7 +82,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     #region Bindable Properties
 
     /// <summary>
-    /// The backing store for the <see cref="MaterialChipType">MaterialChipType</see> bindable property.
+    /// The backing store for the <see cref="Type">Type</see> bindable property.
     /// </summary>
     public static readonly BindableProperty TypeProperty = BindableProperty.Create(nameof(Type), typeof(MaterialChipType), typeof(MaterialChip), defaultValue: DefaultChipType);
 
@@ -94,8 +97,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     public static readonly BindableProperty CommandParameterProperty = BindableProperty.Create(nameof(CommandParameter), typeof(object), typeof(MaterialChip));
     
     /// <summary>
-    /// Gets or sets the state when the Chips is selected.
-    /// bindable property.
+    /// The backing store for the <see cref="IsSelected">IsSelected</see> bindable property.
     /// </summary>
     public static readonly BindableProperty IsSelectedProperty = BindableProperty.Create(nameof(IsSelected), typeof(bool), typeof(MaterialChip), defaultValue: DefaultIsSelected, defaultBindingMode: BindingMode.TwoWay, propertyChanged: (bindable, _, _) =>
     {
@@ -107,8 +109,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     });
 
     /// <summary>
-    /// Gets or sets the state when the Chips is selected.
-    /// bindable property.
+    /// The backing store for the <see cref="IsEnabled">IsEnabled</see> bindable property.
     /// </summary>
     public static readonly new BindableProperty IsEnabledProperty = BindableProperty.Create(nameof(IsEnabled), typeof(bool), typeof(MaterialChip), defaultValue: DefaultIsEnabled, propertyChanged: (bindable, _, _) =>
     {
@@ -156,8 +157,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     public static readonly BindableProperty TextProperty = BindableProperty.Create(nameof(Text), typeof(string), typeof(MaterialChip), defaultValue: DefaultText);
 
     /// <summary>
-    /// The backing store for the text color
-    /// bindable property.
+    /// The backing store for the <see cref="TextColor">TextColor</see> bindable property.
     /// </summary>
     public static readonly BindableProperty TextColorProperty = BindableProperty.Create(nameof(TextColor), typeof(Color), typeof(MaterialChip), defaultValueCreator: DefaultTextColor);
 
@@ -257,7 +257,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     #region Properties
 
     /// <summary>
-    /// Gets or sets Chip type.
+    /// Gets or sets the chip type.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -274,14 +274,15 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets the <see cref="ICommand">command</see> to invoke when Chip is activated.
+    /// Gets or sets the <see cref="ICommand">command</see> to invoke when the chip is tapped.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see langword="null">Null</see>
     /// </default>
-    /// <remarks>This property is used to associate a command with an instance of Chips. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.
-    /// <para><see cref="VisualElement.IsEnabled">VisualElement.IsEnabled</see> is controlled by the <see cref="Command.CanExecute(object)">Command.CanExecute(object)</see> if set.</para>
+    /// <remarks>This property is used to associate a command with an instance of a chip. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.
+    /// <para>The command runs when the finger is lifted inside the chip, and only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>.
+    /// Its parameter is <see cref="CommandParameter">CommandParameter</see> if set; otherwise, the value of <see cref="IsSelected">IsSelected</see>.</para>
     /// </remarks>
     public ICommand Command
     {
@@ -290,12 +291,13 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
     
     /// <summary>
-    /// Gets or sets the parameter to pass to the <see cref="Command"/> property.
+    /// Gets or sets the parameter to pass to the <see cref="Command">Command</see> property.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null"/>
+    /// <see langword="null">Null</see>
     /// </default>
+    /// <remarks>When it is <see langword="null"/>, the value of <see cref="IsSelected">IsSelected</see> is passed to the command instead.</remarks>
     public object CommandParameter
     {
         get => GetValue(CommandParameterProperty);
@@ -303,7 +305,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
     
     /// <summary>
-    /// Gets or sets if Chip is selected (Filter type only).
+    /// Gets or sets whether the chip is selected (Filter type only).
     /// Inherited from <see cref="IGroupableView.IsSelected">IGroupableView.IsSelected</see>.
     /// This is a bindable property.
     /// </summary>
@@ -317,7 +319,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets if Chip is enabled.
+    /// Gets or sets whether the chip is enabled.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -330,7 +332,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets the <see cref="Thickness">padding</see> for Chip.
+    /// Gets or sets the <see cref="Thickness">padding</see> for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -343,7 +345,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets the <see cref="CornerRadius">corner radius</see> for Chip.
+    /// Gets or sets the <see cref="CornerRadius">corner radius</see> for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -356,7 +358,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets a leading icon for Chip.
+    /// Gets or sets a leading icon for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -369,7 +371,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets a trailing icon for Chip.
+    /// Gets or sets a trailing icon for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -382,7 +384,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets text for Chip.
+    /// Gets or sets the text for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -399,7 +401,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets text <see cref="Color">color</see> for Chip.
+    /// Gets or sets the text <see cref="Color">color</see> for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -412,7 +414,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets a font family for Chip.
+    /// Gets or sets the font family for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -425,11 +427,11 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets font size for Chip.
+    /// Gets or sets the font size for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="MaterialFontSize.LabelLarge">MaterialFontSize.LabelLarge</see> / Tablet: 14 - Phone: 11
+    /// <see cref="MaterialFontSize.LabelLarge">MaterialFontSize.LabelLarge</see> / Tablet: 17 - Phone: 14
     /// </default>
     [System.ComponentModel.TypeConverter(typeof(FontSizeConverter))]
     public double FontSize
@@ -439,7 +441,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets a background <see cref="Color">color</see> for Chip.
+    /// Gets or sets the background <see cref="Color">color</see> for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -452,7 +454,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets border width for Chip in device-independent units.
+    /// Gets or sets the border width for the chip, in device-independent units.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -466,16 +468,13 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets stroke <see cref="Color">color</see> for Chip.
+    /// Gets or sets the border <see cref="Color">color</see> for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// Theme: Light = <see cref="MaterialLightTheme.Outline">MaterialLightTheme.Outline</see> - Dark = <see cref="MaterialDarkTheme.Outline">MaterialDarkTheme.Outline</see>
     /// </default>
-    /// <remarks>
-    /// <para>This property has no effect if <see cref="IBorderElement.BorderWidth">IBorderElement.BorderWidth</see> is set to 0.</para>
-    /// <para>On Android this property will not have an effect unless <see cref="VisualElement.BackgroundColor">VisualElement.BackgroundColor</see> is set to a non-default color.</para>
-    /// </remarks>
+    /// <remarks>This property has no effect if <see cref="BorderWidth">BorderWidth</see> is set to 0.</remarks>
     public Color BorderColor
     {
         get => (Color)GetValue(BorderColorProperty);
@@ -483,7 +482,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets tint <see cref="Color">color</see> for Chip's leading icon.
+    /// Gets or sets the tint <see cref="Color">color</see> for the chip's leading icon.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -496,7 +495,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets if leading icon should use <see cref="LeadingIconTintColor">tint color</see> or not.
+    /// Gets or sets whether the leading icon uses the <see cref="LeadingIconTintColor">tint color</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -509,10 +508,11 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
     
     /// <summary>
-    /// Gets or sets the leading icon size. This is a bindable property.
+    /// Gets or sets the leading icon size.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// 18 x 18.
+    /// 18
     /// </default>
     public double LeadingIconSize
     {
@@ -521,7 +521,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets tint <see cref="Color">color</see> for Chip's trailing icon.
+    /// Gets or sets the tint <see cref="Color">color</see> for the chip's trailing icon.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -534,7 +534,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets if trailing icon should use <see cref="TrailingIconTintColor">tint color</see> or not.
+    /// Gets or sets whether the trailing icon uses the <see cref="TrailingIconTintColor">tint color</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -547,10 +547,11 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
     
     /// <summary>
-    /// Gets or sets the trailing icon size. This is a bindable property.
+    /// Gets or sets the trailing icon size.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// 18 x 18.
+    /// 18
     /// </default>
     public double TrailingIconSize
     {
@@ -559,11 +560,11 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets shadow <see cref="Color">color</see> for Chip.
+    /// Gets or sets the shadow <see cref="Color">color</see> for the chip.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Theme: Light = <see cref="MaterialLightTheme.Shadow">MaterialLightTheme.Shadow</see> - Dark = <see cref="MaterialDarkTheme.OnSurfaceVariant">MaterialDarkTheme.Shadow</see>
+    /// Theme: Light = <see cref="MaterialLightTheme.Shadow">MaterialLightTheme.Shadow</see> - Dark = <see cref="MaterialDarkTheme.Shadow">MaterialDarkTheme.Shadow</see>
     /// </default>
     public Color ShadowColor
     {
@@ -585,12 +586,12 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets an animation to be executed when Chip is activated.
+    /// Gets or sets an animation to be executed when the chip is touched.
     /// Inherited from <see cref="ITouchableView.TouchAnimationType">ITouchableView.TouchAnimationType</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="TouchAnimationTypes.Fade"> TouchAnimationTypes.Fade </see>
+    /// <see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see>
     /// </default>
     public TouchAnimationTypes TouchAnimationType
     {
@@ -599,7 +600,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
 
     /// <summary>
-    /// Gets or sets a custom animation to be executed when Chip is activated.
+    /// Gets or sets a custom animation to be executed when the chip is touched.
     /// Inherited from <see cref="ITouchableView.TouchAnimation">ITouchableView.TouchAnimation</see>.
     /// This is a bindable property.
     /// </summary>
@@ -613,14 +614,14 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     }
     
     /// <summary>
-    /// Gets or sets a value for Chip.
+    /// Gets or sets a value for the chip.
     /// Inherited from <see cref="IGroupableView.Value">IGroupableView.Value</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="MaterialChip.Text">MaterialChip.Text</see>
     /// </default>
-    /// <remarks>If a value is not explicitly set, the control will use the <see cref="MaterialChip.Text">Text</see> property if set or the <see cref="MaterialChip.Id">Id</see> property as its default.</remarks>
+    /// <remarks>If a value is not explicitly set, the control will use the <see cref="MaterialChip.Text">Text</see> property if set or the <see cref="Element.Id">Id</see> property as its default.</remarks>
     public object Value
     {
         get => GetValue(ValueProperty) ?? (!string.IsNullOrEmpty(Text) ? Text : Id);
@@ -629,12 +630,13 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     
     /// <summary>
     /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// This is a bindable property.
     /// </summary>
     /// <remarks>
     /// This value may only be set once on an element.
-    /// 
+    ///
     /// When set on this control, the <see cref="AutomationId">AutomationId</see> is also used as a base identifier for its internal elements:
-    /// - The <see cref="MaterialChip">MaterialChip</see> control uses the same <see cref="AutomationId">AutomationId</see> value.
+    /// - The chip's container uses the same <see cref="AutomationId">AutomationId</see> value.
     /// - The chip's text label uses the identifier "{AutomationId}_Text".
     /// 
     /// This convention allows automated tests and accessibility tools to consistently locate all subelements of the control.
@@ -657,16 +659,18 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
     public event EventHandler<GroupableViewPropertyChangedEventArgs>? GroupableViewPropertyChanged;
     
     /// <summary>
-    /// Occurs when the chips is clicked/tapped.
+    /// Occurs once when the chip is tapped, that is, when the finger is lifted inside the chip without scrolling.
     /// </summary>
+    /// <remarks>The sender is the chip and the event arguments are an <see cref="IsSelectedEventArgs">IsSelectedEventArgs</see> instance with the chip's <see cref="IsSelected">IsSelected</see> value.</remarks>
     public event EventHandler? Clicked
     {
         add
         {
+            // Only the chip raises Clicked (with IsSelectedEventArgs). Forwarding the handler to the
+            // inner card too made every tap raise it twice, the first time with the card as sender.
             lock (_objectLock)
             {
                 _clicked += value;
-                _container.Clicked += value;
             }
         }
         remove
@@ -674,22 +678,21 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
             lock (_objectLock)
             {
                 _clicked -= value;
-                _container.Clicked -= value;
             }
         }
     }
     
     /// <summary>
-    /// Occurs when the chip is touched.
+    /// Occurs when the chip is touched. The sender is the chip.
     /// </summary>
     public event EventHandler<TouchEventArgs>? Touch
     {
         add
         {
+            // Raised by the chip itself from InternalTouchHandler, so the sender is the chip, not the inner card.
             lock (_objectLock)
             {
                 _touch += value;
-                _container.Touch += value;
             }
         }
         remove
@@ -697,15 +700,14 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
             lock (_objectLock)
             {
                 _touch -= value;
-                _container.Touch -= value;
             }
         }
     }
 
     /// <inheritdoc />
-    public async void OnTouch(TouchEventType gestureType)
+    public void OnTouch(TouchEventType gestureType)
     {
-        await TouchAnimationManager.AnimateAsync(this, gestureType);
+        TouchAnimationManager.Animate(this, gestureType);
 
         if (gestureType == TouchEventType.Released)
         {
@@ -725,9 +727,22 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
         }
     }
     
-    protected virtual async void InternalTouchHandler(object? sender, TouchEventArgs e)
+    /// <summary>
+    /// Handles the touch events of the chip's internal container: raises <see cref="Touch">Touch</see>, toggles the selection of Filter chips and runs the touch animation.
+    /// </summary>
+    /// <param name="sender">The internal container that was touched.</param>
+    /// <param name="e">The touch event data.</param>
+    protected virtual void InternalTouchHandler(object? sender, TouchEventArgs e)
     {
-        if (!IsEnabled) return;
+        if (!IsEnabled)
+        {
+            // A chip disabled while pressed must still come back from the press animation (the manager skips the
+            // press animation when disabled, and a release without a press does nothing).
+            TouchAnimationManager.Animate(this, e.TouchEventType);
+            return;
+        }
+
+        _touch?.Invoke(this, e);
 
         switch (e.TouchEventType)
         {
@@ -751,7 +766,7 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
                 OnTouch(TouchEventType.Released);
                 break;
             default:
-                await TouchAnimationManager.AnimateAsync(this, TouchEventType.Released);
+                TouchAnimationManager.Animate(this, TouchEventType.Released);
                 break;
         }
     }
@@ -770,6 +785,9 @@ public class MaterialChip : ContentView, ITouchableView, IGroupableView
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialChip">MaterialChip</see> class.
+    /// </summary>
     public MaterialChip()
     {
         CreateLayout();

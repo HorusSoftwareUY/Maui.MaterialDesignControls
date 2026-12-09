@@ -6,17 +6,20 @@ using Microsoft.Maui.Controls.Shapes;
 
 namespace HorusStudio.Maui.MaterialDesignControls;
 
+/// <summary>
+/// Defines <see cref="MaterialIconButton">MaterialIconButton</see> types.
+/// </summary>
 public enum MaterialIconButtonType
 {
-    /// <summary> Filled material icon button </summary>
-    Filled, 
-    /// <summary> Tonal material icon button </summary>
-    Tonal, 
-    /// <summary> Outlined material icon button </summary>
-    Outlined, 
-    /// <summary> Standard material icon button </summary>
+    /// <summary>Filled icon button.</summary>
+    Filled,
+    /// <summary>Filled tonal icon button.</summary>
+    Tonal,
+    /// <summary>Outlined icon button.</summary>
+    Outlined,
+    /// <summary>Standard icon button.</summary>
     Standard,
-    /// <summary> Custom material icon button </summary>
+    /// <summary>Custom icon button.</summary>
     Custom
 }
 
@@ -308,7 +311,7 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="MaterialIconButtonType.Filled">MaterialIconButtonType.Filled</see>
+    /// <see cref="MaterialIconButtonType.Standard">MaterialIconButtonType.Standard</see>
     /// </default>
     public MaterialIconButtonType Type
     {
@@ -317,10 +320,17 @@ public class MaterialIconButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets the command to invoke when the button is activated.
+    /// Gets or sets the command to invoke when the icon button is tapped.
+    /// The command runs only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>; it doesn't change <see cref="VisualElement.IsEnabled">IsEnabled</see>.
     /// This is a bindable property.
     /// </summary>
-    /// <remarks>This property is used to associate a command with an instance of a button. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel. <see cref="VisualElement.IsEnabled">VisualElement.IsEnabled</see> is controlled by the <see cref="Command.CanExecute(object)">Command.CanExecute(object)</see> if set.</remarks>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
+    /// <remarks>
+    /// The command runs when the finger is lifted inside the icon button without scrolling. It doesn't run when the touch is cancelled.
+    /// <para>This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.</para>
+    /// </remarks>
     public ICommand Command
     {
         get => (ICommand)GetValue(CommandProperty);
@@ -332,7 +342,7 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Null
+    /// <see langword="null"/>
     /// </default>
     public object CommandParameter
     {
@@ -344,6 +354,9 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// Gets or sets the padding for the button.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="Thickness">Thickness(8)</see>
+    /// </default>
     public new Thickness Padding
     {
         get => (Thickness)GetValue(PaddingProperty);
@@ -374,7 +387,7 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// Gets or sets a color that describes the border stroke color of the button.
     /// This is a bindable property.
     /// </summary>
-    /// <remarks>This property has no effect if <see cref="IBorderElement.BorderWidth">IBorderElement.BorderWidth</see> is set to 0. On Android this property will not have an effect unless <see cref="VisualElement.BackgroundColor">VisualElement.BackgroundColor</see> is set to a non-default color.</remarks>
+    /// <remarks>This property has no effect if <see cref="BorderWidth">BorderWidth</see> is set to 0.</remarks>
     public Color BorderColor
     {
         get => (Color)GetValue(BorderColorProperty);
@@ -385,6 +398,9 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// Gets or sets the corner radius for the button, in device-independent units.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// 20
+    /// </default>
     public int CornerRadius
     {
         get => (int)GetValue(CornerRadiusProperty);
@@ -403,10 +419,12 @@ public class MaterialIconButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Allows you to display a bitmap image on the Button.
+    /// Gets or sets the icon displayed on the button.
     /// This is a bindable property.
     /// </summary>
-    /// <remarks>For more options have a look at <see cref="ImageButton">ImageButton</see>.</remarks>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     public ImageSource ImageSource
     {
         get => (ImageSource)GetValue(ImageSourceProperty);
@@ -427,18 +445,18 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// This property is for internal use by the control. The <see cref="IconTintColor">IconTintColor</see> property should be used instead.
     /// </summary>
     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-    public Color InternalIconTintColor
+    public Color? InternalIconTintColor
     {
-        get => (Color)GetValue(InternalIconTintColorProperty);
+        get => (Color?)GetValue(InternalIconTintColorProperty);
         set => SetValue(InternalIconTintColorProperty, value);
     }
 
     /// <summary>
-    /// Gets or sets if the icon applies the tint color.
+    /// Gets or sets whether the icon applies the tint color.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="true">True</see>
+    /// <see langword="true"/>
     /// </default>
     public bool ApplyIconTintColor
     {
@@ -447,11 +465,12 @@ public class MaterialIconButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets an animation to be executed when button is clicked.
+    /// Gets or sets the animation to be executed when the icon button is touched.
+    /// The animation runs when the icon button is pressed and reverts when it's released.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see>
+    /// <see cref="MaterialAnimation.TouchAnimationType">MaterialAnimation.TouchAnimationType</see> (<see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see> unless configured)
     /// </default>
     public TouchAnimationTypes TouchAnimationType
     {
@@ -460,11 +479,12 @@ public class MaterialIconButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets a custom animation to be executed when button is clicked.
+    /// Gets or sets a custom animation to be executed when the icon button is touched.
+    /// When set, it overrides <see cref="TouchAnimationType">TouchAnimationType</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Null
+    /// <see langword="null"/>
     /// </default>
     public ITouchAnimation TouchAnimation
     {
@@ -477,11 +497,10 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// -1
+    /// 40
     /// </default>
     /// <remarks>
-    /// <para>which means the value is unset; the effective minimum height will be zero.</para>
-    /// <para><see cref="HeightRequest">HeightRequest</see> does not immediately change the Bounds of an element; setting the <see cref="HeightRequest">HeightRequest</see> will change the resulting height of the element during the next layout pass.</para>
+    /// <see cref="HeightRequest">HeightRequest</see> does not immediately change the Bounds of an element; setting the <see cref="HeightRequest">HeightRequest</see> will change the resulting height of the element during the next layout pass.
     /// </remarks>
     public new double HeightRequest
     {
@@ -494,11 +513,10 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// -1
+    /// 40
     /// </default>
     /// <remarks>
-    /// Which means the value is unset; the effective minimum width will be zero.
-    /// <para><see cref="WidthRequest">WidthRequest</see> does not immediately change the Bounds of an element; setting the <see cref="WidthRequest">WidthRequest</see> will change the resulting width of the element during the next layout pass.</para>
+    /// <see cref="WidthRequest">WidthRequest</see> does not immediately change the Bounds of an element; setting the <see cref="WidthRequest">WidthRequest</see> will change the resulting width of the element during the next layout pass.
     /// </remarks>
     public new double WidthRequest
     {
@@ -507,11 +525,12 @@ public class MaterialIconButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets if button is on busy state (executing Command).
+    /// Gets or sets whether the button is in a busy state (for example, while its <see cref="Command">Command</see> is running).
+    /// When busy, the button is replaced by the busy indicator.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// False
+    /// <see langword="false"/>
     /// </default>
     public bool IsBusy
     {
@@ -523,6 +542,9 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// Gets or sets the <see cref="Color">color</see> for the busy indicator.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// Light: <see cref="MaterialLightTheme.Primary">MaterialLightTheme.Primary</see> - Dark: <see cref="MaterialDarkTheme.Primary">MaterialDarkTheme.Primary</see>
+    /// </default>
     public Color BusyIndicatorColor
     {
         get => (Color)GetValue(BusyIndicatorColorProperty);
@@ -533,6 +555,9 @@ public class MaterialIconButton : ContentView, ITouchableView
     /// Gets or sets the size for the busy indicator.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// 24
+    /// </default>
     public double BusyIndicatorSize
     {
         get => (double)GetValue(BusyIndicatorSizeProperty);
@@ -540,9 +565,12 @@ public class MaterialIconButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets a custom <see cref="View">View</see> for busy indicator.
+    /// Gets or sets a custom <see cref="View">View</see> for the busy indicator.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     public View? CustomBusyIndicator
     {
         get => (View?)GetValue(CustomBusyIndicatorProperty);
@@ -561,6 +589,7 @@ public class MaterialIconButton : ContentView, ITouchableView
     
     /// <summary>
     /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// This is a bindable property.
     /// </summary>
     /// <remarks>
     /// This value may only be set once on an element.
@@ -588,7 +617,8 @@ public class MaterialIconButton : ContentView, ITouchableView
     private readonly object _objectLock = new();
 
     /// <summary>
-    /// Occurs when the button is clicked/tapped.
+    /// Occurs when the icon button is tapped: the finger is lifted inside the icon button without scrolling.
+    /// It's raised after <see cref="Command">Command</see> runs, together with <see cref="Released">Released</see>.
     /// </summary>
     public event EventHandler Clicked
     {
@@ -609,7 +639,7 @@ public class MaterialIconButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Occurs when the button is pressed.
+    /// Occurs when the icon button is pressed.
     /// </summary>
     public event EventHandler Pressed
     {
@@ -630,7 +660,8 @@ public class MaterialIconButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Occurs when the button is released.
+    /// Occurs when the icon button is released: the finger is lifted inside the icon button without scrolling.
+    /// It's raised after <see cref="Command">Command</see> runs, together with <see cref="Clicked">Clicked</see>. A cancelled touch doesn't raise it.
     /// </summary>
     public event EventHandler Released
     {
@@ -651,7 +682,7 @@ public class MaterialIconButton : ContentView, ITouchableView
     }
     
     /// <summary>
-    /// Occurs when the icon button is touched.
+    /// Occurs when the icon button is touched: pressed, released, cancelled or ignored.
     /// </summary>
     public event EventHandler<TouchEventArgs>? Touch
     {
@@ -684,6 +715,9 @@ public class MaterialIconButton : ContentView, ITouchableView
 
     #endregion Layout
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialIconButton">MaterialIconButton</see> class.
+    /// </summary>
     public MaterialIconButton()
     {
         this.SetAppTheme(BusyIndicatorColorProperty, ((AppThemeBindingExtension)DefaultBusyIndicatorColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultBusyIndicatorColor.Invoke(this)).Dark);
@@ -784,9 +818,9 @@ public class MaterialIconButton : ContentView, ITouchableView
             return;
         }
         
-        if (_backgroundColors.TryGetValue(type, out object background) && background != null)
+        if (_backgroundColors.TryGetValue(type, out object? background) && background != null)
         {
-            if ((Background == null && DefaultBackground != null) || !Background.Equals(DefaultBackground))
+            if (!object.Equals(Background, DefaultBackground))
             {
                 // Set by user
                 _border.Background = Background;
@@ -806,9 +840,9 @@ public class MaterialIconButton : ContentView, ITouchableView
             return;
         }
         
-        if (_backgroundColors.TryGetValue(type, out object background) && background != null)
+        if (_backgroundColors.TryGetValue(type, out object? background) && background != null)
         {
-            if ((BackgroundColor == null && DefaultBackgroundColor == null) || BackgroundColor.Equals(DefaultBackgroundColor))
+            if (object.Equals(BackgroundColor, DefaultBackgroundColor))
             {
                 // Default Material value according to Type
                 if (background is Color backgroundColor)
@@ -835,9 +869,9 @@ public class MaterialIconButton : ContentView, ITouchableView
 
     private void SetIconTintColor(MaterialIconButtonType type)
     {
-        if (_iconColors.TryGetValue(type, out object tint) && tint != null)
+        if (_iconColors.TryGetValue(type, out object? tint) && tint != null)
         {
-            if ((IconTintColor == null && DefaultIconTintColor == null) || IconTintColor.Equals(DefaultIconTintColor))
+            if (object.Equals(IconTintColor, DefaultIconTintColor))
             {
                 // Default Material value according to Type
                 if (tint is Color tintColor)
@@ -869,9 +903,9 @@ public class MaterialIconButton : ContentView, ITouchableView
             return;
         }
         
-        if (_borderColors.TryGetValue(type, out object border) && border != null)
+        if (_borderColors.TryGetValue(type, out object? border) && border != null)
         {
-            if ((BorderColor == null && DefaultBorderColor != null) || BorderColor.Equals(DefaultBorderColor))
+            if (BorderColor is null || BorderColor.Equals(DefaultBorderColor))
             {
                 // Default Material value according to Type
                 if (border is Color borderColor)
@@ -930,9 +964,9 @@ public class MaterialIconButton : ContentView, ITouchableView
             return;
         }
         
-        if (_shadows.TryGetValue(type, out Shadow shadow))
+        if (_shadows.TryGetValue(type, out Shadow? shadow))
         {
-            if ((Shadow == null && DefaultShadow == null) || Shadow.Equals(DefaultShadow))
+            if (object.Equals(Shadow, DefaultShadow))
             {
                 // Default Material value according to Type
                 _border.Shadow = shadow;
@@ -970,12 +1004,16 @@ public class MaterialIconButton : ContentView, ITouchableView
 
     #region ITouchable
 
-    public async void OnTouch(TouchEventType gestureType)
+    /// <inheritdoc />
+    public void OnTouch(TouchEventType gestureType)
     {
         Utils.Logger.Debug($"Gesture: {gestureType}");
         
+        // Animate before the IsEnabled check: a control disabled while pressed must still come back from the
+        // press animation. The manager skips the press animation when disabled, and a release without a press
+        // does nothing.
+        TouchAnimationManager.Animate(this, gestureType);
         if (!IsEnabled) return;
-        await TouchAnimationManager.AnimateAsync(this, gestureType);
         
         _touch?.Invoke(this, new TouchEventArgs(gestureType));
 
@@ -991,14 +1029,9 @@ public class MaterialIconButton : ContentView, ITouchableView
                 {
                     Command.Execute(CommandParameter);
                 }
-                if (_released != null)
-                {
-                    _released.Invoke(this, EventArgs.Empty);
-                }
-                else if (_clicked != null)
-                {
-                    _clicked.Invoke(this, EventArgs.Empty);
-                }
+                // Released and Clicked are independent events: subscribing to one must not silence the other.
+                _released?.Invoke(this, EventArgs.Empty);
+                _clicked?.Invoke(this, EventArgs.Empty);
 
                 VisualStateManager.GoToState(this, ButtonCommonStates.Normal);
                 break;

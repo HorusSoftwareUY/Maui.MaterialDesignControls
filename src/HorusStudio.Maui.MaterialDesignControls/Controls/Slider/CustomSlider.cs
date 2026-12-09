@@ -1,7 +1,7 @@
 ﻿namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// This class is a custom control that helps map some new Slider properties
+/// This class is a custom control that helps map some new Slider properties.
 /// </summary>
 internal class CustomSlider : Slider
 {
@@ -30,21 +30,24 @@ internal class CustomSlider : Slider
     /// <summary>
     /// The backing store for the <see cref="ThumbWidth">ThumbWidth</see> bindable property.
     /// </summary>
-    public static readonly BindableProperty ThumbWidthProperty = BindableProperty.Create(nameof(ThumbWidth), typeof(int), typeof(MaterialSlider), defaultValue: 4);
+    public static readonly BindableProperty ThumbWidthProperty = BindableProperty.Create(nameof(ThumbWidth), typeof(int), typeof(CustomSlider), defaultValue: 4);
 
     /// <summary>
     /// The backing store for the <see cref="ThumbHeight">ThumbHeight</see> bindable property.
     /// </summary>
-    public static readonly BindableProperty ThumbHeightProperty = BindableProperty.Create(nameof(ThumbHeight), typeof(int), typeof(MaterialSlider), defaultValue: 44);
+    public static readonly BindableProperty ThumbHeightProperty = BindableProperty.Create(nameof(ThumbHeight), typeof(int), typeof(CustomSlider), defaultValue: 44);
 
     #endregion
 
     #region Properties
 
     /// <summary>
-    /// Gets or sets if user interaction is enabled.
+    /// Gets or sets whether user interaction is enabled.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="true">True</see>
+    /// </default>
     public bool UserInteractionEnabled
     {
         get => (bool)GetValue(UserInteractionEnabledProperty);
@@ -52,9 +55,12 @@ internal class CustomSlider : Slider
     }
 
     /// <summary>
-    /// Gets or sets track height for the slider.
+    /// Gets or sets the track height of the slider.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// 16
+    /// </default>
     public int TrackHeight
     {
         get => (int)GetValue(TrackHeightProperty);
@@ -62,9 +68,12 @@ internal class CustomSlider : Slider
     }
 
     /// <summary>
-    /// Gets or sets track corner radius for the slider.
+    /// Gets or sets the track corner radius of the slider.
     /// This is a bindable property.
     /// </summary>
+    /// <default>
+    /// 10
+    /// </default>
     public int TrackCornerRadius
     {
         get => (int)GetValue(TrackCornerRadiusProperty);
@@ -72,8 +81,8 @@ internal class CustomSlider : Slider
     }
 
     /// <summary>
-    /// Allows you to set the color of the thumb shadow.
-    /// You should set as the background color of the slider's container.
+    /// Gets or sets the color of the thumb shadow.
+    /// Set it to the background color of the slider's container.
     /// </summary>
     public Color ThumbBackgroundColor
     {
@@ -82,7 +91,7 @@ internal class CustomSlider : Slider
     }
 
     /// <summary>
-    /// Allows you to set the thumb width
+    /// Gets or sets the thumb width.
     /// </summary>
     /// <default>
     /// 4
@@ -94,7 +103,7 @@ internal class CustomSlider : Slider
     }
 
     /// <summary>
-    /// Allows you to set the thumb height
+    /// Gets or sets the thumb height.
     /// </summary>
     /// <default>
     /// 44

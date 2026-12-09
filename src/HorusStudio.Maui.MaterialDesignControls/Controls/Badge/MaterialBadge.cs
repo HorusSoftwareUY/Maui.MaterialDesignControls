@@ -1,10 +1,13 @@
 namespace HorusStudio.Maui.MaterialDesignControls;
 
+/// <summary>
+/// Defines the <see cref="MaterialBadge">badge</see> types.
+/// </summary>
 public enum MaterialBadgeType
 {
-    /// <summary> Small Badge </summary>
+    /// <summary>Small badge: a dot without text.</summary>
     Small,
-    /// <summary> Large Badge </summary>
+    /// <summary>Large badge: displays its text.</summary>
     Large
 }
 
@@ -21,14 +24,14 @@ public enum MaterialBadgeType
 /// xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
 /// 
 /// &lt;material:MaterialBadge
-///        Type="MaterialBadgeType.Large"
+///        Type="Large"
 ///        Text="999+"/&gt;
 /// </xaml>
 /// </code>
-/// 
+///
 /// <h3>C# sample</h3>
 /// <code>
-/// var badgeSmall = new MaterialBadge()
+/// var badge = new MaterialBadge()
 /// {
 ///     Type = MaterialBadgeType.Large, 
 ///     Text = "999+"
@@ -126,6 +129,7 @@ public class MaterialBadge : ContentView
     /// <default>
     /// <see cref="MaterialBadgeType.Large">MaterialBadgeType.Large</see>
     /// </default>
+    /// <remarks>Changing the type also resets the size and <see cref="CornerRadius">CornerRadius</see>. A Small badge hides its text and sets <see cref="Padding">Padding</see> to 0.</remarks>
     public MaterialBadgeType Type
     {
         get => (MaterialBadgeType)GetValue(TypeProperty);
@@ -137,8 +141,9 @@ public class MaterialBadge : ContentView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="string.Empty">string.Empty</see>
+    /// <see cref="string.Empty">string.Empty</see>
     /// </default>
+    /// <remarks>The text is displayed only when <see cref="Type">Type</see> is <see cref="MaterialBadgeType.Large">Large</see>.</remarks>
     public string Text
     {
         get => (string)GetValue(TextProperty);
@@ -146,16 +151,13 @@ public class MaterialBadge : ContentView
     }
     
     /// <summary>
-    /// Gets or sets the <see cref="Color">color</see> for the text of the Badge.
+    /// Gets or sets the <see cref="Color">color</see> for the text of the badge.
     /// This is a bindable property.
     /// </summary>
     /// <default>
     /// Light: <see cref="MaterialLightTheme.OnError">MaterialLightTheme.OnError</see> - Dark: <see cref="MaterialDarkTheme.OnError">MaterialDarkTheme.OnError</see>
     /// </default>
-    /// <remarks> The text color may be affected by the following cases:
-    /// <para>Badge type is small, the text color is not defined.</para>
-    /// <para>Badge type is Large, the text color is defined.</para>
-    /// </remarks>
+    /// <remarks>Small badges show no text, so this property only applies to Large badges.</remarks>
     public Color TextColor
     {
         get => (Color)GetValue(TextColorProperty);
@@ -169,10 +171,7 @@ public class MaterialBadge : ContentView
     /// <default>
     /// <see cref="MaterialFontSize.LabelSmall">MaterialFontSize.LabelSmall</see> / Tablet: 14 - Phone: 11
     /// </default>
-    /// <remarks> The font size may be affected by the following cases:
-    /// <para>Badge type is small, the font size not change.</para>
-    /// <para>Badge type is Large, the font is changed.</para>
-    /// </remarks>
+    /// <remarks>Small badges show no text, so this property only applies to Large badges.</remarks>
     [System.ComponentModel.TypeConverter(typeof(FontSizeConverter))]
     public double FontSize
     {
@@ -207,36 +206,39 @@ public class MaterialBadge : ContentView
     }
     
     /// <summary>
-    /// Gets or sets the corner radius for the Badge, in device-independent units.
+    /// Gets or sets the corner radius for the badge, in device-independent units.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="DefaultCornerRadius">8</see>
+    /// CornerRadius(8)
     /// </default>
+    /// <remarks>Setting <see cref="Type">Type</see> resets it: 3 for Small badges and 8 for Large badges.</remarks>
     public CornerRadius CornerRadius
     {
         get => (CornerRadius)GetValue(CornerRadiusProperty);
         set => SetValue(CornerRadiusProperty, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets the padding for the Badge.
+    /// Gets or sets the padding for the badge.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="DefaultPadding">16,0</see>
+    /// Thickness(4,0)
     /// </default>
+    /// <remarks>Small badges set it to 0.</remarks>
     public new Thickness Padding
     {
         get => (Thickness)GetValue(PaddingProperty);
         set => SetValue(PaddingProperty, value);
     }
-    
+
     /// <summary>
     /// Gets or sets a value that allows the automation framework to find and interact with this element.
+    /// This is a bindable property.
     /// </summary>
     /// <remarks>
-    /// This value may only be set once on an element.
+    /// This value may only be set once on an element. The badge's text label uses the same value.
     /// </remarks>
     public new string AutomationId
     {
@@ -255,6 +257,9 @@ public class MaterialBadge : ContentView
 
     #region Constructors
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialBadge">MaterialBadge</see> class.
+    /// </summary>
     public MaterialBadge()
     {
         this.SetAppTheme(TextColorProperty, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Dark);

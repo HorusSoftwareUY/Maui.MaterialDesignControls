@@ -1,5 +1,8 @@
 ﻿namespace HorusStudio.Maui.MaterialDesignControls
 {
+    /// <summary>
+    /// Defines the Material Design typography styles for <see cref="MaterialLabel">MaterialLabel</see>. Each value lists its default font size.
+    /// </summary>
     public enum LabelTypes
     {
         /// <summary>Tablet: 80, Phone: 57</summary>
@@ -57,15 +60,15 @@
     /// var label = new MaterialLabel()
     /// {
     ///     Type = LabelTypes.HeadlineLarge,
-    ///     Text = "This Material Label"
+    ///     Text = "Headline large"
     /// };
     ///</code>
     ///
     /// [See more example](../../samples/HorusStudio.Maui.MaterialDesignControls.Sample/Pages/LabelPage.xaml)
-    /// 
+    ///
     /// </example>
     /// <todoList>
-    /// * [iOS] FontAttributes and SupportingFontAttributes don't work (MAUI issue).
+    /// * [iOS] FontAttributes doesn't work (MAUI issue).
     /// </todoList>
     public class MaterialLabel : Label
     {
@@ -129,11 +132,12 @@
 
         /// <summary>
         /// Gets or sets the label type according to <see cref="LabelTypes">LabelTypes</see>.
-        /// This property internally handles FontFamily, CharacterSpacing and FontSize properties.
+        /// This is a bindable property.
         /// </summary>
         /// <default>
         /// <see cref="LabelTypes.BodyMedium">LabelTypes.BodyMedium</see>
         /// </default>
+        /// <remarks>Setting the type sets the font family (<see cref="FontFamilyRegular">FontFamilyRegular</see> or <see cref="FontFamilyMedium">FontFamilyMedium</see>), the character spacing and the font size of the label.</remarks>
         public LabelTypes Type
         {
             get => (LabelTypes)GetValue(TypeProperty);
@@ -144,6 +148,10 @@
         /// Gets or sets the font family for the label.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="MaterialFontFamily.Default">MaterialFontFamily.Default</see>
+        /// </default>
+        /// <remarks>Setting it overrides the font family set by <see cref="Type">Type</see>.</remarks>
         public new string FontFamily
         {
             get => (string)GetValue(FontFamilyProperty);
@@ -151,9 +159,12 @@
         }
 
         /// <summary>
-        /// Gets or sets the regular font family for the label.
+        /// Gets or sets the regular font family for the label, used by the Display, Headline, Title large and Body types.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="MaterialFontFamily.Regular">MaterialFontFamily.Regular</see>
+        /// </default>
         public string FontFamilyRegular
         {
             get => (string)GetValue(FontFamilyRegularProperty);
@@ -161,9 +172,12 @@
         }
 
         /// <summary>
-        /// Gets or sets the medium font family for the label.
+        /// Gets or sets the medium font family for the label, used by the Title medium, Title small and Label types.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// <see cref="MaterialFontFamily.Medium">MaterialFontFamily.Medium</see>
+        /// </default>
         public string FontFamilyMedium
         {
             get => (string)GetValue(FontFamilyMediumProperty);
@@ -174,6 +188,9 @@
         /// Gets or sets the <see cref="Color">color</see> for the text of the label.
         /// This is a bindable property.
         /// </summary>
+        /// <default>
+        /// Theme: Light: <see cref="MaterialLightTheme.Text">MaterialLightTheme.Text</see> - Dark: <see cref="MaterialDarkTheme.Text">MaterialDarkTheme.Text</see>
+        /// </default>
         public new Color TextColor
         {
             get => (Color)GetValue(TextColorProperty);
@@ -184,6 +201,9 @@
 
         #region Constructors
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaterialLabel">MaterialLabel</see> class.
+        /// </summary>
         public MaterialLabel()
         {
             this.SetAppTheme(TextColorProperty, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultTextColor.Invoke(this)).Dark);

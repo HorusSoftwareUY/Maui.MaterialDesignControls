@@ -15,10 +15,10 @@ Inherits from: MaterialSlider → [ContentView](https://learn.microsoft.com/en-u
 ```csharp
 xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
 
- <material:MaterialSlider 
-                     Label="Only label"
-                       Value="{Binding Value}"
-                    BackgroundColor="{x:Static material:MaterialLightTheme.SurfaceContainer}" />
+<material:MaterialSlider
+    Label="Only label"
+    Value="{Binding Value}"
+    BackgroundColor="{x:Static material:MaterialLightTheme.SurfaceContainer}" />
 ```
 
 ### C# sample
@@ -26,7 +26,8 @@ xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=H
 ```csharp
 var slider = new MaterialSlider
 {
-   Label = "slider"
+    Label = "Slider",
+    Value = 0.5
 };
 ```
 
@@ -48,6 +49,7 @@ Default value: Light: MaterialLightTheme.Primary - Dark: MaterialDarkTheme.Prima
 ### <a id="properties-automationid"/>**AutomationId**
 
 Gets or sets a value that allows the automation framework to find and interact with this element.
+ This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
@@ -63,11 +65,13 @@ Remarks: This value may only be set once on an element.
 
 ### <a id="properties-backgroundcolor"/>**BackgroundColor**
 
-This property is mandatory to set if you want a proper design.
- Allows you to set the color of the thumb shadow.
- You should set it equal to the background color of the slider's container.
+Gets or sets the color drawn around the thumb (the thumb shadow).
+ Set it to the background color of the slider's container for a proper design.
+ This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
+
+Default value: null
 
 <br>
 
@@ -89,6 +93,8 @@ Gets or sets the command executed at the end of a drag action.
 
 Property type: ICommand<br>
 
+Default value: null
+
 <br>
 
 ### <a id="properties-dragstartedcommand"/>**DragStartedCommand**
@@ -98,11 +104,13 @@ Gets or sets the command executed at the beginning of a drag action.
 
 Property type: ICommand<br>
 
+Default value: null
+
 <br>
 
 ### <a id="properties-fontattributes"/>**FontAttributes**
 
-Gets or sets a value that indicates whether the font for the text of this button is bold, italic, or neither.
+Gets or sets a value that indicates whether the font of the label is bold, italic, or neither.
  This is a bindable property.
 
 Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.fontattributes)<br>
@@ -111,11 +119,12 @@ Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/mic
 
 ### <a id="properties-fontautoscalingenabled"/>**FontAutoScalingEnabled**
 
-Defines whether an app's UI reflects text scaling preferences set in the operating system. The default value of this property is true.
+Gets or sets whether the label reflects the text scaling preferences set in the operating system.
+ This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
-Default value: True
+Default value: true
 
 Remarks: Typically this should always be enabled for accessibility reasons.
 
@@ -128,14 +137,18 @@ Gets or sets the font family for the label.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
+Default value: MaterialFontFamily.Default
+
 <br>
 
 ### <a id="properties-fontsize"/>**FontSize**
 
-Defines the font size of the label.
+Gets or sets the font size of the label.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
+
+Default value: MaterialFontSize.BodyLarge
 
 <br>
 
@@ -145,6 +158,8 @@ Gets or sets the color for the inactive track.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
+
+Default value: Light: MaterialLightTheme.SecondaryContainer - Dark: MaterialDarkTheme.SecondaryContainer
 
 <br>
 
@@ -160,7 +175,7 @@ Remarks: This property can affect the internal behavior of this control. Use onl
 
 ### <a id="properties-isenabled"/>**IsEnabled**
 
-Gets or sets if slider is enabled.
+Gets or sets whether the slider is enabled.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -175,6 +190,8 @@ Gets or sets the text for the label.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
+
+Default value: null
 
 <br>
 
@@ -191,16 +208,18 @@ Default value: Light: MaterialLightTheme.Text - Dark: MaterialDarkTheme.Text
 
 ### <a id="properties-labeltransform"/>**LabelTransform**
 
-Defines the casing of the label.
+Gets or sets the casing of the label.
  This is a bindable property.
 
 Property type: [TextTransform](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.texttransform)<br>
+
+Default value: TextTransform.Default
 
 <br>
 
 ### <a id="properties-maximum"/>**Maximum**
 
-Defines the maximum value of the slider.
+Gets or sets the maximum value of the slider.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
@@ -216,11 +235,13 @@ Gets or sets the spacing between characters of the maximum label.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
+Default value: MaterialFontTracking.BodyMedium
+
 <br>
 
 ### <a id="properties-maximumfontattributes"/>**MaximumFontAttributes**
 
-Gets or sets the text style of the maximum label.
+Gets or sets a value that indicates whether the font of the maximum label is bold, italic, or neither.
  This is a bindable property.
 
 Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.fontattributes)<br>
@@ -229,12 +250,14 @@ Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/mic
 
 ### <a id="properties-maximumfontautoscalingenabled"/>**MaximumFontAutoScalingEnabled**
 
-Defines whether an app's UI reflects text scaling preferences set in the operating system.
- The default value of this property is true.
+Gets or sets whether the maximum label reflects the text scaling preferences set in the operating system.
+ This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 Default value: true
+
+Remarks: Typically this should always be enabled for accessibility reasons.
 
 <br>
 
@@ -245,23 +268,31 @@ Gets or sets the font family for the maximum label.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
+Default value: MaterialFontFamily.Default
+
 <br>
 
 ### <a id="properties-maximumfontsize"/>**MaximumFontSize**
 
-Defines the font size of the maximum label.
+Gets or sets the font size of the maximum label.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
+
+Default value: MaterialFontSize.BodyLarge
 
 <br>
 
 ### <a id="properties-maximumimagesource"/>**MaximumImageSource**
 
-Allows you to display a bitmap image instead of a label on the maximum side.
+Gets or sets the image displayed on the maximum side.
  This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
+
+Default value: null
+
+Remarks: The image is shown, instead of MaximumLabel, only when ShowIcons is true.
 
 <br>
 
@@ -272,6 +303,8 @@ Gets or sets the text for the maximum label.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
+Default value: null
+
 <br>
 
 ### <a id="properties-maximumlabelcolor"/>**MaximumLabelColor**
@@ -281,20 +314,24 @@ Gets or sets the color for the text of the maximum label.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
+Default value: Light: MaterialLightTheme.Text - Dark: MaterialDarkTheme.Text
+
 <br>
 
 ### <a id="properties-maximumlabeltransform"/>**MaximumLabelTransform**
 
-Defines the casing of the maximum label.
+Gets or sets the casing of the maximum label.
  This is a bindable property.
 
 Property type: [TextTransform](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.texttransform)<br>
+
+Default value: TextTransform.Default
 
 <br>
 
 ### <a id="properties-minimum"/>**Minimum**
 
-Defines the minimum value of the slider.
+Gets or sets the minimum value of the slider.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
@@ -316,7 +353,7 @@ Default value: MaterialFontTracking.BodyMedium
 
 ### <a id="properties-minimumfontattributes"/>**MinimumFontAttributes**
 
-Gets or sets the text style of the minimum label.
+Gets or sets a value that indicates whether the font of the minimum label is bold, italic, or neither.
  This is a bindable property.
 
 Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.fontattributes)<br>
@@ -325,7 +362,7 @@ Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/mic
 
 ### <a id="properties-minimumfontautoscalingenabled"/>**MinimumFontAutoScalingEnabled**
 
-Defines whether an app's UI reflects text scaling preferences set in the operating system.
+Gets or sets whether the minimum label reflects the text scaling preferences set in the operating system.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -343,23 +380,31 @@ Gets or sets the font family for the minimum label.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
+Default value: MaterialFontFamily.Default
+
 <br>
 
 ### <a id="properties-minimumfontsize"/>**MinimumFontSize**
 
-Defines the font size of the minimum label.
+Gets or sets the font size of the minimum label.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
+
+Default value: MaterialFontSize.BodyLarge
 
 <br>
 
 ### <a id="properties-minimumimagesource"/>**MinimumImageSource**
 
-Allows you to display a bitmap image instead of a label on the minimum side.
+Gets or sets the image displayed on the minimum side.
  This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
+
+Default value: null
+
+Remarks: The image is shown, instead of MinimumLabel, only when ShowIcons is true.
 
 <br>
 
@@ -369,6 +414,8 @@ Gets or sets the text for the minimum label.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
+
+Default value: null
 
 <br>
 
@@ -385,18 +432,20 @@ Default value: Light: MaterialLightTheme.Text - Dark: MaterialDarkTheme.Text
 
 ### <a id="properties-minimumlabeltransform"/>**MinimumLabelTransform**
 
-Defines the casing of the minimum label.
+Gets or sets the casing of the minimum label.
  This is a bindable property.
 
 Property type: [TextTransform](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.texttransform)<br>
+
+Default value: TextTransform.Default
 
 <br>
 
 ### <a id="properties-showicons"/>**ShowIcons**
 
-Gets or sets if icons are shown.
+Gets or sets whether MinimumImageSource and MaximumImageSource are shown.
+ When an image is shown, it replaces the minimum or maximum label.
  This is a bindable property.
- This property is used to show the icons even when the minimum/maximum label is set.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -406,9 +455,12 @@ Default value: false
 
 ### <a id="properties-showvalueindicator"/>**ShowValueIndicator**
 
-Defines whether to show the value indicator.
+Gets or sets whether the value indicator is shown while the thumb is dragged.
+ This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+
+Default value: true
 
 <br>
 
@@ -425,7 +477,8 @@ Default value: Light: MaterialLightTheme.Primary - Dark: MaterialDarkTheme.Prima
 
 ### <a id="properties-thumbheight"/>**ThumbHeight**
 
-Allows you to set the thumb height.
+Gets or sets the thumb height.
+ This is a bindable property.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
@@ -435,19 +488,21 @@ Default value: 44
 
 ### <a id="properties-thumbimagesource"/>**ThumbImageSource**
 
-Allows you to display an image on thumb.
+Gets or sets an image displayed as the thumb.
  This is a bindable property.
- As a recommendation, on iOS you should set the thumb background color.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
 
-Remarks: For more options, see ImageButton.
+Default value: null
+
+Remarks: On iOS, it's recommended to also set BackgroundColor, which is drawn behind the thumb image.
 
 <br>
 
 ### <a id="properties-thumbwidth"/>**ThumbWidth**
 
-Allows you to set the thumb width.
+Gets or sets the thumb width.
+ This is a bindable property.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
@@ -462,6 +517,8 @@ Gets or sets the track corner radius for the slider control.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
+Default value: 10
+
 <br>
 
 ### <a id="properties-trackheight"/>**TrackHeight**
@@ -471,20 +528,27 @@ Gets or sets the track height for the slider control.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
+Default value: 16
+
 <br>
 
 ### <a id="properties-trackimagesource"/>**TrackImageSource**
 
-Gets or sets the track image for the slider control.
+Gets or sets an image displayed as the track of the slider control.
  This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
+
+Default value: null
+
+Remarks: Setting this property makes ActiveTrackColor and InactiveTrackColor transparent.
 
 <br>
 
 ### <a id="properties-userinteractionenabled"/>**UserInteractionEnabled**
 
-Gets or sets if user interactions are enabled.
+Gets or sets whether the user can interact with the slider.
+ Unlike IsEnabled, it doesn't change the visual state of the control.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -495,7 +559,7 @@ Default value: true
 
 ### <a id="properties-value"/>**Value**
 
-Defines the value of the slider.
+Gets or sets the value of the slider.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
@@ -506,33 +570,42 @@ Default value: 0
 
 ### <a id="properties-valuechangedcommand"/>**ValueChangedCommand**
 
-Gets or sets the command executed when value changed.
+Gets or sets the command executed when Value changes.
+ The command parameter is the ValueChangedEventArgs of the change.
  This is a bindable property.
 
 Property type: ICommand<br>
+
+Default value: null
 
 <br>
 
 ### <a id="properties-valueindicatorbackgroundcolor"/>**ValueIndicatorBackgroundColor**
 
-Sets the background color of the value indicator.
+Gets or sets the background color of the value indicator.
+ This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
+
+Default value: Light: MaterialLightTheme.InverseSurface - Dark: MaterialDarkTheme.InverseSurface
 
 <br>
 
 ### <a id="properties-valueindicatorfontsize"/>**ValueIndicatorFontSize**
 
-Sets the value indicator's font size.
+Gets or sets the font size of the value indicator text.
+ This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
+
+Default value: MaterialFontSize.BodyMedium
 
 <br>
 
 ### <a id="properties-valueindicatorformat"/>**ValueIndicatorFormat**
 
-Sets the value indicator's format. This uses the format from [string.Format(string, object?)](https://docs.microsoft.com/en-us/dotnet/api/system.string.format) 
- to show the value in the specified format.
+Gets or sets the format of the value indicator text. The value is formatted with [string.Format](https://docs.microsoft.com/en-us/dotnet/api/system.string.format).
+ This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
@@ -542,7 +615,8 @@ Default value: {0:0.00}
 
 ### <a id="properties-valueindicatorsize"/>**ValueIndicatorSize**
 
-Allows you to set the value indicator size.
+Gets or sets the value indicator size.
+ This is a bindable property.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
@@ -552,8 +626,31 @@ Default value: 44
 
 ### <a id="properties-valueindicatortextcolor"/>**ValueIndicatorTextColor**
 
-Sets the text color of the value indicator.
+Gets or sets the text color of the value indicator.
+ This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
+
+Default value: Light: MaterialLightTheme.InverseOnSurface - Dark: MaterialDarkTheme.InverseOnSurface
+
+<br>
+
+## Events
+
+### <a id="events-dragcompleted"/>**DragCompleted**
+
+Occurs at the end of a drag action.
+
+<br>
+
+### <a id="events-dragstarted"/>**DragStarted**
+
+Occurs at the beginning of a drag action.
+
+<br>
+
+### <a id="events-valuechanged"/>**ValueChanged**
+
+Occurs when Value changes, before ValueChangedCommand runs.
 
 <br>

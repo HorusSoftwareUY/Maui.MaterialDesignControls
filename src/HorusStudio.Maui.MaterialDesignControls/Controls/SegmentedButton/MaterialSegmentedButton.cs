@@ -4,13 +4,13 @@ using HorusStudio.Maui.MaterialDesignControls.Behaviors;
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Define <see cref="MaterialSegmentedButton">material segmented button</see> types.
+/// Defines <see cref="MaterialSegmentedButton">MaterialSegmentedButton</see> types.
 /// </summary>
 public enum MaterialSegmentedButtonType
 {
-    /// <summary>Outlined segmented button</summary>
+    /// <summary>Outlined segmented button.</summary>
     Outlined,
-    /// <summary>Filled segmented button</summary>
+    /// <summary>Filled segmented button.</summary>
     Filled
 }
 
@@ -47,8 +47,8 @@ public enum MaterialSegmentedButtonType
 /// 
 /// </example>
 /// <todoList>
-/// * [iOS] FontAttributes doesn't work (MAUI issue)
-/// * [iOS] TextDecorations doesn't work correctly when different values are set for different VisualStates
+/// * [iOS] FontAttributes doesn't work (MAUI issue).
+/// * [iOS] TextDecorations doesn't work correctly when different values are set for different VisualStates.
 /// </todoList>
 public class MaterialSegmentedButton : ContentView, ITouchableView
 {   
@@ -56,7 +56,6 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
 
     private readonly static MaterialSegmentedButtonType DefautlSegmentedType = MaterialSegmentedButtonType.Outlined;
     private readonly static IEnumerable<MaterialSegmentedButtonItem>? DefaultItemsSource = null;
-    private readonly static MaterialSegmentedButtonItem? DefaultSelectedItem = null;
     private readonly static bool DefaultAllowMultiSelect = false;
     private readonly static bool DefaultIsEnabled = true;
     private readonly static Thickness DefaultPadding = new(12, 0);
@@ -72,7 +71,7 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     #region Bindable Properties
 
     /// <summary>
-    /// The backing store for the <see cref="MaterialSegmentedButtonType">MaterialSegmentedButtonType</see> bindable property.
+    /// The backing store for the <see cref="Type">Type</see> bindable property.
     /// </summary>
     public static readonly BindableProperty TypeProperty = BindableProperty.Create(nameof(Type), typeof(MaterialSegmentedButtonType), typeof(MaterialSegmentedButton), defaultValue: DefautlSegmentedType, propertyChanged: (bindable, oldValue, newValue) =>
     {
@@ -106,8 +105,7 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     });
 
     /// <summary>
-    /// Gets or sets the state when the Segmented is enabled.
-    /// bindable property.
+    /// The backing store for the <see cref="IsEnabled">IsEnabled</see> bindable property.
     /// </summary>
     public new static readonly BindableProperty IsEnabledProperty = BindableProperty.Create(nameof(IsEnabled), typeof(bool), typeof(MaterialSegmentedButton), defaultValue: DefaultIsEnabled, propertyChanged: (bindable, oldValue, newValue) =>
     {
@@ -118,8 +116,9 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     });
 
     /// <summary>
-    /// The backing store for the <see cref="MaterialSegmentedButton.Padding">Padding</see> bindable property.
+    /// The backing store for the Padding bindable property.
     /// </summary>
+    /// <remarks>The control doesn't currently apply this value.</remarks>
     public static new readonly BindableProperty PaddingProperty = BindableProperty.Create(nameof(Padding), typeof(Thickness), typeof(MaterialSegmentedButton), defaultValue: DefaultPadding);
     
     /// <summary>
@@ -149,7 +148,7 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     });
 
     /// <summary>
-    /// The backing store for the <see cref="Command">Command</see> bindable property.
+    /// The backing store for the <see cref="SelectionCommand">SelectionCommand</see> bindable property.
     /// </summary>
     public static readonly BindableProperty SelectionCommandProperty = BindableProperty.Create(nameof(SelectionCommand), typeof(ICommand), typeof(MaterialSegmentedButton));
     
@@ -204,7 +203,7 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="MaterialButtonType.Outlined">MaterialButtonType.Outlined</see>
+    /// <see cref="MaterialSegmentedButtonType.Outlined">MaterialSegmentedButtonType.Outlined</see>
     /// </default>
     public MaterialSegmentedButtonType Type
     {
@@ -213,11 +212,11 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets items' source to define segments.
+    /// Gets or sets the items that define the segments.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
     public IEnumerable<MaterialSegmentedButtonItem> ItemsSource
     {
@@ -226,11 +225,11 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets if the segmented button allows multiple selection.
+    /// Gets or sets whether the segmented button allows multiple selection.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="false">False</see>
+    /// <see langword="false"/>
     /// </default>
     public bool AllowMultiSelect
     {
@@ -239,11 +238,11 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets if the segmented button is enabled.
+    /// Gets or sets whether the segmented button is enabled.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="true">True</see>
+    /// <see langword="true"/>
     /// </default>
     public new bool IsEnabled
     {
@@ -256,24 +255,23 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// CornerRadius(16)
+    /// <see cref="Microsoft.Maui.CornerRadius">CornerRadius(16)</see>
     /// </default>
     public CornerRadius CornerRadius
     {
         get => (CornerRadius)GetValue(CornerRadiusProperty);
         set => SetValue(CornerRadiusProperty, value);
     }
-    
+
     /// <summary>
     /// Gets or sets the border <see cref="Color">color</see> for the segmented button.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Theme: Light = <see cref="MaterialLightTheme.Outline">MaterialLightTheme.Outline</see> - Dark = <see cref="MaterialDarkTheme.Outline">MaterialDarkTheme.Outline</see>
+    /// Light: <see cref="MaterialLightTheme.Outline">MaterialLightTheme.Outline</see> - Dark: <see cref="MaterialDarkTheme.Outline">MaterialDarkTheme.Outline</see>
     /// </default>
     /// <remarks>
-    /// <para>This property has no effect if <see cref="IBorderElement.BorderWidth">IBorderElement.BorderWidth</see> is set to 0.</para>
-    /// <para>On Android this property will not have an effect unless <see cref="VisualElement.BackgroundColor">background color</see> is set to a non-default color.</para>
+    /// This property has no effect if <see cref="BorderWidth">BorderWidth</see> is set to 0.
     /// </remarks>
     public Color BorderColor
     {
@@ -296,13 +294,13 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets the Background <see cref="Color">color</see> for the segmented button.
+    /// Gets or sets the background <see cref="Color">color</see> for the segmented button.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// Theme: Light = <see cref="MaterialLightTheme.Surface">MaterialLightTheme.Surface</see> - Dark = <see cref="MaterialDarkTheme.Surface">MaterialDarkTheme.Surface</see>
+    /// Light: <see cref="MaterialLightTheme.Surface">MaterialLightTheme.Surface</see> - Dark: <see cref="MaterialDarkTheme.Surface">MaterialDarkTheme.Surface</see>
     /// </default>
-    /// <remarks>This property has no effect if <see cref="MaterialSegmentedButton.Type">type</see> is set to <see cref="MaterialSegmentedButtonType.Filled">Outlined</see>.</remarks>
+    /// <remarks>This property has no effect if <see cref="MaterialSegmentedButton.Type">Type</see> is set to <see cref="MaterialSegmentedButtonType.Outlined">Outlined</see>.</remarks>
     public new Color BackgroundColor
     {
         get => (Color)GetValue(BackgroundColorProperty);
@@ -310,40 +308,43 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets the command invoked when the selection of segmented button changes.
+    /// Gets or sets the command invoked when the selection of the segmented button changes.
+    /// The command runs only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>; it doesn't change <see cref="IsEnabled">IsEnabled</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
     /// <remarks>
-    /// If <see cref="AllowMultiSelect">AllowMultiSelect</see>=<see langword="true">True</see>, then <see cref="IEnumerable{MaterialSegmentedButton}">IEnumerable{MaterialSegmentedButton}</see>; <see cref="MaterialSegmentedButtonItem">MaterialSegmentedButtonItem</see> otherwise.
+    /// The command parameter is the selected items (<see cref="SelectedItems">SelectedItems</see>, an <see cref="IEnumerable{T}">IEnumerable</see> of <see cref="MaterialSegmentedButtonItem">MaterialSegmentedButtonItem</see>) when <see cref="AllowMultiSelect">AllowMultiSelect</see> is <see langword="true"/>; otherwise, it's the selected item (<see cref="SelectedItem">SelectedItem</see>).
     /// </remarks>
     public ICommand SelectionCommand
     {
         get => (ICommand)GetValue(SelectionCommandProperty);
         set => SetValue(SelectionCommandProperty, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets an animation to be executed when is clicked.
+    /// Gets or sets the animation to be executed when a segment is touched.
+    /// The animation runs when the segment is pressed and reverts when it's released.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see>
+    /// <see cref="MaterialAnimation.TouchAnimationType">MaterialAnimation.TouchAnimationType</see> (<see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see> unless configured)
     /// </default>
     public TouchAnimationTypes TouchAnimationType
     {
         get => (TouchAnimationTypes)GetValue(TouchAnimationTypeProperty);
         set => SetValue(TouchAnimationTypeProperty, value);
     }
-    
+
     /// <summary>
-    /// Gets or sets a custom animation to be executed when is clicked.
+    /// Gets or sets a custom animation to be executed when a segment is touched.
+    /// When set, it overrides <see cref="TouchAnimationType">TouchAnimationType</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
     public ITouchAnimation TouchAnimation
     {
@@ -352,12 +353,13 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets the item template for each item from ItemsSource.
+    /// Gets or sets the template used to render each item from <see cref="ItemsSource">ItemsSource</see>.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
+    /// <remarks>When <see langword="null"/>, each item is rendered with a <see cref="MaterialSegmentedButtonItemView">MaterialSegmentedButtonItemView</see>.</remarks>
     public DataTemplate ItemTemplate
     {
         get => (DataTemplate)GetValue(ItemTemplateProperty);
@@ -378,13 +380,13 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets the selected buttons.
+    /// Gets or sets the selected segments.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="Array.Empty">Array.Empty</see>
+    /// An empty collection
     /// </default>
-    /// <remarks>Used only when <see cref="AllowMultiSelect">AllowMultiSelect</see>=<see langword="true">True</see>.</remarks>
+    /// <remarks>Used only when <see cref="AllowMultiSelect">AllowMultiSelect</see> is <see langword="true"/>.</remarks>
     public IEnumerable<MaterialSegmentedButtonItem> SelectedItems
     {
         get => (IEnumerable<MaterialSegmentedButtonItem>)GetValue(SelectedItemsProperty);
@@ -392,13 +394,13 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     }
 
     /// <summary>
-    /// Gets or sets the selected button.
+    /// Gets or sets the selected segment.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see langword="null">Null</see>
+    /// <see langword="null"/>
     /// </default>
-    /// <remarks>Used only when <see cref="AllowMultiSelect">AllowMultiSelect</see>=<see langword="false">False</see>.</remarks>
+    /// <remarks>Used only when <see cref="AllowMultiSelect">AllowMultiSelect</see> is <see langword="false"/>.</remarks>
     public MaterialSegmentedButtonItem? SelectedItem
     {
         get => (MaterialSegmentedButtonItem?)GetValue(SelectedItemProperty);
@@ -413,12 +415,13 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     private readonly object _objectLock = new();
     
     /// <summary>
-    /// Occurs when the selection of one of the segmented buttons changes.
+    /// Occurs when the selection of the segmented button changes. It's raised after <see cref="SelectionCommand">SelectionCommand</see> runs.
     /// </summary>
     public event EventHandler<SegmentedButtonSelectedEventArgs>? SelectionChanged;
-    
+
     /// <summary>
-    /// Occurs when the segmented button is touched.
+    /// Occurs when a segment is touched: pressed, released, cancelled or ignored.
+    /// The sender is the touched segment.
     /// </summary>
     public event EventHandler<TouchEventArgs>? Touch
     {
@@ -491,6 +494,11 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
         }
     }
     
+    /// <summary>
+    /// Called when a segment is touched. Raises <see cref="Touch">Touch</see> with the segment as sender, unless the control is disabled.
+    /// </summary>
+    /// <param name="sender">The touched segment.</param>
+    /// <param name="e">The touch event data.</param>
     protected virtual async void InternalTouchHandler(object? sender, TouchEventArgs e)
     {
         if (!IsEnabled) return;
@@ -500,7 +508,7 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     
     private void AddTouchEvents()
     {
-        if (_itemsContainer.Children != null && _itemsContainer.Children.Any())
+        if (_itemsContainer?.Children != null && _itemsContainer.Children.Any())
         {
             foreach (var itemView in _itemsContainer.Children)
             {
@@ -514,7 +522,7 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
     
     private void RemoveTouchEvents()
     {
-        if (_itemsContainer.Children != null && _itemsContainer.Children.Any())
+        if (_itemsContainer?.Children != null && _itemsContainer.Children.Any())
         {
             foreach (var itemView in _itemsContainer.Children)
             {
@@ -537,6 +545,9 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
 
     #region Constructor
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialSegmentedButton">MaterialSegmentedButton</see> class.
+    /// </summary>
     public MaterialSegmentedButton()
     {
         _itemsContainer = new Grid
@@ -821,6 +832,10 @@ public class MaterialSegmentedButton : ContentView, ITouchableView
         }
     }
 
+    /// <summary>
+    /// Does nothing: touches are handled by each segment, which also runs the touch animation.
+    /// </summary>
+    /// <param name="gestureType">The type of touch event.</param>
     public async void OnTouch(TouchEventType gestureType)
     {
         // Nothing is done since the touch events are handled by each item, and the animation properties were bound to each of them individually.

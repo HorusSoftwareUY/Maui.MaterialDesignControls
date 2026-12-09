@@ -2,7 +2,7 @@
 
 
 /// <summary>
-/// An extended <see cref="Editor">Editor</see> without active indicator
+/// An extended <see cref="Editor">Editor</see> without active indicator.
 /// </summary>
 internal class CustomEditor : Editor
 {
@@ -18,7 +18,7 @@ internal class CustomEditor : Editor
     #region Properties
 
     /// <summary>
-    /// Gets or sets <see cref="Color">color</see> for the caret.
+    /// Gets or sets the <see cref="Color">color</see> of the caret.
     /// This is a bindable property.
     /// </summary>
     public Color CursorColor

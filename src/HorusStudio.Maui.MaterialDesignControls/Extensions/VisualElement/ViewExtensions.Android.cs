@@ -126,8 +126,15 @@ static partial class ViewExtensions
     {
         var insets = new Thickness();
         
-        var androidVersion = Build.VERSION.SdkInt;
-        if (androidVersion >= BuildVersionCodes.Q && view?.RootWindowInsets?.StableInsets is { } stableInsets)
+        if (OperatingSystem.IsAndroidVersionAtLeast(30))
+        {
+            // StableInsets is deprecated on API 30: its replacement is the system bar insets ignoring visibility.
+            if (view?.RootWindowInsets?.GetInsetsIgnoringVisibility(WindowInsets.Type.SystemBars()) is { } systemBarInsets)
+            {
+                insets = new Thickness(systemBarInsets.Left, systemBarInsets.Top, systemBarInsets.Right, systemBarInsets.Bottom);
+            }
+        }
+        else if (OperatingSystem.IsAndroidVersionAtLeast(29) && view?.RootWindowInsets?.StableInsets is { } stableInsets)
         {
             insets = new Thickness(stableInsets.Left, stableInsets.Top, stableInsets.Right, stableInsets.Bottom);
         }

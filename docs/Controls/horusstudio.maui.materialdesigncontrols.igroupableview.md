@@ -1,6 +1,6 @@
 # IGroupableView
 
-The IGroupableView interface serves as a base for groupable views.
+Defines a view that can be grouped with a MaterialViewGroup.
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
@@ -10,7 +10,7 @@ Namespace: HorusStudio.Maui.MaterialDesignControls
 
 ### <a id="properties-isselected"/>**IsSelected**
 
-Gets or sets if the view is selected or not.
+Gets or sets whether the view is selected.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -18,7 +18,7 @@ Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boo
 
 ### <a id="properties-value"/>**Value**
 
-Gets the selected value of the view.
+Gets the value that identifies this view within its group.
 
 Property type: [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object)<br>
 
@@ -28,8 +28,8 @@ Property type: [Object](https://learn.microsoft.com/en-us/dotnet/api/system.obje
 
 ### <a id="events-groupableviewpropertychanged"/>**GroupableViewPropertyChanged**
 
-Event used to notify the group that one of the properties of the groupable view has changed its value.
+Occurs when a property of the groupable view changes, or when the user asks to change its selection, so that the group can react.
 
-Remarks: This event should be raised when any IGroupableView property changes.
+Remarks: This event should be raised when Value changes. When the user taps a grouped view, it is raised with IsSelected as the property name instead of changing the selection, and the group decides whether to change it.
 
 <br>

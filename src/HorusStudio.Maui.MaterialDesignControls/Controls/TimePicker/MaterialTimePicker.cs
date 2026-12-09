@@ -6,7 +6,7 @@ using Microsoft.Maui.Handlers;
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Time pickers let users select a time. They typically appear in forms and dialogs and, partially, follow Material Design Guidelines. <see href="https://m3.material.io/components/time-pickers/overview">See more.</see>
+/// Time pickers let users select a time. They typically appear in forms and dialogs and, partially, follow Material Design Guidelines. <see href="https://m3.material.io/components/time-pickers/overview">See more</see>.
 /// </summary>
 /// <example>
 ///
@@ -26,7 +26,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// <code>
 /// var timePicker = new MaterialTimePicker
 /// {
-///     Placeholder="Creation time"
+///     Placeholder = "Creation time"
 /// };
 /// </code>
 /// 
@@ -34,10 +34,10 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// 
 /// </example>
 /// <todoList>
-/// * [iOS] Font attributes doesn't work
-/// * [iOS] Horizontal text alignment doesn't work when there is a date selected
+/// * [iOS] FontAttributes doesn't work
+/// * [iOS] Horizontal text alignment doesn't work when there is a time selected
 /// * [Android] Use the colors defined in Material in the time picker dialog
-/// * [macOS] Do not respond to taps when the control area is tapped
+/// * [macOS] Doesn't respond when the control area is tapped
 /// * [macOS] HorizontalTextAlignment is not supported
 /// </todoList>
 public class MaterialTimePicker : MaterialInputBase
@@ -56,6 +56,9 @@ public class MaterialTimePicker : MaterialInputBase
 
     #region Constructor
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialTimePicker">MaterialTimePicker</see> class.
+    /// </summary>
     public MaterialTimePicker()
     {
         _timePicker = new CustomTimePicker
@@ -119,7 +122,7 @@ public class MaterialTimePicker : MaterialInputBase
     public static readonly BindableProperty CharacterSpacingProperty = BindableProperty.Create(nameof(CharacterSpacing), typeof(double), typeof(MaterialTimePicker), defaultValueCreator: DefaultCharacterSpacing);
 
     /// <summary>
-    /// The backing store for the <see cref="TimeSelectedCommand">TimeSelectedCommand<see/> bindable property.
+    /// The backing store for the <see cref="TimeSelectedCommand">TimeSelectedCommand</see> bindable property.
     /// </summary>
     public static readonly BindableProperty TimeSelectedCommandProperty = BindableProperty.Create(nameof(TimeSelectedCommand), typeof(ICommand), typeof(MaterialTimePicker));
 
@@ -136,11 +139,11 @@ public class MaterialTimePicker : MaterialInputBase
     public TimePicker InternalTimePicker => _timePicker;
 
     /// <summary>
-    /// Gets or sets the text displayed as the content of the input. This property cannot be changed by the user.
+    /// Gets or sets the text displayed as the content of the input. It is set by the control from <see cref="Time">Time</see> and <see cref="Format">Format</see>, and cannot be changed by the user.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     public string Text
     {
@@ -150,16 +153,13 @@ public class MaterialTimePicker : MaterialInputBase
 
 #nullable enable
     /// <summary>
-    /// Gets or sets the displayed time. This is a bindable property.
-    /// <value>
-    /// The <see cref="System.TimeSpan">TimeSpan</see> displayed in the TimePicker.
-    /// </value>
+    /// Gets or sets the selected time. This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     /// <remarks>
-    /// To be added.
+    /// If the picker loses focus while no time is set, the time shown by the native picker is assigned.
     /// </remarks>
     public TimeSpan? Time
     {
@@ -169,16 +169,15 @@ public class MaterialTimePicker : MaterialInputBase
 #nullable disable
 
     /// <summary>
-    /// The format of the time to display to the user. This is a bindable property.
+    /// Gets or sets the format of the time displayed to the user. This is a bindable property.
     /// </summary>
-    /// <value>
-    /// A valid time format string.
-    /// </value>
     /// <default>
-    /// null
+    /// <see cref="MaterialFormat.TimeFormat">MaterialFormat.TimeFormat</see>: t (e.g. 2:30 PM)
     /// </default>
     /// <remarks>
-    /// Format string is the same is passed to DateTime.ToString (string format).
+    /// The format is applied as a <c>DateTime</c> format, like the native time picker does.
+    /// <c>TimeSpan</c> formats with escaped separators (e.g. <c>hh\:mm</c>) and the <c>TimeSpan</c> standard formats <c>c</c>, <c>g</c> and <c>G</c> also work.
+    /// An invalid format falls back to <c>t</c>.
     /// </remarks>
     public string Format
     {
@@ -187,8 +186,8 @@ public class MaterialTimePicker : MaterialInputBase
     }
 
     /// <summary>
-    /// Determines whether font of this entry should scale automatically according
-    /// to the operating system settings. Default value is true. This is a bindable property.
+    /// Gets or sets whether the font of this time picker scales automatically according
+    /// to the operating system settings. This is a bindable property.
     /// </summary>
     /// <default>
     /// True
@@ -203,17 +202,12 @@ public class MaterialTimePicker : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that indicates the number of device-independent units that
-    /// should be in between characters in the text displayed by the Entry. Applies to
-    /// Text and Placeholder.
-    /// <value>The number of device-independent units that should be in between characters in the text.</value>
+    /// Gets or sets the number of device-independent units between characters of the text displayed by the time picker.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="MaterialFontTracking.BodyLarge">MaterialFontTracking.BodyLarge</see>: 0.5
     /// </default>
-    /// <remarks>
-    /// To be added.
-    /// </remarks>
     public double CharacterSpacing
     {
         get => (double)GetValue(CharacterSpacingProperty);
@@ -221,10 +215,13 @@ public class MaterialTimePicker : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets an ICommand to be executed when selected time changed
+    /// Gets or sets the command to invoke when the selected time changes. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     /// <remarks>
-    /// To be added.
+    /// The command is executed with a <see langword="null"/> parameter.
     /// </remarks>
     public ICommand TimeSelectedCommand
     {
@@ -236,12 +233,16 @@ public class MaterialTimePicker : MaterialInputBase
 
     #region Events
 
+    /// <summary>
+    /// Occurs when the selected time changes.
+    /// </summary>
     public event EventHandler<TimeSelectedEventArgs> TimeSelected;
     
     #endregion Events
 
     #region Methods
 
+    /// <inheritdoc />
     protected override void SetControlTemplate(MaterialInputType type)
     {
 #if ANDROID
@@ -266,6 +267,7 @@ public class MaterialTimePicker : MaterialInputBase
 #endif
     }
 
+    /// <inheritdoc />
     protected override void SetControlIsEnabled()
     {
         if (_timePicker != null)
@@ -274,6 +276,7 @@ public class MaterialTimePicker : MaterialInputBase
         }
     }
 
+    /// <inheritdoc />
     protected override void OnControlAppearing()
     {
         if (_timePicker == null)
@@ -286,6 +289,7 @@ public class MaterialTimePicker : MaterialInputBase
         _timePicker.Unfocused += ContentFocusChanged;
     }
 
+    /// <inheritdoc />
     protected override void OnControlDisappearing()
     {
         if (_timePicker == null)
@@ -298,6 +302,7 @@ public class MaterialTimePicker : MaterialInputBase
         _timePicker.Unfocused -= ContentFocusChanged;
     }
     
+    /// <inheritdoc />
     protected override void ContentFocusChanged(object sender, FocusEventArgs e)
     {
         base.ContentFocusChanged(sender, e);
@@ -318,7 +323,7 @@ public class MaterialTimePicker : MaterialInputBase
         
         _timePicker.CustomTime = newValue;
         _timePicker.IsVisible = newValue is not null;
-        Text =  newValue?.ToString(Format) ?? string.Empty;
+        Text = FormatTime(newValue, Format);
         _timePicker.SetBinding(TimePicker.FormatProperty, new Binding(nameof(Format), source: this));
         if (TimeSelectedCommand?.CanExecute(null) ?? false)
         {
@@ -328,9 +333,51 @@ public class MaterialTimePicker : MaterialInputBase
     }
 
     /// <summary>
+    /// Formats the time with <see cref="Format">Format</see>, using DateTime semantics like the native time picker does
+    /// (the default <c>t</c> shows e.g. "2:30 PM"). TimeSpan formats keep working: those with escaped separators
+    /// (e.g. <c>hh\:mm</c>) and the TimeSpan standard formats <c>c</c>, <c>g</c> and <c>G</c>.
+    /// </summary>
+    private static string FormatTime(TimeSpan? time, string format)
+    {
+        if (time is null)
+        {
+            return string.Empty;
+        }
+
+        var isTimeSpanFormat = format is "c" or "g" or "G" || (format?.Contains('\\') ?? false);
+        if (isTimeSpanFormat && TryFormat(() => time.Value.ToString(format), out var timeSpanText))
+        {
+            return timeSpanText;
+        }
+
+        var dateTime = DateTime.Today.Add(time.Value);
+        if (TryFormat(() => dateTime.ToString(format), out var dateTimeText))
+        {
+            return dateTimeText;
+        }
+
+        Utils.Logger.Debug($"Invalid time format '{format}', using the default one");
+        return dateTime.ToString(MaterialFormat.DefaultTimeFormat);
+    }
+
+    private static bool TryFormat(Func<string> format, out string text)
+    {
+        try
+        {
+            text = format();
+            return true;
+        }
+        catch (FormatException)
+        {
+            text = string.Empty;
+            return false;
+        }
+    }
+
+    /// <summary>
     /// Attempts to set focus to this element.
     /// </summary>
-    /// <returns>true if the keyboard focus was set to this element; false if the call to this method did not force a focus change.</returns>
+    /// <returns><see langword="true"/> if the focus was set to this element or the picker dialog was opened; <see langword="false"/> otherwise, for example when the picker is disabled.</returns>
     public new bool Focus()
     {
         if (_timePicker != null && IsEnabled)

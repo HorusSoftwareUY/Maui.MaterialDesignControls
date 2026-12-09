@@ -10,7 +10,7 @@ Namespace: HorusStudio.Maui.MaterialDesignControls
 
 ### <a id="properties-isenabled"/>**IsEnabled**
 
-Gets or sets the state when the view is enabled.
+Gets or sets whether the view is enabled. The press animation only runs when the view is enabled.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -18,7 +18,7 @@ Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boo
 
 ### <a id="properties-touchanimation"/>**TouchAnimation**
 
-Gets or sets a custom animation to be executed when view is clicked.
+Gets or sets a custom animation to be executed when the view is pressed. It is reverted when the touch ends. When set, it takes precedence over TouchAnimationType.
 
 Property type: ITouchAnimation<br>
 
@@ -26,16 +26,16 @@ Property type: ITouchAnimation<br>
 
 ### <a id="properties-touchanimationtype"/>**TouchAnimationType**
 
-Gets or sets an animation to be executed when view is clicked.
+Gets or sets the animation type to be executed when the view is pressed. It is reverted when the touch ends.
 
 Property type: TouchAnimationTypes<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| None | 0 | None: no animation runs. |
-| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity over the target element. |
-| Scale | 2 | Scale: Represents an animation that simulates a "sink" or "sunken" effect by scaling the target element. |
-| Bounce | 3 | Bounce: Represents an animation that simulates a "sink" or "sunken" effect with a "bounce" effect when the user releases the target element. |
+| None | 0 | None: No animation runs. |
+| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity of the target element. |
+| Scale | 2 | Scale: Represents an animation that simulates a "sunken" effect by scaling the target element down while it is pressed. |
+| Bounce | 3 | Bounce: Represents an animation that scales the target element down when it is pressed and bounces it back when it is released. |
 
 <br>
 
@@ -43,6 +43,6 @@ Property type: TouchAnimationTypes<br>
 
 ### <a id="events-touch"/>**Touch**
 
-Occurs when the view is touched.
+Raised for each touch event on the view (pressed, released, cancelled or ignored).
 
 <br>

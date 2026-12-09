@@ -3,7 +3,7 @@ using HorusStudio.Maui.MaterialDesignControls.Utils;
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Material Design Controls initializer class
+/// Material Design Controls initializer class.
 /// </summary>
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
 public static class MaterialDesignControls
@@ -11,7 +11,8 @@ public static class MaterialDesignControls
     private static readonly HashSet<InitialTask> InitialTasks = [];
     
     /// <summary>
-    /// Register resources and initialize Material Design Controls
+    /// Applies the configuration queued by the Configure*FromResources methods, reading it from the Application resources.
+    /// Call it after <c>InitializeComponent()</c> in the constructor of your App.
     /// </summary>
     public static void InitializeComponents()
     {   

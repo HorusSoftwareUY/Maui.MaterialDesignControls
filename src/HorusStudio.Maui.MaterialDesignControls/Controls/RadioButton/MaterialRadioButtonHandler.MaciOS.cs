@@ -7,6 +7,11 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 public partial class MaterialRadioButtonHandler 
 {
+    /// <summary>
+    /// Applies the radio button's stroke color to the native iOS / Mac Catalyst view and redraws it.
+    /// </summary>
+    /// <param name="handler">The handler of the radio button.</param>
+    /// <param name="radioButton">The radio button whose stroke color is applied.</param>
     public new static void MapStrokeColor(IRadioButtonHandler handler, IRadioButton radioButton)
     {
         if (radioButton is CustomRadioButton customRadioButton && customRadioButton.StrokeColor != null)
@@ -20,6 +25,7 @@ public partial class MaterialRadioButtonHandler
         }
     }
 
+    /// <inheritdoc />
     protected override Microsoft.Maui.Platform.ContentView CreatePlatformView()
     {
         return new CustomRadioButtonView();
@@ -28,8 +34,8 @@ public partial class MaterialRadioButtonHandler
 
 internal class CustomRadioButtonView : Microsoft.Maui.Platform.ContentView
 {
-    public Color StrokeColor { get; set; }
-    public CustomRadioButton RadioButton { get; set; }
+    public Color? StrokeColor { get; set; }
+    public CustomRadioButton? RadioButton { get; set; }
 
     private bool _isSubLayerCleared = false;
 
@@ -37,7 +43,7 @@ internal class CustomRadioButtonView : Microsoft.Maui.Platform.ContentView
     {
         base.Draw(rect);
 
-        if (RadioButton is not null && RadioButton.IsControlTemplateByDefault)
+        if (RadioButton is not null && RadioButton.IsControlTemplateByDefault && StrokeColor is not null)
         {
             if (!_isSubLayerCleared)
             {

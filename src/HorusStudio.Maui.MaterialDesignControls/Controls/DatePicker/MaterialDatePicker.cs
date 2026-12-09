@@ -6,7 +6,7 @@ using Microsoft.Maui.Handlers;
 namespace HorusStudio.Maui.MaterialDesignControls;
 
 /// <summary>
-/// Date Pickers let users select a date. They typically appear in forms and dialogs and, partially, follow Material Design Guidelines. <see href="https://m3.material.io/components/date-pickers/overview">See more.</see>
+/// Date Pickers let users select a date. They typically appear in forms and dialogs and, partially, follow Material Design Guidelines. <see href="https://m3.material.io/components/date-pickers/overview">See more</see>.
 /// </summary>
 /// <example>
 ///
@@ -17,7 +17,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// <xaml>
 /// xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
 /// 
-/// &lt;material:MaterialButton
+/// &lt;material:MaterialDatePicker
 ///     Placeholder="Creation date" /&gt;
 /// </xaml>
 /// </code>
@@ -26,7 +26,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// <code>
 /// var datePicker = new MaterialDatePicker
 /// {
-///     Placeholder="Creation date"
+///     Placeholder = "Creation date"
 /// };
 /// </code>
 /// 
@@ -34,10 +34,10 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// 
 /// </example>
 /// <todoList>
-/// * [iOS] Font attributes doesn't work
+/// * [iOS] FontAttributes doesn't work
 /// * [iOS] Horizontal text alignment doesn't work when there is a date selected
 /// * [Android] Use the colors defined in Material in the date picker dialog
-/// * [macOS] Do not respond to taps when the control area is tapped
+/// * [macOS] Doesn't respond when the control area is tapped
 /// * [macOS] HorizontalTextAlignment is not supported
 /// </todoList>
 public class MaterialDatePicker : MaterialInputBase
@@ -51,11 +51,15 @@ public class MaterialDatePicker : MaterialInputBase
     #region Layout
 
     private readonly CustomDatePicker? _datePicker;
+    private bool _isApplyingDateRange;
 
     #endregion Layout
 
     #region Constructor
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialDatePicker">MaterialDatePicker</see> class.
+    /// </summary>
     public MaterialDatePicker()
     {
         _datePicker = new CustomDatePicker
@@ -108,12 +112,12 @@ public class MaterialDatePicker : MaterialInputBase
     /// <summary>
     /// The backing store for the <see cref="MinimumDate">MinimumDate</see> bindable property.
     /// </summary>
-    public static readonly BindableProperty MinimumDateProperty = BindableProperty.Create(nameof(MinimumDate), typeof(DateTime), typeof(MaterialDatePicker), defaultValue: DateTime.MinValue);
+    public static readonly BindableProperty MinimumDateProperty = BindableProperty.Create(nameof(MinimumDate), typeof(DateTime), typeof(MaterialDatePicker), defaultValue: DateTime.MinValue, propertyChanging: OnDateRangeChanging, propertyChanged: OnDateRangeChanged);
 
     /// <summary>
     /// The backing store for the <see cref="MaximumDate">MaximumDate</see> bindable property.
     /// </summary>
-    public static readonly BindableProperty MaximumDateProperty = BindableProperty.Create(nameof(MaximumDate), typeof(DateTime), typeof(MaterialDatePicker), defaultValue: DateTime.MaxValue);
+    public static readonly BindableProperty MaximumDateProperty = BindableProperty.Create(nameof(MaximumDate), typeof(DateTime), typeof(MaterialDatePicker), defaultValue: DateTime.MaxValue, propertyChanging: OnDateRangeChanging, propertyChanged: OnDateRangeChanged);
 
     /// <summary>
     /// The backing store for the <see cref="Format">Format</see> bindable property.
@@ -148,11 +152,11 @@ public class MaterialDatePicker : MaterialInputBase
     public DatePicker InternalDatePicker => _datePicker;
 
     /// <summary>
-    /// Gets or sets the text displayed as the content of the input. This property cannot be changed by the user.
+    /// Gets or sets the text displayed as the content of the input. It is set by the control from <see cref="Date">Date</see> and <see cref="Format">Format</see>, and cannot be changed by the user.
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     public string Text
     {
@@ -166,8 +170,11 @@ public class MaterialDatePicker : MaterialInputBase
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// <see cref="DateTime.Now">DateTime.Now</see>
+    /// <see langword="null"/>
     /// </default>
+    /// <remarks>
+    /// If the picker loses focus while no date is set, the date shown by the native picker is assigned.
+    /// </remarks>
     public DateTime? Date
     {
         get => (DateTime?)GetValue(DateProperty);
@@ -176,7 +183,7 @@ public class MaterialDatePicker : MaterialInputBase
 #nullable disable
 
     /// <summary>
-    /// Gets or sets the Minimum Date.
+    /// Gets or sets the minimum selectable date.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -189,7 +196,7 @@ public class MaterialDatePicker : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets the Maximum Date.
+    /// Gets or sets the maximum selectable date.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -202,17 +209,14 @@ public class MaterialDatePicker : MaterialInputBase
     }
 
     /// <summary>
-    /// The format of the date to display to the user.
+    /// Gets or sets the format of the date displayed to the user.
     /// This is a bindable property.
     /// </summary>
-    /// <value>
-    /// A valid date format.
-    /// </value>
     /// <default>
-    /// <see cref="MaterialFormat.DateFormat">MaterialFormat.DateFormat</see>: dd/MM/yyyy
+    /// <see cref="MaterialFormat.DateFormat">MaterialFormat.DateFormat</see>: yyyy/MM/dd
     /// </default>
     /// <remarks>
-    /// Format string is the same is passed to DateTime.ToString (string format).
+    /// The format string is passed to <c>DateTime.ToString(string)</c>.
     /// </remarks>
     public string Format
     {
@@ -221,8 +225,8 @@ public class MaterialDatePicker : MaterialInputBase
     }
     
     /// <summary>
-    /// Determines whether font of this entry should scale automatically according
-    /// to the operating system settings. Default value is true.
+    /// Gets or sets whether the font of this date picker scales automatically according
+    /// to the operating system settings.
     /// This is a bindable property.
     /// </summary>
     /// <default>
@@ -238,17 +242,12 @@ public class MaterialDatePicker : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that indicates the number of device-independent units that
-    /// should be in between characters in the text displayed by the Entry. Applies to
-    /// Text and Placeholder.
-    /// <value>The number of device-independent units that should be in between characters in the text.</value>
+    /// Gets or sets the number of device-independent units between characters of the text displayed by the date picker.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// <see cref="MaterialFontTracking.BodyLarge">MaterialFontTracking.BodyLarge</see>: 0.5
     /// </default>
-    /// <remarks>
-    /// To be added.
-    /// </remarks>
     public double CharacterSpacing
     {
         get => (double)GetValue(CharacterSpacingProperty);
@@ -256,10 +255,13 @@ public class MaterialDatePicker : MaterialInputBase
     }
     
     /// <summary>
-    /// Gets or sets an ICommand to be executed when selected date changed
+    /// Gets or sets the command to invoke when the selected date changes. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
     /// <remarks>
-    /// To be added.
+    /// The command is executed with a <see langword="null"/> parameter. It isn't executed when a new <see cref="MinimumDate">MinimumDate</see> or <see cref="MaximumDate">MaximumDate</see> moves the date into the range.
     /// </remarks>
     public ICommand DateSelectedCommand
     {
@@ -271,12 +273,19 @@ public class MaterialDatePicker : MaterialInputBase
 
     #region Events
 
+    /// <summary>
+    /// Occurs when the selected date changes.
+    /// </summary>
+    /// <remarks>
+    /// It isn't raised when a new <see cref="MinimumDate">MinimumDate</see> or <see cref="MaximumDate">MaximumDate</see> moves the date into the range.
+    /// </remarks>
     public event EventHandler<DateSelectedEventArgs> DateSelected;
     
     #endregion Events
 
     #region Methods
 
+    /// <inheritdoc />
     protected override void SetControlTemplate(MaterialInputType type)
     {
         if (_datePicker == null)
@@ -301,12 +310,14 @@ public class MaterialDatePicker : MaterialInputBase
 #endif
     }
 
+    /// <inheritdoc />
     protected override void SetControlIsEnabled()
     {
         if (_datePicker != null)
             _datePicker.IsEnabled = IsEnabled;
     }
 
+    /// <inheritdoc />
     protected override void OnControlAppearing()
     {
         if (_datePicker == null)
@@ -319,6 +330,7 @@ public class MaterialDatePicker : MaterialInputBase
         _datePicker.Unfocused += ContentFocusChanged;
     }
 
+    /// <inheritdoc />
     protected override void OnControlDisappearing()
     {
         if (_datePicker == null)
@@ -331,6 +343,7 @@ public class MaterialDatePicker : MaterialInputBase
         _datePicker.Unfocused -= ContentFocusChanged;
     }
     
+    /// <inheritdoc />
     protected override void ContentFocusChanged(object sender, FocusEventArgs e)
     {
         base.ContentFocusChanged(sender, e);
@@ -342,6 +355,18 @@ public class MaterialDatePicker : MaterialInputBase
         }
     }
     
+    // The inner picker clamps the date while MinimumDate or MaximumDate is being set: between the changing and changed
+    // callbacks of those properties, the binding has already passed the new range to it.
+    private static void OnDateRangeChanging(BindableObject bindable, object oldValue, object newValue)
+    {
+        if (bindable is MaterialDatePicker self) self._isApplyingDateRange = true;
+    }
+
+    private static void OnDateRangeChanged(BindableObject bindable, object oldValue, object newValue)
+    {
+        if (bindable is MaterialDatePicker self) self._isApplyingDateRange = false;
+    }
+
     private void OnDateChanged(DateTime? oldValue, DateTime? newValue)
     {
         if (_datePicker == null)
@@ -353,8 +378,9 @@ public class MaterialDatePicker : MaterialInputBase
         _datePicker.IsVisible = newValue is not null;
         Text =  newValue?.ToString(Format) ?? string.Empty;
         
-        //If we set maximum date, date picker control set as default date.
-        if (newValue is not null && newValue.Value == MaximumDate) return;
+        // A new MinimumDate or MaximumDate moves a date that falls outside the range into it. That isn't a date the user
+        // selected. This used to be detected by comparing with MaximumDate, which also ignored a user picking that date.
+        if (_isApplyingDateRange) return;
         if (DateSelectedCommand?.CanExecute(null) ?? false)
         {
             DateSelectedCommand?.Execute(null);
@@ -365,7 +391,7 @@ public class MaterialDatePicker : MaterialInputBase
     /// <summary>
     /// Attempts to set focus to this element.
     /// </summary>
-    /// <returns>true if the keyboard focus was set to this element; false if the call to this method did not force a focus change.</returns>
+    /// <returns><see langword="true"/> if the focus was set to this element or the picker dialog was opened; <see langword="false"/> otherwise, for example when the picker is disabled.</returns>
     public new bool Focus()
     {
         if (_datePicker != null && IsEnabled)

@@ -1,6 +1,6 @@
 # MaterialTopAppBar
 
-Top App bars display navigation, actions, and text at the top of a screen, and follow Material Design Guidelines. [See more](https://m3.material.io/components/top-app-bar/overview).
+Top app bars display navigation, actions, and text at the top of a screen, and follow Material Design Guidelines. [See more](https://m3.material.io/components/top-app-bar/overview).
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
@@ -15,13 +15,13 @@ Inherits from: MaterialTopAppBar → [Grid](https://learn.microsoft.com/en-us/do
 ```csharp
 xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
 
-< material:MaterialTopAppBar
-        Headline="Large type"
-        Description="Description text"
-        LeadingIconCommand="{Binding LeadingIconTapCommand}"
-        LeadingIcon="ic_back_b.png"
-        ScrollViewName="scrollView"
-        Type="Large" />
+<material:MaterialTopAppBar
+    Headline="Large type"
+    Description="Description text"
+    LeadingIconCommand="{Binding LeadingIconTapCommand}"
+    LeadingIcon="ic_back_b.png"
+    ScrollViewName="scrollView"
+    Type="Large" />
 ```
 
 ### C# sample
@@ -31,10 +31,10 @@ var topAppBar = new MaterialTopAppBar
 {
     Headline = "Large type",
     Description = "Description text",
-    LeadingIconCommand = LeadingIconTap,
+    LeadingIconCommand = LeadingIconTapCommand,
     LeadingIcon = "ic_back_b.png",
     ScrollViewName = "scrollView",
-    Type = MaterialTopAppBarType.Large,
+    Type = MaterialTopAppBarType.Large
 };
 ```
 
@@ -45,6 +45,7 @@ var topAppBar = new MaterialTopAppBar
 ### <a id="properties-automationid"/>**AutomationId**
 
 Gets or sets a value that allows the automation framework to find and interact with this element.
+ This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
@@ -56,7 +57,7 @@ Remarks: This value may only be set once on an element.
  - The leading icon button uses the identifier "{AutomationId}_LeadingIcon".
  - The leading icon button's busy indicator uses the identifier "{AutomationId}_LeadingIconBusyIndicator".
  - Trailing icon buttons use the identifier "{AutomationId}_TrailingIcon_{index}".
- - Trailing icon buttons' busy indicators uses the identifier "{AutomationId}_TrailingIconBusyIndicator_{index}".
+ - Trailing icon buttons' busy indicators use the identifier "{AutomationId}_TrailingIconBusyIndicator_{index}".
  
  This convention allows automated tests and accessibility tools to consistently locate all subelements of the control.
 
@@ -69,7 +70,7 @@ Gets or sets the color for the busy indicators.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Default value: Theme: Light = MaterialLightTheme.Primary - Dark = MaterialDarkTheme.Primary
+Default value: Light: MaterialLightTheme.Primary - Dark: MaterialDarkTheme.Primary
 
 <br>
 
@@ -86,7 +87,7 @@ Default value: 24.0
 
 ### <a id="properties-description"/>**Description**
 
-Gets or sets the description text displayed on the top app bar. 
+Gets or sets the description text displayed on the top app bar.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
@@ -97,12 +98,12 @@ Default value: null
 
 ### <a id="properties-descriptioncolor"/>**DescriptionColor**
 
-Gets or sets the color for the description text of the top app bar. 
+Gets or sets the color for the description text of the top app bar.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Default value: Theme: Light = MaterialLightTheme.Text - Dark = MaterialDarkTheme.Text
+Default value: Light: MaterialLightTheme.Text - Dark: MaterialDarkTheme.Text
 
 <br>
 
@@ -119,7 +120,7 @@ Default value: FontAttributes.None
 
 ### <a id="properties-descriptionfontfamily"/>**DescriptionFontFamily**
 
-Gets or sets the font family for the description text of this top app bar. 
+Gets or sets the font family for the description text of this top app bar.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
@@ -130,25 +131,36 @@ Default value: MaterialFontFamily.Default
 
 ### <a id="properties-descriptionfontsize"/>**DescriptionFontSize**
 
-Gets or sets the size of the font for the description text of this top app bar. 
+Gets or sets the size of the font for the description text of this top app bar.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
-Default value: MaterialFontSize.BodyMedium / Tablet = 17 / Phone = 14
+Default value: MaterialFontSize.BodyMedium / Tablet: 17 - Phone: 14
+
+<br>
+
+### <a id="properties-descriptionlinebreakmode"/>**DescriptionLineBreakMode**
+
+Gets or sets the line break mode for the description text of this top app bar.
+ This is a bindable property.
+
+Property type: [LineBreakMode](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.linebreakmode)<br>
+
+Default value: LineBreakMode.WordWrap
 
 <br>
 
 ### <a id="properties-descriptionmarginadjustment"/>**DescriptionMarginAdjustment**
 
-Allows you to adjust the margins of the description text. 
+Gets or sets an adjustment for the margins of the description text.
  This is a bindable property.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
 
-Default value: new Thickness(10, 8, 10, 16)
+Default value: Thickness(10, 8, 10, 16)
 
-Remarks: This property does not take into account Left and Right values of Thickness, it only applies the Top and Bottom values.
+Remarks: Only the Top and Bottom values are applied; the Left and Right values of the Thickness are ignored.
 
 <br>
 
@@ -165,12 +177,12 @@ Default value: null
 
 ### <a id="properties-headlinecolor"/>**HeadlineColor**
 
-Gets or sets the color for the headline text of the top app bar. 
+Gets or sets the color for the headline text of the top app bar.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Default value: Theme: Light = MaterialLightTheme.Text - Dark = MaterialDarkTheme.Text
+Default value: Light: MaterialLightTheme.Text - Dark: MaterialDarkTheme.Text
 
 <br>
 
@@ -187,7 +199,7 @@ Default value: FontAttributes.None
 
 ### <a id="properties-headlinefontfamily"/>**HeadlineFontFamily**
 
-Gets or sets the font family for the headline text of this top app bar. 
+Gets or sets the font family for the headline text of this top app bar.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
@@ -198,31 +210,34 @@ Default value: MaterialFontFamily.Default
 
 ### <a id="properties-headlinefontsize"/>**HeadlineFontSize**
 
-Gets or sets the size of the font for the headline text of this top app bar. 
+Gets or sets the size of the font for the headline text of this top app bar.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
-Default value: MaterialFontSize.LabelLarge / Tablet: 14 - Phone: 11
+Default value: MaterialFontSize.HeadlineLarge / Tablet: 44 - Phone: 32
+
+Remarks: The Medium and Large types set the headline size to MaterialFontSize.HeadlineSmall and MaterialFontSize.HeadlineMedium, respectively.
 
 <br>
 
 ### <a id="properties-headlinemarginadjustment"/>**HeadlineMarginAdjustment**
 
-Allows you to adjust the margins of the headline text. 
+Gets or sets an adjustment for the margins of the headline text.
  This is a bindable property.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
 
 Default value: default(Thickness)
 
-Remarks: This property does not take into account the Left and Right of the set Thickness, it only applies the Top and Bottom values.
+Remarks: Only the Top and Bottom values are applied; the Left and Right values of the Thickness are ignored.
 
 <br>
 
 ### <a id="properties-iconbuttontouchanimation"/>**IconButtonTouchAnimation**
 
-Gets or sets a custom animation to be executed when leading and trailing icon button are clicked. 
+Gets or sets a custom animation to be executed when the leading or a trailing icon button is touched.
+ When set, it overrides IconButtonTouchAnimationType.
  This is a bindable property.
 
 Property type: ITouchAnimation<br>
@@ -233,19 +248,20 @@ Default value: null
 
 ### <a id="properties-iconbuttontouchanimationtype"/>**IconButtonTouchAnimationType**
 
-Gets or sets an animation to be executed when leading and trailing icon button are clicked.
+Gets or sets the animation to be executed when the leading or a trailing icon button is touched.
+ The animation runs when the icon button is pressed and reverts when it's released.
  This is a bindable property.
 
 Property type: TouchAnimationTypes<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| None | 0 | None: no animation runs. |
-| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity over the target element. |
-| Scale | 2 | Scale: Represents an animation that simulates a "sink" or "sunken" effect by scaling the target element. |
-| Bounce | 3 | Bounce: Represents an animation that simulates a "sink" or "sunken" effect with a "bounce" effect when the user releases the target element. |
+| None | 0 | None: No animation runs. |
+| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity of the target element. |
+| Scale | 2 | Scale: Represents an animation that simulates a "sunken" effect by scaling the target element down while it is pressed. |
+| Bounce | 3 | Bounce: Represents an animation that scales the target element down when it is pressed and bounces it back when it is released. |
 
-Default value: TouchAnimationTypes.Fade
+Default value: MaterialAnimation.TouchAnimationType (TouchAnimationTypes.Fade unless configured)
 
 <br>
 
@@ -256,7 +272,7 @@ Gets or sets the padding of leading and trailing icons for the top app bar.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
 
-Default value: 12
+Default value: Thickness(12)
 
 <br>
 
@@ -278,22 +294,24 @@ Gets or sets the tint color of leading and trailing icons for the top app bar.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Default value: Theme: Light = MaterialLightTheme.OnSurfaceVariant - Dark = MaterialDarkTheme.OnSurfaceVariant
+Default value: Light: MaterialLightTheme.OnSurfaceVariant - Dark: MaterialDarkTheme.OnSurfaceVariant
 
 <br>
 
 ### <a id="properties-iscollapsed"/>**IsCollapsed**
 
-Indicates if app bar is collapsed or not. 
- This is a bindable property.
+Gets whether the top app bar is collapsed by the scroll of the linked ScrollView.
+ This is a bindable property; its default binding mode is OneWayToSource.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+
+Default value: false
 
 <br>
 
 ### <a id="properties-leadingicon"/>**LeadingIcon**
 
-Allows you to display an icon button on the left side of the top app bar. 
+Gets or sets the icon of the button displayed on the left side of the top app bar.
  This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
@@ -304,20 +322,21 @@ Default value: null
 
 ### <a id="properties-leadingiconcommand"/>**LeadingIconCommand**
 
-Gets or sets the command to invoke when the leading icon button is clicked. 
+Gets or sets the command to invoke when the leading icon button is tapped.
+ The command runs only when ICommand.CanExecute returns true.
  This is a bindable property.
 
 Property type: ICommand<br>
 
 Default value: null
 
-Remarks: This property is used to associate a command with an instance of a top app bar. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.
+Remarks: This property is used to associate a command with the leading icon button. It's most often set in the MVVM pattern to bind callbacks back into the ViewModel.
 
 <br>
 
 ### <a id="properties-leadingiconisbusy"/>**LeadingIconIsBusy**
 
-Gets or sets if the leading icon button is on busy state (executing Command). 
+Gets or sets whether the leading icon button is in a busy state (for example, while LeadingIconCommand is running).
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -328,7 +347,7 @@ Default value: false
 
 ### <a id="properties-scrollviewanimationlength"/>**ScrollViewAnimationLength**
 
-Gets or sets the duration of the collapse or expand animation bound to the ScrollView element. 
+Gets or sets the duration, in milliseconds, of the collapse or expand animation bound to the ScrollView element.
  This is a bindable property.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
@@ -350,14 +369,14 @@ Default value: null
 
 ### <a id="properties-trailingicons"/>**TrailingIcons**
 
-Allows you to display a list of icon buttons on the right side of the top app bar. 
+Gets or sets the list of TrailingIcon items displayed as icon buttons on the right side of the top app bar.
  This is a bindable property.
 
 Property type: [IList](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ilist)<br>
 
 Default value: null
 
-Remarks: This property supports a maximum of 3 icon buttons.
+Remarks: This property supports a maximum of 3 icon buttons; only the first 3 are displayed.
 
 <br>
 
@@ -370,25 +389,26 @@ Property type: MaterialTopAppBarType<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| CenterAligned | 0 | Center and aligned headline |
-| Small | 1 | Small headline below the leading icon |
-| Medium | 2 | Medium headline below the leading icon |
-| Large | 3 | Large headline below the leading icon |
+| CenterAligned | 0 | Center-aligned headline. |
+| Small | 1 | Small, start-aligned headline next to the leading icon. |
+| Medium | 2 | Medium headline below the leading icon. |
+| Large | 3 | Large headline below the leading icon. |
 
 Default value: MaterialTopAppBarType.CenterAligned
 
 Remarks:
 
-- <para>CenterAligned: Center and aligned headline.</para>
+- <para>CenterAligned: center-aligned headline.</para>
 
-- <para>Small: Small headline below the leading icon.</para>
+- <para>Small: small, start-aligned headline next to the leading icon.</para>
 
-- <para>Medium: Medium headline below the leading icon.</para>
+- <para>Medium: medium headline below the leading icon.</para>
 
-- <para>Large: Large headline below the leading icon.</para>
+- <para>Large: large headline below the leading icon.</para>
 
 <br>
 
 ## Known issues and pending features
 
-* [iOS] The scroll animation has lag by the headline size change
+* [iOS] The scroll animation lags because of the headline size change.
+ * [iOS] When using `ScrollViewName` for the collapse/expand animation and setting a `Description` that wraps to more than one line, layout issues may occur. In this scenario, it's recommended to set DescriptionLineBreakMode to LineBreakMode.TailTruncation.

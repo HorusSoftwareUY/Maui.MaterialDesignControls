@@ -39,7 +39,7 @@ var iconButton = new MaterialIconButton()
 
 ### <a id="properties-applyicontintcolor"/>**ApplyIconTintColor**
 
-Gets or sets if the icon applies the tint color.
+Gets or sets whether the icon applies the tint color.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -51,6 +51,7 @@ Default value: true
 ### <a id="properties-automationid"/>**AutomationId**
 
 Gets or sets a value that allows the automation framework to find and interact with this element.
+ This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
@@ -89,7 +90,7 @@ Gets or sets a color that describes the border stroke color of the button.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Remarks: This property has no effect if IBorderElement.BorderWidth is set to 0. On Android this property will not have an effect unless VisualElement.BackgroundColor is set to a non-default color.
+Remarks: This property has no effect if BorderWidth is set to 0.
 
 <br>
 
@@ -111,6 +112,8 @@ Gets or sets the color for the busy indicator.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
+Default value: Light: MaterialLightTheme.Primary - Dark: MaterialDarkTheme.Primary
+
 <br>
 
 ### <a id="properties-busyindicatorsize"/>**BusyIndicatorSize**
@@ -120,16 +123,23 @@ Gets or sets the size for the busy indicator.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
+Default value: 24
+
 <br>
 
 ### <a id="properties-command"/>**Command**
 
-Gets or sets the command to invoke when the button is activated.
+Gets or sets the command to invoke when the icon button is tapped.
+ The command runs only when ICommand.CanExecute returns true; it doesn't change IsEnabled.
  This is a bindable property.
 
 Property type: ICommand<br>
 
-Remarks: This property is used to associate a command with an instance of a button. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel. VisualElement.IsEnabled is controlled by the Command.CanExecute(object) if set.
+Default value: null
+
+Remarks: The command runs when the finger is lifted inside the icon button without scrolling. It doesn't run when the touch is cancelled.
+
+- <para>This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.</para>
 
 <br>
 
@@ -140,7 +150,7 @@ Gets or sets the parameter to pass to the Command property.
 
 Property type: [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object)<br>
 
-Default value: Null
+Default value: null
 
 <br>
 
@@ -151,14 +161,18 @@ Gets or sets the corner radius for the button, in device-independent units.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
+Default value: 20
+
 <br>
 
 ### <a id="properties-custombusyindicator"/>**CustomBusyIndicator**
 
-Gets or sets a custom View for busy indicator.
+Gets or sets a custom View for the busy indicator.
  This is a bindable property.
 
 Property type: [View](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.view)<br>
+
+Default value: null
 
 <br>
 
@@ -169,14 +183,9 @@ Gets or sets the desired height override of this element.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
-Default value: -1
+Default value: 40
 
-Remarks:
-
-- <para>which means the value is unset; the effective minimum height will be zero.</para>
-
-- <para>
-  <see cref="P:HorusStudio.Maui.MaterialDesignControls.MaterialIconButton.HeightRequest">HeightRequest</see> does not immediately change the Bounds of an element; setting the <see cref="P:HorusStudio.Maui.MaterialDesignControls.MaterialIconButton.HeightRequest">HeightRequest</see> will change the resulting height of the element during the next layout pass.</para>
+Remarks: HeightRequest does not immediately change the Bounds of an element; setting the HeightRequest will change the resulting height of the element during the next layout pass.
 
 <br>
 
@@ -191,12 +200,12 @@ Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.ma
 
 ### <a id="properties-imagesource"/>**ImageSource**
 
-Allows you to display a bitmap image on the Button.
+Gets or sets the icon displayed on the button.
  This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
 
-Remarks: For more options have a look at ImageButton.
+Default value: null
 
 <br>
 
@@ -210,12 +219,13 @@ Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.ma
 
 ### <a id="properties-isbusy"/>**IsBusy**
 
-Gets or sets if button is on busy state (executing Command).
+Gets or sets whether the button is in a busy state (for example, while its Command is running).
+ When busy, the button is replaced by the busy indicator.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
-Default value: False
+Default value: false
 
 <br>
 
@@ -225,6 +235,8 @@ Gets or sets the padding for the button.
  This is a bindable property.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
+
+Default value: Thickness(8)
 
 <br>
 
@@ -239,30 +251,32 @@ Property type: [Shadow](https://learn.microsoft.com/en-us/dotnet/api/microsoft.m
 
 ### <a id="properties-touchanimation"/>**TouchAnimation**
 
-Gets or sets a custom animation to be executed when button is clicked.
+Gets or sets a custom animation to be executed when the icon button is touched.
+ When set, it overrides TouchAnimationType.
  This is a bindable property.
 
 Property type: ITouchAnimation<br>
 
-Default value: Null
+Default value: null
 
 <br>
 
 ### <a id="properties-touchanimationtype"/>**TouchAnimationType**
 
-Gets or sets an animation to be executed when button is clicked.
+Gets or sets the animation to be executed when the icon button is touched.
+ The animation runs when the icon button is pressed and reverts when it's released.
  This is a bindable property.
 
 Property type: TouchAnimationTypes<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| None | 0 | None: no animation runs. |
-| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity over the target element. |
-| Scale | 2 | Scale: Represents an animation that simulates a "sink" or "sunken" effect by scaling the target element. |
-| Bounce | 3 | Bounce: Represents an animation that simulates a "sink" or "sunken" effect with a "bounce" effect when the user releases the target element. |
+| None | 0 | None: No animation runs. |
+| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity of the target element. |
+| Scale | 2 | Scale: Represents an animation that simulates a "sunken" effect by scaling the target element down while it is pressed. |
+| Bounce | 3 | Bounce: Represents an animation that scales the target element down when it is pressed and bounces it back when it is released. |
 
-Default value: TouchAnimationTypes.Fade
+Default value: MaterialAnimation.TouchAnimationType (TouchAnimationTypes.Fade unless configured)
 
 <br>
 
@@ -275,13 +289,13 @@ Property type: MaterialIconButtonType<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| Filled | 0 | Filled material icon button |
-| Tonal | 1 | Tonal material icon button |
-| Outlined | 2 | Outlined material icon button |
-| Standard | 3 | Standard material icon button |
-| Custom | 4 | Custom material icon button |
+| Filled | 0 | Filled icon button. |
+| Tonal | 1 | Filled tonal icon button. |
+| Outlined | 2 | Outlined icon button. |
+| Standard | 3 | Standard icon button. |
+| Custom | 4 | Custom icon button. |
 
-Default value: MaterialIconButtonType.Filled
+Default value: MaterialIconButtonType.Standard
 
 <br>
 
@@ -292,12 +306,9 @@ Gets or sets the desired width override of this element.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
-Default value: -1
+Default value: 40
 
-Remarks: Which means the value is unset; the effective minimum width will be zero.
-
-- <para>
-  <see cref="P:HorusStudio.Maui.MaterialDesignControls.MaterialIconButton.WidthRequest">WidthRequest</see> does not immediately change the Bounds of an element; setting the <see cref="P:HorusStudio.Maui.MaterialDesignControls.MaterialIconButton.WidthRequest">WidthRequest</see> will change the resulting width of the element during the next layout pass.</para>
+Remarks: WidthRequest does not immediately change the Bounds of an element; setting the WidthRequest will change the resulting width of the element during the next layout pass.
 
 <br>
 
@@ -305,25 +316,27 @@ Remarks: Which means the value is unset; the effective minimum width will be zer
 
 ### <a id="events-clicked"/>**Clicked**
 
-Occurs when the button is clicked/tapped.
+Occurs when the icon button is tapped: the finger is lifted inside the icon button without scrolling.
+ It's raised after Command runs, together with Released.
 
 <br>
 
 ### <a id="events-pressed"/>**Pressed**
 
-Occurs when the button is pressed.
+Occurs when the icon button is pressed.
 
 <br>
 
 ### <a id="events-released"/>**Released**
 
-Occurs when the button is released.
+Occurs when the icon button is released: the finger is lifted inside the icon button without scrolling.
+ It's raised after Command runs, together with Clicked. A cancelled touch doesn't raise it.
 
 <br>
 
 ### <a id="events-touch"/>**Touch**
 
-Occurs when the icon button is touched.
+Occurs when the icon button is touched: pressed, released, cancelled or ignored.
 
 <br>
 

@@ -25,7 +25,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// 
 /// <h3>C# sample</h3>
 /// <code>
-/// var textField = new MaterialMultilineTextField
+/// var multilineTextField = new MaterialMultilineTextField
 /// {
 ///     Placeholder = "Enter text here"
 /// };
@@ -36,7 +36,7 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 /// </example>
 /// <todoList>
 /// * [iOS] FontAttributes doesn't work
-/// * HeightRequest doesn't work, it is not respected when writing and making a text change.
+/// * HeightRequest is reset when the text changes while AutoSize is TextChanges (default). Set AutoSize to Disabled to keep a fixed height.
 /// * VerticalTextAlignment doesn't work
 /// </todoList>
 public class MaterialMultilineTextField : MaterialInputBase
@@ -56,6 +56,9 @@ public class MaterialMultilineTextField : MaterialInputBase
 
     #region Constructor
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MaterialMultilineTextField">MaterialMultilineTextField</see> class.
+    /// </summary>
     public MaterialMultilineTextField()
     {
         _editor = new CustomEditor
@@ -188,7 +191,7 @@ public class MaterialMultilineTextField : MaterialInputBase
     /// This is a bindable property.
     /// </summary>
     /// <default>
-    /// null
+    /// <see langword="null"/>
     /// </default>
     public string Text
     {
@@ -197,8 +200,11 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's keyboard. This is a bindable property.
+    /// Gets or sets the keyboard type of the input. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="Keyboard.Text">Keyboard.Text</see>
+    /// </default>
     public Keyboard Keyboard
     {
         get => (Keyboard)GetValue(KeyboardProperty);
@@ -206,8 +212,11 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's texttransform. This is a bindable property.
+    /// Gets or sets the text transform applied to the input text. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="TextTransform.Default">TextTransform.Default</see>
+    /// </default>
     public TextTransform TextTransform
     {
         get => (TextTransform)GetValue(TextTransformProperty);
@@ -215,8 +224,11 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's max length. This is a bindable property.
+    /// Gets or sets the maximum length of the input text. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="Int32.MaxValue">Int32.MaxValue</see>
+    /// </default>
     public int MaxLength
     {
         get => (int)GetValue(MaxLengthProperty);
@@ -224,8 +236,11 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's cursor position. This is a bindable property.
+    /// Gets or sets the cursor position of the input. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// 0
+    /// </default>
     public int CursorPosition
     {
         get => (int)GetValue(CursorPositionProperty);
@@ -233,8 +248,12 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets input's text changed command. This is a bindable property.
+    /// Gets or sets the command to invoke when the text changes. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see langword="null"/>
+    /// </default>
+    /// <remarks>The command is executed with a <see langword="null"/> parameter.</remarks>
     public ICommand TextChangedCommand
     {
         get => (ICommand)GetValue(TextChangedCommandProperty);
@@ -244,6 +263,9 @@ public class MaterialMultilineTextField : MaterialInputBase
     /// <summary>
     /// Gets or sets the vertical text alignment. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="TextAlignment.Start">TextAlignment.Start</see>
+    /// </default>
     public TextAlignment VerticalTextAlignment
     {
         get => (TextAlignment)GetValue(VerticalTextAlignmentProperty);
@@ -251,8 +273,8 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Determines whether or not the font of this entry should scale automatically according
-    /// to the operating system settings. Default value is true. This is a bindable property.
+    /// Gets or sets whether the font of this multiline text field scales automatically according
+    /// to the operating system settings. This is a bindable property.
     /// </summary>
     /// <default>
     /// True
@@ -267,7 +289,8 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Determines whether text prediction and automatic text correction is enabled.
+    /// Gets or sets whether text prediction and automatic text correction are enabled.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// True
@@ -279,12 +302,12 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that controls whether spell checking is enabled.
-    /// <value>true if spell checking is enabled. Otherwise false.</value>
+    /// Gets or sets whether spell checking is enabled.
+    /// This is a bindable property.
     /// </summary>
-    /// <remarks>
-    /// To be added.
-    /// </remarks>
+    /// <default>
+    /// False
+    /// </default>
     public bool IsSpellCheckEnabled
     {
         get => (bool)GetValue(IsSpellCheckEnabledProperty);
@@ -292,14 +315,12 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that indicates the number of device-independent units that
-    /// should be in between characters in the text displayed by the Entry. Applies to
-    /// Text and Placeholder.
-    /// <value>The number of device-independent units that should be in between characters in the text.</value>
+    /// Gets or sets the number of device-independent units between characters of the text displayed by the multiline text field.
+    /// This is a bindable property.
     /// </summary>
-    /// <remarks>
-    /// To be added.
-    /// </remarks>
+    /// <default>
+    /// <see cref="MaterialFontTracking.BodyLarge">MaterialFontTracking.BodyLarge</see>: 0.5
+    /// </default>
     public double CharacterSpacing
     {
         get => (double)GetValue(CharacterSpacingProperty);
@@ -307,14 +328,14 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that indicates whether user should be prevented from modifying the text.
-    /// <value>If true, user cannot modify text. Else, false.</value>
+    /// Gets or sets whether the user is prevented from modifying the text.
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// False
     /// </default>
     /// <remarks>
-    /// The IsReadonly property does not alter the visual appearance of the control,  unlike the IsEnabled property that also changes the visual appearance of the control
+    /// Unlike <see cref="MaterialInputBase.IsEnabled">IsEnabled</see>, this property does not alter the visual appearance of the control. While it is <see langword="true"/>, <c>Focus()</c> returns <see langword="false"/>.
     /// </remarks>
     public bool IsReadOnly
     {
@@ -323,13 +344,14 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a color of the caret indicator.
+    /// Gets or sets the color of the cursor (caret).
+    /// This is a bindable property.
     /// </summary>
     /// <default>
     /// Light: <see cref="MaterialLightTheme.Primary">MaterialLightTheme.Primary</see> - Dark: <see cref="MaterialDarkTheme.Primary">MaterialDarkTheme.Primary</see>
     /// </default>
     /// <remarks>
-    /// This Property only works on iOS and 'Android' 29 or later
+    /// This property only works on iOS, Mac Catalyst and Android API 29 or later.
     /// </remarks>
     public Color CursorColor
     {
@@ -338,12 +360,14 @@ public class MaterialMultilineTextField : MaterialInputBase
     }
 
     /// <summary>
-    /// Gets or sets a value that controls whether the editor will change size to accommodate
-    /// input as the user enters it.
-    /// <value>Whether the editor will change size to accommodate input as the user enters it.</value>
+    /// Gets or sets whether the multiline text field changes size to accommodate
+    /// input as the user enters it. This is a bindable property.
     /// </summary>
+    /// <default>
+    /// <see cref="EditorAutoSizeOption.TextChanges">EditorAutoSizeOption.TextChanges</see>
+    /// </default>
     /// <remarks>
-    /// Automatic resizing is turned off by default.
+    /// While it is <see cref="EditorAutoSizeOption.TextChanges">EditorAutoSizeOption.TextChanges</see>, <see cref="MaterialInputBase.HeightRequest">HeightRequest</see> is reset every time the text changes. Set it to <see cref="EditorAutoSizeOption.Disabled">EditorAutoSizeOption.Disabled</see> to keep a fixed height.
     /// </remarks>
     public EditorAutoSizeOption AutoSize
     {
@@ -355,6 +379,9 @@ public class MaterialMultilineTextField : MaterialInputBase
 
     #region Events
 
+    /// <summary>
+    /// Occurs when the text of the input changes.
+    /// </summary>
     public event EventHandler? TextChanged;
     
     #endregion Events
@@ -386,6 +413,7 @@ public class MaterialMultilineTextField : MaterialInputBase
         UpdateEditorHeight(AutoSize);
     }
 
+    /// <inheritdoc />
     protected override void SetControlTemplate(MaterialInputType type)
     {
         if (_editor == null) return;
@@ -420,12 +448,14 @@ public class MaterialMultilineTextField : MaterialInputBase
         }
     }
 
+    /// <inheritdoc />
     protected override void SetControlIsEnabled()
     {
         if (_editor != null)
             _editor.IsEnabled = IsEnabled;
     }
 
+    /// <inheritdoc />
     protected override void OnControlAppearing()
     {
         if (_editor == null)
@@ -439,6 +469,7 @@ public class MaterialMultilineTextField : MaterialInputBase
         _editor.TextChanged += TxtEditor_TextChanged;
     }
 
+    /// <inheritdoc />
     protected override void OnControlDisappearing()
     {
         if (_editor == null)
@@ -464,7 +495,7 @@ public class MaterialMultilineTextField : MaterialInputBase
     /// <summary>
     /// Attempts to set focus to this element.
     /// </summary>
-    /// <returns>true if the keyboard focus was set to this element; false if the call to this method did not force a focus change.</returns>
+    /// <returns><see langword="true"/> if the keyboard focus was set to this element; <see langword="false"/> otherwise, for example when <see cref="IsReadOnly">IsReadOnly</see> is <see langword="true"/>.</returns>
     public new bool Focus()
     {
         if (_editor != null && !IsReadOnly)

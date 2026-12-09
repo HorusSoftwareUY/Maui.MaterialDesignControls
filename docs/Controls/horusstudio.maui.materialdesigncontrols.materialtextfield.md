@@ -34,7 +34,7 @@ var textField = new MaterialTextField
 
 ### <a id="properties-alwaysshowlabel"/>**AlwaysShowLabel**
 
-Gets or sets if the label is always displayed.
+Gets or sets whether the label is always displayed.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -46,8 +46,11 @@ Default value: False
 ### <a id="properties-automationid"/>**AutomationId**
 
 Gets or sets a value that allows the automation framework to find and interact with this element.
+ This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
+
+Default value: null
 
 Remarks: This value may only be set once on an element.
  
@@ -69,7 +72,7 @@ Gets or sets a Brush that describes the background of the input. This is a binda
 
 Property type: [Brush](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.brush)<br>
 
-Default value: Brush
+Default value: null
 
 <br>
 
@@ -79,7 +82,7 @@ Gets or sets a color that describes the background color of the input. This is a
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
-Default value: Light: MaterialLightTheme.SurfaceContainerHighest - Dark: MaterialDarkTheme.SurfaceContainerHighest
+Default value: null. When not set, the color depends on Type. Filled: Light: MaterialLightTheme.SurfaceContainerHighest - Dark: MaterialDarkTheme.SurfaceContainerHighest. Outlined: Light: MaterialLightTheme.Surface - Dark: MaterialDarkTheme.Surface
 
 <br>
 
@@ -91,7 +94,7 @@ Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.ma
 
 Default value: Light: MaterialLightTheme.OnSurfaceVariant - Dark: MaterialDarkTheme.OnSurfaceVariant
 
-Remarks: This property has no effect if IBorderElement.BorderWidth is set to 0. On Android this property will not have an effect unless VisualElement.BackgroundColor is set to a non-default color.
+Remarks: This property has no effect if BorderWidth is set to 0.
 
 <br>
 
@@ -103,33 +106,29 @@ Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.doub
 
 Default value: 1
 
-Remarks: Set this value to a non-zero value in order to have a visible border.
+Remarks: Set this value to a non-zero value in order to have a visible border. While it keeps its default value, the border width follows the Material Design specification for the current state (2 when focused).
 
 <br>
 
 ### <a id="properties-characterspacing"/>**CharacterSpacing**
 
-Gets or sets a value that indicates the number of device-independent units that
- should be in between characters in the text displayed by the Entry. Applies to
- Text and Placeholder.
- The number of device-independent units that should be in between characters in the text.
+Gets or sets the number of device-independent units between characters of the text displayed by the text field.
+ This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
 Default value: MaterialFontTracking.BodyLarge: 0.5
 
-Remarks: To be added.
-
 <br>
 
 ### <a id="properties-clearbuttonvisibility"/>**ClearButtonVisibility**
 
-Determines the behavior of the clear text button on this entry. This is a bindable
+Gets or sets the behavior of the clear text button on this text field. This is a bindable
  property.
 
 Property type: [ClearButtonVisibility](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.clearbuttonvisibility)<br>
 
-Default value: null
+Default value: ClearButtonVisibility.Never
 
 <br>
 
@@ -139,25 +138,28 @@ Gets or sets the corner radius for the input, in device-independent units. This 
 
 Property type: [CornerRadius](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.cornerradius)<br>
 
-Default value: CornerRadius(0)
+Default value: Filled: CornerRadius(4,4,0,0) - Outlined: CornerRadius(4)
+
+Remarks: When Type is MaterialInputType.Filled, only the top corners of the value are used: the bottom corners are always 0.
 
 <br>
 
 ### <a id="properties-cursorcolor"/>**CursorColor**
 
-Gets or sets a color of the caret indicator.
+Gets or sets the color of the cursor (caret).
+ This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
 Default value: Light: MaterialLightTheme.Primary - Dark: MaterialDarkTheme.Primary
 
-Remarks: This Property only works on iOS and 'Android' 29 or later
+Remarks: This property only works on iOS, Mac Catalyst and Android API 29 or later.
 
 <br>
 
 ### <a id="properties-cursorposition"/>**CursorPosition**
 
-Gets or sets input's cursor position. This is a bindable property.
+Gets or sets the cursor position of the input. This is a bindable property.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
@@ -172,6 +174,8 @@ Gets or sets a custom animation to be executed when the control has an error.
 
 Property type: IErrorAnimation<br>
 
+Default value: null
+
 Remarks: When this property is set, the ErrorAnimationType property is ignored.
 
 <br>
@@ -185,12 +189,12 @@ Property type: ErrorAnimationTypes<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| None | 0 | None: no animation runs. |
-| Shake | 1 | Shake: Represents an animation that simulates a "shake" effect by moving the target element back and forth along the X-axis. |
-| Heart | 2 | Breath: represents an animation that performs a "heartbeat" effect by scaling the target element in a pulsating manner. |
-| Jump | 3 | Jump: represents an animation that creates a "jump" effect by translating the target element along the Y-axis. |
+| None | 0 | None: No animation runs. |
+| Shake | 1 | Shake: Represents an animation that simulates a "shake" effect by moving the target element back and forth along the X-axis. It runs for 1500 ms. |
+| Heart | 2 | Heart: Represents an animation that performs a "heartbeat" effect by scaling the target element in a pulsating manner. It runs for 1200 ms. |
+| Jump | 3 | Jump: Represents an animation that creates a "jump" effect by translating the target element along the Y-axis. It runs for 1200 ms. |
 
-Default value: ErrorAnimationTypes.Shake
+Default value: MaterialAnimation.ErrorAnimationType: ErrorAnimationTypes.None
 
 Remarks: This property will only be considered if the ErrorAnimation property is null.
 
@@ -198,11 +202,11 @@ Remarks: This property will only be considered if the ErrorAnimation property is
 
 ### <a id="properties-erroricon"/>**ErrorIcon**
 
-Allows you to display a trailing icon when input has error. This is a bindable property.
+Gets or sets the trailing icon displayed when the input has an error. This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
 
-Default value: null
+Default value: MaterialIcon.Error
 
 Remarks: For more options see MaterialIconButton.
 
@@ -210,11 +214,13 @@ Remarks: For more options see MaterialIconButton.
 
 ### <a id="properties-focusedcommand"/>**FocusedCommand**
 
-Gets or sets a Command to be invoked when input is Focused. This is a bindable property.
+Gets or sets the command to invoke when the input gains focus. This is a bindable property.
 
 Property type: ICommand<br>
 
 Default value: null
+
+Remarks: The command is executed with a null parameter.
 
 <br>
 
@@ -225,12 +231,14 @@ Gets or sets a value that indicates whether the font for the text of this input 
 
 Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.fontattributes)<br>
 
+Default value: FontAttributes.None
+
 <br>
 
 ### <a id="properties-fontautoscalingenabled"/>**FontAutoScalingEnabled**
 
-Determines whether or not the font of this entry should scale automatically according
- to the operating system settings. Default value is true. This is a bindable property.
+Gets or sets whether the font of this text field scales automatically according
+ to the operating system settings. This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -242,7 +250,7 @@ Remarks: Typically this should always be enabled for accessibility reasons.
 
 ### <a id="properties-fontfamily"/>**FontFamily**
 
-Gets or sets font family for input.
+Gets or sets the font family for the text of the input.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
@@ -253,7 +261,7 @@ Default value: MaterialFontFamily.Default
 
 ### <a id="properties-fontsize"/>**FontSize**
 
-Gets or sets font size for input.
+Gets or sets the font size for the text of the input.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
@@ -264,7 +272,7 @@ Default value: MaterialFontSize.BodyLarge: Tablet = 19 / Phone = 16
 
 ### <a id="properties-haserror"/>**HasError**
 
-Gets or sets if the input has an error. This is a bindable property.
+Gets or sets whether the input has an error. This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -274,9 +282,11 @@ Default value: False
 
 ### <a id="properties-heightrequest"/>**HeightRequest**
 
-Gets or sets the height request
+Gets or sets the desired height of the input. This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
+
+Default value: 48
 
 <br>
 
@@ -297,7 +307,7 @@ Gets or sets the command to invoke when the input is tapped.
 
 Property type: ICommand<br>
 
-Default value: null
+Default value: A command that focuses the input.
 
 Remarks: This property is used internally, and it's recommended to avoid setting it directly.
 
@@ -323,7 +333,7 @@ Remarks: This property can affect the internal behavior of this control. Use onl
 
 ### <a id="properties-isenabled"/>**IsEnabled**
 
-Gets or sets if the input is enabled or disabled. This is a bindable property.
+Gets or sets whether the input is enabled. This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -333,17 +343,19 @@ Default value: True
 
 ### <a id="properties-isfocused"/>**IsFocused**
 
-Gets state focused entry
+Gets or sets whether the input has focus. This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 Default value: False
 
+Remarks: This value is updated by the control when the inner input gains or loses focus.
+
 <br>
 
 ### <a id="properties-ispassword"/>**IsPassword**
 
-Gets or sets if the input is password.
+Gets or sets whether the input hides the entered text (password input).
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
@@ -354,33 +366,32 @@ Default value: False
 
 ### <a id="properties-isreadonly"/>**IsReadOnly**
 
-Gets or sets a value that indicates whether user should be prevented from modifying the text.
- If true, user cannot modify text. Else, false.
+Gets or sets whether the user is prevented from modifying the text.
+ This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
 Default value: False
 
-Remarks: The IsReadonly property does not alter the visual appearance of the control, unlike the IsEnabled property that also changes the visual appearance of the control
+Remarks: Unlike IsEnabled, this property does not alter the visual appearance of the control. While it is true, `Focus()` returns false.
 
 <br>
 
 ### <a id="properties-isspellcheckenabled"/>**IsSpellCheckEnabled**
 
-Gets or sets a value that controls whether spell checking is enabled.
- true if spell checking is enabled. Otherwise false.
+Gets or sets whether spell checking is enabled.
+ This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
-Default value: null
-
-Remarks: To be added.
+Default value: False
 
 <br>
 
 ### <a id="properties-istextpredictionenabled"/>**IsTextPredictionEnabled**
 
-Determines whether text prediction and automatic text correction is enabled.
+Gets or sets whether text prediction and automatic text correction are enabled.
+ This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -390,7 +401,7 @@ Default value: True
 
 ### <a id="properties-keyboard"/>**Keyboard**
 
-Gets or sets input's keyboard.
+Gets or sets the keyboard type of the input.
  This is a bindable property.
 
 Property type: [Keyboard](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.keyboard)<br>
@@ -412,7 +423,7 @@ Default value: null
 
 ### <a id="properties-labelcolor"/>**LabelColor**
 
-Gets or sets text color for label.
+Gets or sets the text color for the label.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -423,7 +434,7 @@ Default value: Light: MaterialLightTheme.OnSurfaceVariant - Dark: MaterialDarkTh
 
 ### <a id="properties-labelfontfamily"/>**LabelFontFamily**
 
-Gets or sets font family for label.
+Gets or sets the font family for the label.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
@@ -434,7 +445,7 @@ Default value: MaterialFontFamily.Default
 
 ### <a id="properties-labellinebreakmode"/>**LabelLineBreakMode**
 
-Gets or sets line break mode for label. This is a bindable property.
+Gets or sets the line break mode for the label. This is a bindable property.
 
 Property type: [LineBreakMode](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.linebreakmode)<br>
 
@@ -444,29 +455,33 @@ Default value: LineBreakMode.NoWrap
 
 ### <a id="properties-labelmargin"/>**LabelMargin**
 
-Gets or sets margin for label.
+Gets or sets the margin for the label.
  This is a bindable property.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
 
-Default value: Thickness(0)
+Default value: Filled: Thickness(0). Outlined: Thickness(12,0,0,0)
+
+Remarks: While it isn't set, the value follows Type. Once you set it, your value is kept when the type, focus or error state changes.
 
 <br>
 
 ### <a id="properties-labelpadding"/>**LabelPadding**
 
-Gets or sets padding for label.
+Gets or sets the padding for the label.
  This is a bindable property.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
 
 Default value: Filled: Thickness(0). Outlined: Thickness(4,1)
 
+Remarks: While it isn't set, the value follows Type. Once you set it, your value is kept when the type, focus or error state changes.
+
 <br>
 
 ### <a id="properties-labelsize"/>**LabelSize**
 
-Gets or sets font size for label.
+Gets or sets the font size for the label.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
@@ -477,7 +492,7 @@ Default value: MaterialFontSize.BodySmall: Tablet = 15 / Phone = 12
 
 ### <a id="properties-leadingicon"/>**LeadingIcon**
 
-Allows you to display a leading icon (bitmap image) on the input. This is a bindable property.
+Gets or sets a leading icon (bitmap image) displayed on the input. This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
 
@@ -489,17 +504,17 @@ Remarks: For more options see MaterialIconButton.
 
 ### <a id="properties-leadingiconcommand"/>**LeadingIconCommand**
 
-Gets or sets a Leading icon command. This is a bindable property.
+Gets or sets the command to invoke when the leading icon is tapped. This is a bindable property.
 
 Property type: ICommand<br>
 
-Default value: null
+Default value: A command that focuses the input.
 
 <br>
 
 ### <a id="properties-leadingiconcommandparameter"/>**LeadingIconCommandParameter**
 
-Gets or sets a Leading icon command parameter. This is a bindable property.
+Gets or sets the parameter to pass to LeadingIconCommand. This is a bindable property.
 
 Property type: [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object)<br>
 
@@ -509,7 +524,7 @@ Default value: null
 
 ### <a id="properties-leadingicontintcolor"/>**LeadingIconTintColor**
 
-Gets or sets the color for the leading button icon of the input.
+Gets or sets the color for the leading icon of the input.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -520,7 +535,7 @@ Default value: Light: MaterialLightTheme.OnSurfaceVariant - Dark: MaterialDarkTh
 
 ### <a id="properties-maxlength"/>**MaxLength**
 
-Gets or sets input's max length. This is a bindable property.
+Gets or sets the maximum length of the input text. This is a bindable property.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
@@ -537,11 +552,13 @@ Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.stri
 
 Default value: null
 
+Remarks: If Label is empty, setting the placeholder also sets the label to the same text.
+
 <br>
 
 ### <a id="properties-placeholdercolor"/>**PlaceholderColor**
 
-Gets or sets text color for placeholder.
+Gets or sets the text color for the placeholder.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -552,7 +569,7 @@ Default value: Light: MaterialLightTheme.OnSurfaceVariant - Dark: MaterialDarkTh
 
 ### <a id="properties-placeholderfontfamily"/>**PlaceholderFontFamily**
 
-Gets or sets font family for placeholder.
+Gets or sets the font family for the placeholder.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
@@ -563,7 +580,7 @@ Default value: MaterialFontFamily.Default
 
 ### <a id="properties-placeholderlinebreakmode"/>**PlaceholderLineBreakMode**
 
-Gets or sets line break mode for placeholder.
+Gets or sets the line break mode for the placeholder.
  This is a bindable property.
 
 Property type: [LineBreakMode](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.linebreakmode)<br>
@@ -574,7 +591,7 @@ Default value: LineBreakMode.NoWrap
 
 ### <a id="properties-placeholdersize"/>**PlaceholderSize**
 
-Gets or sets font size for placeholder.
+Gets or sets the font size for the placeholder.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
@@ -597,8 +614,8 @@ Default value: null
 
 ### <a id="properties-returncommandparameter"/>**ReturnCommandParameter**
 
-Gets or sets the parameter object for the Microsoft.Maui.Controls.Entry.ReturnCommand
- that can be used to provide extra information. This is a bindable property.
+Gets or sets the parameter to pass to ReturnCommand.
+ This is a bindable property.
 
 Property type: [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object)<br>
 
@@ -608,7 +625,7 @@ Default value: null
 
 ### <a id="properties-returntype"/>**ReturnType**
 
-Determines what the return key on the on-screen keyboard should look like.
+Gets or sets what the return key on the on-screen keyboard should look like.
  This is a bindable property.
 
 Property type: [ReturnType](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.returntype)<br>
@@ -619,7 +636,7 @@ Default value: ReturnType.Default
 
 ### <a id="properties-supportingcolor"/>**SupportingColor**
 
-Gets or sets text color for supporting text. This is a bindable property.
+Gets or sets the text color for the supporting text. This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
@@ -629,7 +646,7 @@ Default value: Light: MaterialLightTheme.OnSurfaceVariant - Dark: MaterialDarkTh
 
 ### <a id="properties-supportingfontfamily"/>**SupportingFontFamily**
 
-Gets or sets font family for supporting text. This is a bindable property.
+Gets or sets the font family for the supporting text. This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
@@ -639,7 +656,7 @@ Default value: MaterialFontFamily.Default
 
 ### <a id="properties-supportinglinebreakmode"/>**SupportingLineBreakMode**
 
-Gets or sets line break mode for supporting text. This is a bindable property.
+Gets or sets the line break mode for the supporting text. This is a bindable property.
 
 Property type: [LineBreakMode](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.linebreakmode)<br>
 
@@ -649,7 +666,7 @@ Default value: LineBreakMode.NoWrap
 
 ### <a id="properties-supportingmargin"/>**SupportingMargin**
 
-Gets or sets margin for supporting text. This is a bindable property.
+Gets or sets the margin for the supporting text. This is a bindable property.
 
 Property type: [Thickness](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.thickness)<br>
 
@@ -659,7 +676,7 @@ Default value: Thickness(16, 4)
 
 ### <a id="properties-supportingsize"/>**SupportingSize**
 
-Gets or sets font size for supporting text. This is a bindable property.
+Gets or sets the font size for the supporting text. This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
@@ -691,18 +708,19 @@ Default value: null
 
 ### <a id="properties-textchangedcommand"/>**TextChangedCommand**
 
-Gets or sets input's text changed command. This is a bindable property.
+Gets or sets the command to invoke when the text changes. This is a bindable property.
 
 Property type: ICommand<br>
 
 Default value: null
+
+Remarks: The command is executed with a null parameter.
 
 <br>
 
 ### <a id="properties-textcolor"/>**TextColor**
 
 Gets or sets the color for the text of the input.
- This is a bindable property.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -713,7 +731,7 @@ Default value: Light: MaterialLightTheme.OnSurface - Dark: MaterialDarkTheme.OnS
 
 ### <a id="properties-texttransform"/>**TextTransform**
 
-Gets or sets input's text transform.
+Gets or sets the text transform applied to the input text.
  This is a bindable property.
 
 Property type: [TextTransform](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.texttransform)<br>
@@ -724,11 +742,11 @@ Default value: TextTransform.Default
 
 ### <a id="properties-trailingicon"/>**TrailingIcon**
 
-Allows you to display a trailing icon (bitmap image) on the input. This is a bindable property.
+Gets or sets a trailing icon (bitmap image) displayed on the input. This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
 
-Default value: null
+Default value: null. MaterialPicker, MaterialDatePicker and MaterialTimePicker default to MaterialIcon.Picker, MaterialIcon.DatePicker and MaterialIcon.TimePicker respectively.
 
 Remarks: For more options see MaterialIconButton.
 
@@ -736,17 +754,17 @@ Remarks: For more options see MaterialIconButton.
 
 ### <a id="properties-trailingiconcommand"/>**TrailingIconCommand**
 
-Gets or sets a Trailing Icon command. This is a bindable property.
+Gets or sets the command to invoke when the trailing icon is tapped. This is a bindable property.
 
 Property type: ICommand<br>
 
-Default value: null
+Default value: A command that focuses the input.
 
 <br>
 
 ### <a id="properties-trailingiconcommandparameter"/>**TrailingIconCommandParameter**
 
-Gets or sets a Trailing Icon command parameter. This is a bindable property.
+Gets or sets the parameter to pass to TrailingIconCommand. This is a bindable property.
 
 Property type: [Object](https://learn.microsoft.com/en-us/dotnet/api/system.object)<br>
 
@@ -756,7 +774,7 @@ Default value: null
 
 ### <a id="properties-trailingicontintcolor"/>**TrailingIconTintColor**
 
-Gets or sets the color for the trailing button icon of the input.
+Gets or sets the color for the trailing icon of the input.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -774,8 +792,8 @@ Property type: MaterialInputType<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| Filled | 0 | Filled input type |
-| Outlined | 1 | Outlined input type |
+| Filled | 0 | Filled input type. |
+| Outlined | 1 | Outlined input type. |
 
 Default value: MaterialInputType.Filled
 
@@ -783,11 +801,13 @@ Default value: MaterialInputType.Filled
 
 ### <a id="properties-unfocusedcommand"/>**UnfocusedCommand**
 
-Gets or sets a Command to be invoked when input is Unfocused. This is a bindable property.
+Gets or sets the command to invoke when the input loses focus. This is a bindable property.
 
 Property type: ICommand<br>
 
 Default value: null
+
+Remarks: The command is executed with a null parameter.
 
 <br>
 
@@ -797,7 +817,27 @@ Gets or sets the vertical text alignment. This is a bindable property.
 
 Property type: [TextAlignment](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.textalignment)<br>
 
-Default value: null
+Default value: TextAlignment.Start
+
+<br>
+
+## Events
+
+### <a id="events-focused"/>**Focused**
+
+Occurs when the input gains focus.
+
+<br>
+
+### <a id="events-textchanged"/>**TextChanged**
+
+Occurs when the text of the input changes.
+
+<br>
+
+### <a id="events-unfocused"/>**Unfocused**
+
+Occurs when the input loses focus.
 
 <br>
 

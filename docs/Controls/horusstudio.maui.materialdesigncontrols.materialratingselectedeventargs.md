@@ -1,6 +1,6 @@
 # MaterialRatingSelectedEventArgs
 
-Event argument raised when when the value changed on the MaterialRating control.
+Provides data for the MaterialRating.ValueChanged event.
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
@@ -12,7 +12,7 @@ Inherits from: MaterialRatingSelectedEventArgs → [EventArgs](https://learn.mic
 
 ### <a id="properties-newvalue"/>**NewValue**
 
-Gets the new value selected.
+Gets the new value of the rating.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 

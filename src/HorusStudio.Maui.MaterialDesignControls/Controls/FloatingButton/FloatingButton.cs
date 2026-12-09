@@ -52,6 +52,29 @@ class FloatingButtonImplementation : IDisposable
         return this;
     }
     
+    /// <summary>
+    /// Applies the touch animation state (opacity and scale) to the native floating view.
+    /// </summary>
+    public void ApplyTouchFeedback(double opacity, double scale)
+    {
+        if (_isDisposed) return;
+#if ANDROID || IOS || MACCATALYST
+        // Touch animations run on the UI thread, but Opacity/Scale can also be set from a background thread
+        // (a binding updated by a view model): native views must only be touched on the UI thread.
+        if (Microsoft.Maui.ApplicationModel.MainThread.IsMainThread)
+        {
+            _layout?.ApplyTouchFeedback(opacity, scale);
+        }
+        else
+        {
+            Microsoft.Maui.ApplicationModel.MainThread.BeginInvokeOnMainThread(() =>
+            {
+                if (!_isDisposed) _layout?.ApplyTouchFeedback(opacity, scale);
+            });
+        }
+#endif
+    }
+
     public void Dismiss()
     {
         try

@@ -1,3 +1,5 @@
+using CoreGraphics;
+using HorusStudio.Maui.MaterialDesignControls.Behaviors;
 using Microsoft.Maui.Platform;
 using UIKit;
 
@@ -8,6 +10,7 @@ class FloatingButton : UIView
     #region Attributes & Properties
     
     private readonly MaterialFloatingButton _fab;
+    private bool _isShown;
     public static bool DefaultUseAnimation { get; set; } = true;
     public static TimeSpan DefaultAnimationDuration { get; set; } = TimeSpan.FromMilliseconds(250);
     
@@ -24,17 +27,19 @@ class FloatingButton : UIView
         try
         {
             Utils.Logger.Debug("Showing FAB");
+            _isShown = true;
+            Transform = CGAffineTransform.MakeScale((nfloat)_fab.Scale, (nfloat)_fab.Scale);
             if (DefaultUseAnimation)
             {
                 Alpha = 0f;
                 Animate(DefaultAnimationDuration.TotalSeconds, () =>
                 {
-                    Alpha = 1f;
+                    Alpha = (nfloat)_fab.Opacity;
                 });    
             }
             else
             {
-                Alpha = 1f;
+                Alpha = (nfloat)_fab.Opacity;
             }
             Utils.Logger.Debug("FAB showed");
         }
@@ -50,6 +55,9 @@ class FloatingButton : UIView
         try
         {
             Utils.Logger.Debug("Dismissing FAB");
+            // From now on touch animations still running (e.g. the release of the tap that navigated away)
+            // must not bring the view back.
+            _isShown = false;
             //TODO: Check when we should remove view from superview
             //RemoveFromSuperview();
             
@@ -73,6 +81,28 @@ class FloatingButton : UIView
         }
     }
     
+    public void ApplyTouchFeedback(double opacity, double scale)
+    {
+        if (!_isShown) return;
+
+        Alpha = (nfloat)opacity;
+        Transform = CGAffineTransform.MakeScale((nfloat)scale, (nfloat)scale);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            // The view lives in the window, not in the page: disposing the managed peer doesn't remove it.
+            // MaterialFloatingButton recreates this view on every property change, so without this each
+            // change left an invisible view (and the page it references) in the window.
+            GestureRecognizers?.ToList().ForEach(RemoveGestureRecognizer);
+            RemoveFromSuperview();
+        }
+
+        base.Dispose(disposing);
+    }
+
     private void Build(MaterialFloatingButton fab)
     {
         Utils.Logger.Debug("Creating FAB");
@@ -88,15 +118,19 @@ class FloatingButton : UIView
             this.SetRoundedBackground(fab.BackgroundColor, fab.CornerRadius);
             this.SetMargin(window, fab.Margin, fab.Position);
 
-            var tapGesture = new UITapGestureRecognizer(() =>
+            // The tap runs the command: it is what VoiceOver activates too. The touch recognizer only observes the
+            // touches to run the touch animation and raise the Touch event, as the other touchable controls do.
+            var tapGesture = new UITapGestureRecognizer(fab.OnClicked)
             {
-                if (fab.IsEnabled && (fab.Command?.CanExecute(fab.CommandParameter) ?? false))
-                {
-                    fab.Command?.Execute(fab.CommandParameter);
-                }
-            });
+                ShouldRecognizeSimultaneously = (_, _) => true
+            };
+            var touchGesture = new TouchGestureRecognizer(fab)
+            {
+                ShouldRecognizeSimultaneously = (_, _) => true
+            };
             this.UserInteractionEnabled = true;
             this.AddGestureRecognizer(tapGesture);
+            this.AddGestureRecognizer(touchGesture);
 
             var content = CreateLayout(fab);
             AddSubview(content);
@@ -150,9 +184,14 @@ class FloatingButton : UIView
     {
         if (string.IsNullOrEmpty(iconSource)) return null;
         
-        var icon = new UIImage(iconSource)
+        var icon = UIKit.ImageExtensions.FromSource(iconSource)?
             .ScaleTo(iconSize)
             .ImageWithRenderingMode(UIImageRenderingMode.AlwaysTemplate);
+        if (icon is null)
+        {
+            Utils.Logger.Debug($"Icon '{iconSource}' not found");
+            return null;
+        }
         
         var image = new UIImageView
         {

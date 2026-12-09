@@ -17,13 +17,13 @@ xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=H
 
 <material:MaterialRating
         Label="How do you rate....?"
-        Value="1"
+        Value="1"/>
 ```
 
 ### C# sample
 
 ```csharp
-var MaterialRating = new MaterialRating()
+var rating = new MaterialRating()
 {
     Label = "How do you rate....?",
     Value = 1
@@ -37,6 +37,7 @@ var MaterialRating = new MaterialRating()
 ### <a id="properties-automationid"/>**AutomationId**
 
 Gets or sets a value that allows the automation framework to find and interact with this element.
+ This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
 
@@ -57,6 +58,8 @@ Gets or sets the spacing between characters of the label.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
+Default value: MaterialFontTracking.BodyLarge
+
 <br>
 
 ### <a id="properties-fontattributes"/>**FontAttributes**
@@ -66,12 +69,14 @@ Gets or sets the text style of the label.
 
 Property type: [FontAttributes](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.fontattributes)<br>
 
+Default value: FontAttributes.None
+
 <br>
 
 ### <a id="properties-fontautoscalingenabled"/>**FontAutoScalingEnabled**
 
-Defines whether an app's UI reflects text scaling preferences set in the operating system.
- The default value of this property is true
+Gets or sets whether the label reflects the text scaling preferences set in the operating system.
+ This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
 
@@ -92,26 +97,29 @@ Default value: MaterialFontFamily.Default
 
 ### <a id="properties-fontsize"/>**FontSize**
 
-Defines the font size of the label. This is a bindable property.
+Gets or sets the font size of the label.
+ This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
-Default value: MaterialFontSize.BodyLarge - Tablet = 19 / Phone = 16
+Default value: MaterialFontSize.BodyLarge / Tablet: 19 - Phone: 16
 
 <br>
 
 ### <a id="properties-isenabled"/>**IsEnabled**
 
-Gets or sets if rating control is enabled.
+Gets or sets whether the rating control is enabled.
  This is a bindable property.
 
 Property type: [Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean)<br>
+
+Default value: true
 
 <br>
 
 ### <a id="properties-itemsperrow"/>**ItemsPerRow**
 
-Defines the quantity of items per row on the rating.
+Gets or sets the number of items per row in the rating.
  This is a bindable property.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
@@ -122,18 +130,20 @@ Default value: 5
 
 ### <a id="properties-itemssize"/>**ItemsSize**
 
-Defines the quantity of items on the rating.
+Gets or sets the number of items in the rating.
  This is a bindable property.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
 Default value: 5
 
+Remarks: It is ignored when both SelectedIconsSource and UnselectedIconsSource are set.
+
 <br>
 
 ### <a id="properties-label"/>**Label**
 
-Gets or sets label text.
+Gets or sets the label text.
  This is a bindable property.
 
 Property type: [String](https://learn.microsoft.com/en-us/dotnet/api/system.string)<br>
@@ -144,7 +154,7 @@ Default value: null
 
 ### <a id="properties-labelcolor"/>**LabelColor**
 
-Gets or sets the color for label.
+Gets or sets the color for the label.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
@@ -155,56 +165,72 @@ Default value: Light: MaterialLightTheme.Text - Dark: MaterialDarkTheme.Text
 
 ### <a id="properties-labeltransform"/>**LabelTransform**
 
-Defines the casing of the label.
+Gets or sets the casing of the label.
  This is a bindable property.
 
 Property type: [TextTransform](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.texttransform)<br>
+
+Default value: TextTransform.Default
 
 <br>
 
 ### <a id="properties-selectediconsource"/>**SelectedIconSource**
 
-Allows you to display a bitmap image on the rating when is selected.
+Gets or sets the image displayed on every rating item when it is selected.
  This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
 
-Remarks: For more options have a look at ImageButton.
+Default value: null
+
+Remarks: When no icon is set, the rating draws star icons.
 
 <br>
 
 ### <a id="properties-selectediconssource"/>**SelectedIconsSource**
 
-Allows you to display a bitmap image diferent on each rating when is selected.
+Gets or sets a different image for each rating item when it is selected.
  This is a bindable property.
 
 Property type: [IEnumerable&lt;ImageSource&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1)<br>
 
-Remarks: For more options have a look at ImageButton.
+Default value: null
+
+Remarks: It is used only when SelectedIconSource is not set.
+ When both SelectedIconsSource and UnselectedIconsSource are set,
+ the number of items is the smaller of their counts and ItemsSize is ignored.
 
 <br>
 
 ### <a id="properties-strokecolor"/>**StrokeColor**
 
-Gets or sets stroke color.
+Gets or sets the stroke color of the default star icons.
  This is a bindable property.
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
+
+Default value: Theme: Light: MaterialLightTheme.Primary - Dark: MaterialDarkTheme.Primary
+
+Remarks: It is also used to fill the selected stars. It has no effect when custom icons are set.
 
 <br>
 
 ### <a id="properties-strokethickness"/>**StrokeThickness**
 
-Gets or sets the stroke thickness.
+Gets or sets the stroke thickness of the default star icons.
  This is a bindable property.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
+
+Default value: 2
+
+Remarks: It has no effect when custom icons are set.
 
 <br>
 
 ### <a id="properties-touchanimation"/>**TouchAnimation**
 
-Gets or sets a custom animation to be executed when a icon is clicked.
+Gets or sets a custom animation to be executed when a rating item is touched.
  This is a bindable property.
 
 Property type: ITouchAnimation<br>
@@ -215,17 +241,17 @@ Default value: null
 
 ### <a id="properties-touchanimationtype"/>**TouchAnimationType**
 
-Gets or sets an animation to be executed when an icon is clicked
+Gets or sets an animation to be executed when a rating item is touched.
  This is a bindable property.
 
 Property type: TouchAnimationTypes<br>
 
 | Name | Value | Description |
 | --- | --: | --- |
-| None | 0 | None: no animation runs. |
-| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity over the target element. |
-| Scale | 2 | Scale: Represents an animation that simulates a "sink" or "sunken" effect by scaling the target element. |
-| Bounce | 3 | Bounce: Represents an animation that simulates a "sink" or "sunken" effect with a "bounce" effect when the user releases the target element. |
+| None | 0 | None: No animation runs. |
+| Fade | 1 | Fade: Represents an animation that simulates a "fade" effect by changing the opacity of the target element. |
+| Scale | 2 | Scale: Represents an animation that simulates a "sunken" effect by scaling the target element down while it is pressed. |
+| Bounce | 3 | Bounce: Represents an animation that scales the target element down when it is pressed and bounces it back when it is released. |
 
 Default value: TouchAnimationTypes.Fade
 
@@ -233,34 +259,42 @@ Default value: TouchAnimationTypes.Fade
 
 ### <a id="properties-unselectediconsource"/>**UnselectedIconSource**
 
-Allows you to display a bitmap image on the rating when is unselected.
+Gets or sets the image displayed on every rating item when it is not selected.
  This is a bindable property.
 
 Property type: [ImageSource](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.imagesource)<br>
 
-Remarks: For more options have a look at ImageButton.
+Default value: null
+
+Remarks: When no icon is set, the rating draws star icons.
 
 <br>
 
 ### <a id="properties-unselectediconssource"/>**UnselectedIconsSource**
 
-Allows you to display a bitmap image diferent on each rating when is unselected.
+Gets or sets a different image for each rating item when it is not selected.
  This is a bindable property.
 
 Property type: [IEnumerable&lt;ImageSource&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1)<br>
 
-Remarks: For more options have a look at ImageButton.
+Default value: null
+
+Remarks: It is used only when UnselectedIconSource is not set.
+ When both SelectedIconsSource and UnselectedIconsSource are set,
+ the number of items is the smaller of their counts and ItemsSize is ignored.
 
 <br>
 
 ### <a id="properties-value"/>**Value**
 
-Defines the value of the Rating.
+Gets or sets the value of the rating: the number of selected items.
  This is a bindable property.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
-Default value: -1
+Default value: 0
+
+Remarks: Tapping an item sets the value to its position (starting at 1). Tapping the first item when the value is 1 resets it to 0.
 
 <br>
 
@@ -273,12 +307,14 @@ Property type: ICommand<br>
 
 Default value: null
 
+Remarks: The command runs whenever Value changes, including when it is set in code, and only when ICommand.CanExecute returns true. The command parameter is the new value.
+
 <br>
 
 ## Events
 
 ### <a id="events-valuechanged"/>**ValueChanged**
 
-Occurs when the value changes.
+Occurs when the value changes, including when it is set in code.
 
 <br>

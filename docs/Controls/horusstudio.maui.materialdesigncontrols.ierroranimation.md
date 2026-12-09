@@ -1,6 +1,6 @@
 # IErrorAnimation
 
-The IErrorAnimation interface serves as a base for error animations.
+The IErrorAnimation interface serves as a base for error animations. Implement it to define a custom error animation.
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 

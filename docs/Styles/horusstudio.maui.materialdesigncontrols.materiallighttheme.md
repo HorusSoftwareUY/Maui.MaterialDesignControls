@@ -1,6 +1,6 @@
 # MaterialLightTheme
 
-Baseline is the default static color scheme. It uses accessible color pairings and includes colors for both light and dark themes [see here](https://m3.material.io/styles/color/system/overview).
+Color palette used by the library in light mode. Its defaults are the Material Design baseline scheme, which uses accessible color pairings. See the [Material Design color system](https://m3.material.io/styles/color/system/overview).
 
 Namespace: HorusStudio.Maui.MaterialDesignControls
 
@@ -16,43 +16,57 @@ Default value: #9791A1 ![](https://placehold.co/15x15/9791A1/9791A1.png)
 
 <br>
 
-#### DisabledBackgroundOnSurface
+### <a id="properties-disabledbackgroundonsurface"/>**DisabledBackgroundOnSurface**
+
+Background color for disabled controls: OnSurface at 12% opacity (read-only).
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
 <br>
 
-#### DisabledBackgroundSurface
+### <a id="properties-disabledbackgroundsurface"/>**DisabledBackgroundSurface**
+
+Background color for disabled controls: Surface at 12% opacity (read-only).
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
 <br>
 
-#### DisabledBackgroundSurfaceContainerHighest
+### <a id="properties-disabledbackgroundsurfacecontainerhighest"/>**DisabledBackgroundSurfaceContainerHighest**
+
+Background color for disabled controls: SurfaceContainerHighest at 90% opacity (read-only).
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
 <br>
 
-#### DisabledForegroundOnSurface
+### <a id="properties-disabledforegroundonsurface"/>**DisabledForegroundOnSurface**
+
+Foreground (content) color for disabled controls: OnSurface at 38% opacity (read-only).
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
 <br>
 
-#### DisabledForegroundSurface
+### <a id="properties-disabledforegroundsurface"/>**DisabledForegroundSurface**
+
+Foreground (content) color for disabled controls: Surface at 38% opacity (read-only).
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
 <br>
 
-#### DisabledForegroundSurfaceContainerHighest
+### <a id="properties-disabledforegroundsurfacecontainerhighest"/>**DisabledForegroundSurfaceContainerHighest**
+
+Foreground (content) color for disabled controls: SurfaceContainerHighest at 12% opacity (read-only).
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 
 <br>
 
-#### DisabledShadow
+### <a id="properties-disabledshadow"/>**DisabledShadow**
+
+Shadow color for disabled controls: Shadow at 38% opacity (read-only).
 
 Property type: [Color](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.graphics.color)<br>
 

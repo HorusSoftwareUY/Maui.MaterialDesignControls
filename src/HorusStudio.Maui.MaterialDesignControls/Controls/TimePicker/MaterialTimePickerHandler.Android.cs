@@ -6,6 +6,9 @@ namespace HorusStudio.Maui.MaterialDesignControls;
 
 public partial class MaterialTimePickerHandler
 {
+    /// <summary>
+    /// Removes the native background, border tint and padding of the platform view.
+    /// </summary>
     public static void MapBorder(ITimePickerHandler handler, ITimePicker timePicker)
     {
         handler.PlatformView.Background = null;
@@ -15,6 +18,9 @@ public partial class MaterialTimePickerHandler
         handler.PlatformView.SetPadding(0, 0, 0, 0);
     }
 
+    /// <summary>
+    /// Applies the horizontal text alignment of the inner control to the platform view.
+    /// </summary>
     public static void MapHorizontalTextAlignment(ITimePickerHandler handler, ITimePicker timePicker)
     {
         if (timePicker is CustomTimePicker customPicker)
@@ -23,6 +29,9 @@ public partial class MaterialTimePickerHandler
         }
     }
 
+    /// <summary>
+    /// Gives or removes focus on the platform view to match <c>IsFocused</c> of the virtual view.
+    /// </summary>
     public static void MapIsFocused(ITimePickerHandler handler, ITimePicker timePicker)
     {
         if (handler.PlatformView.IsFocused == timePicker.IsFocused) return;
@@ -60,12 +69,12 @@ public partial class MaterialTimePickerHandler
         _dialog = null;
     }
 
-    private void OnDialogShown(object sender, EventArgs e)
+    private void OnDialogShown(object? sender, EventArgs e)
     {
         this.VirtualView.IsFocused = true;
     }
 
-    private void OnDialogDismissed(object sender, EventArgs e)
+    private void OnDialogDismissed(object? sender, EventArgs e)
     {
         this.VirtualView.IsFocused = false;
     }

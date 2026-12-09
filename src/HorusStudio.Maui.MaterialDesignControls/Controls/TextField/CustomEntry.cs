@@ -17,7 +17,7 @@ internal class CustomEntry : Entry
     #region Properties
 
     /// <summary>
-    /// Gets or sets <see cref="Color">color</see> for the caret.
+    /// Gets or sets the <see cref="Color">color</see> of the caret.
     /// This is a bindable property.
     /// </summary>
     public Color CursorColor

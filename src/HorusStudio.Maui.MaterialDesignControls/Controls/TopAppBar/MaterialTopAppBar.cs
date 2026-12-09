@@ -6,20 +6,23 @@ using HorusStudio.Maui.MaterialDesignControls.Utils;
 
 namespace HorusStudio.Maui.MaterialDesignControls
 {
+    /// <summary>
+    /// Defines <see cref="MaterialTopAppBar">MaterialTopAppBar</see> types.
+    /// </summary>
     public enum MaterialTopAppBarType
     {
-        /// <summary>Center and aligned headline</summary>
+        /// <summary>Center-aligned headline.</summary>
         CenterAligned,
-        /// <summary>Small headline below the leading icon</summary>
+        /// <summary>Small, start-aligned headline next to the leading icon.</summary>
         Small,
-        /// <summary>Medium headline below the leading icon</summary>
+        /// <summary>Medium headline below the leading icon.</summary>
         Medium,
-        /// <summary>Large headline below the leading icon</summary>
+        /// <summary>Large headline below the leading icon.</summary>
         Large
     }
 
     /// <summary>
-    /// Top App bars display navigation, actions, and text at the top of a screen, and follow Material Design Guidelines. <see href="https://m3.material.io/components/top-app-bar/overview" >See more</see>.
+    /// Top app bars display navigation, actions, and text at the top of a screen, and follow Material Design Guidelines. <see href="https://m3.material.io/components/top-app-bar/overview">See more</see>.
     /// </summary>
     /// <example>
     ///
@@ -30,13 +33,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
     /// <xaml>
     /// xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
     /// 
-    /// &lt; material:MaterialTopAppBar
-    ///         Headline="Large type"
-    ///         Description="Description text"
-    ///         LeadingIconCommand="{Binding LeadingIconTapCommand}"
-    ///         LeadingIcon="ic_back_b.png"
-    ///         ScrollViewName="scrollView"
-    ///         Type="Large" /&gt;
+    /// &lt;material:MaterialTopAppBar
+    ///     Headline="Large type"
+    ///     Description="Description text"
+    ///     LeadingIconCommand="{Binding LeadingIconTapCommand}"
+    ///     LeadingIcon="ic_back_b.png"
+    ///     ScrollViewName="scrollView"
+    ///     Type="Large" /&gt;
     /// </xaml>
     /// </code>
     /// 
@@ -46,10 +49,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
     /// {
     ///     Headline = "Large type",
     ///     Description = "Description text",
-    ///     LeadingIconCommand = LeadingIconTap,
+    ///     LeadingIconCommand = LeadingIconTapCommand,
     ///     LeadingIcon = "ic_back_b.png",
     ///     ScrollViewName = "scrollView",
-    ///     Type = MaterialTopAppBarType.Large,
+    ///     Type = MaterialTopAppBarType.Large
     /// };
     ///</code>
     ///
@@ -57,8 +60,8 @@ namespace HorusStudio.Maui.MaterialDesignControls
     /// 
     /// </example>
     /// <todoList>
-    /// * [iOS] The scroll animation has lag by the headline size change
-    /// * [iOS] When using <c>ScrollViewName</c> for collapse/expand animation and setting a <c>Description</c> that wraps to more than one line, layout issues may occur. It is recommended to set <see cref="DescriptionLineBreakMode">DescriptionLineBreakMode</see> to <see cref="LineBreakMode.TailTruncation">LineBreakMode.TailTruncation</see> in this scenario.
+    /// * [iOS] The scroll animation lags because of the headline size change.
+    /// * [iOS] When using <c>ScrollViewName</c> for the collapse/expand animation and setting a <c>Description</c> that wraps to more than one line, layout issues may occur. In this scenario, it's recommended to set <see cref="DescriptionLineBreakMode">DescriptionLineBreakMode</see> to <see cref="LineBreakMode.TailTruncation">LineBreakMode.TailTruncation</see>.
     /// </todoList>
     public class MaterialTopAppBar : Grid
     {
@@ -123,12 +126,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// <summary>
         /// The backing store for the <see cref="Headline">Headline</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty HeadlineProperty = BindableProperty.Create(nameof(Headline), typeof(string), typeof(MaterialTopAppBar), defaultValue: DefaultHeadline, BindingMode.OneTime);
+        public static readonly BindableProperty HeadlineProperty = BindableProperty.Create(nameof(Headline), typeof(string), typeof(MaterialTopAppBar), defaultValue: DefaultHeadline, BindingMode.OneWay);
 
         /// <summary>
         /// The backing store for the <see cref="HeadlineColor">HeadlineColor</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty HeadlineColorProperty = BindableProperty.Create(nameof(HeadlineColor), typeof(Color), typeof(MaterialTopAppBar), defaultValueCreator: DefaultHeadlineColor, defaultBindingMode: BindingMode.OneTime);
+        public static readonly BindableProperty HeadlineColorProperty = BindableProperty.Create(nameof(HeadlineColor), typeof(Color), typeof(MaterialTopAppBar), defaultValueCreator: DefaultHeadlineColor, defaultBindingMode: BindingMode.OneWay);
 
         /// <summary>
         /// The backing store for the <see cref="HeadlineFontSize">HeadlineFontSize</see> bindable property.
@@ -143,17 +146,17 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// <summary>
         /// The backing store for the <see cref="HeadlineFontAttributes">HeadlineFontAttributes</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty HeadlineFontAttributesProperty = BindableProperty.Create(nameof(HeadlineFontAttributes), typeof(FontAttributes), typeof(MaterialButton), defaultValue: DefaultHeadlineFontAttributes);
+        public static readonly BindableProperty HeadlineFontAttributesProperty = BindableProperty.Create(nameof(HeadlineFontAttributes), typeof(FontAttributes), typeof(MaterialTopAppBar), defaultValue: DefaultHeadlineFontAttributes);
 
         /// <summary>
         /// The backing store for the <see cref="HeadlineMarginAdjustment">HeadlineMarginAdjustment</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty HeadlineMarginAdjustmentProperty = BindableProperty.Create(nameof(HeadlineMarginAdjustment), typeof(Thickness), typeof(MaterialTopAppBar), defaultValue: DefaultHeadlineMarginAdjustment, BindingMode.OneTime);
+        public static readonly BindableProperty HeadlineMarginAdjustmentProperty = BindableProperty.Create(nameof(HeadlineMarginAdjustment), typeof(Thickness), typeof(MaterialTopAppBar), defaultValue: DefaultHeadlineMarginAdjustment, BindingMode.OneWay);
 
         /// <summary>
         /// The backing store for the <see cref="Description">Description</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty DescriptionProperty = BindableProperty.Create(nameof(Description), typeof(string), typeof(MaterialTopAppBar), defaultValue: DefaultDescription, BindingMode.OneTime, propertyChanged: (bindable, _, _) =>
+        public static readonly BindableProperty DescriptionProperty = BindableProperty.Create(nameof(Description), typeof(string), typeof(MaterialTopAppBar), defaultValue: DefaultDescription, BindingMode.OneWay, propertyChanged: (bindable, _, _) =>
         {
             if (bindable is MaterialTopAppBar self)
             {
@@ -164,7 +167,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// <summary>
         /// The backing store for the <see cref="DescriptionColor">DescriptionColor</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty DescriptionColorProperty = BindableProperty.Create(nameof(DescriptionColor), typeof(Color), typeof(MaterialTopAppBar), defaultValueCreator: DefaultDescriptionColor, defaultBindingMode: BindingMode.OneTime);
+        public static readonly BindableProperty DescriptionColorProperty = BindableProperty.Create(nameof(DescriptionColor), typeof(Color), typeof(MaterialTopAppBar), defaultValueCreator: DefaultDescriptionColor, defaultBindingMode: BindingMode.OneWay);
 
         /// <summary>
         /// The backing store for the <see cref="DescriptionFontSize">DescriptionFontSize</see> bindable property.
@@ -179,17 +182,17 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// <summary>
         /// The backing store for the <see cref="DescriptionFontAttributes">DescriptionFontAttributes</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty DescriptionFontAttributesProperty = BindableProperty.Create(nameof(DescriptionFontAttributes), typeof(FontAttributes), typeof(MaterialButton), defaultValue: DefaultDescriptionFontAttributes);
+        public static readonly BindableProperty DescriptionFontAttributesProperty = BindableProperty.Create(nameof(DescriptionFontAttributes), typeof(FontAttributes), typeof(MaterialTopAppBar), defaultValue: DefaultDescriptionFontAttributes);
 
         /// <summary>
         /// The backing store for the <see cref="DescriptionMarginAdjustment">DescriptionMarginAdjustment</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty DescriptionMarginAdjustmentProperty = BindableProperty.Create(nameof(DescriptionMarginAdjustment), typeof(Thickness), typeof(MaterialTopAppBar), defaultValue: DefaultDescriptionMarginAdjustment, BindingMode.OneTime);
+        public static readonly BindableProperty DescriptionMarginAdjustmentProperty = BindableProperty.Create(nameof(DescriptionMarginAdjustment), typeof(Thickness), typeof(MaterialTopAppBar), defaultValue: DefaultDescriptionMarginAdjustment, BindingMode.OneWay);
         
         /// <summary>
         /// The backing store for the <see cref="DescriptionLineBreakMode">DescriptionLineBreakMode</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty DescriptionLineBreakModeProperty = BindableProperty.Create(nameof(DescriptionLineBreakMode), typeof(LineBreakMode), typeof(MaterialTopAppBar), defaultValue: DefaultDescriptionLineBreakMode, defaultBindingMode: BindingMode.OneTime);
+        public static readonly BindableProperty DescriptionLineBreakModeProperty = BindableProperty.Create(nameof(DescriptionLineBreakMode), typeof(LineBreakMode), typeof(MaterialTopAppBar), defaultValue: DefaultDescriptionLineBreakMode, defaultBindingMode: BindingMode.OneWay);
 
         /// <summary>
         /// The backing store for the <see cref="LeadingIcon">LeadingIcon</see> bindable property.
@@ -205,7 +208,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// <summary>
         /// The backing store for the <see cref="LeadingIconCommand">LeadingIconCommand</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty LeadingIconCommandProperty = BindableProperty.Create(nameof(LeadingIconCommand), typeof(ICommand), typeof(MaterialTopAppBar), defaultValue: DefaultLeadingIconCommand, BindingMode.OneTime, propertyChanged: (bindable, _, _) =>
+        public static readonly BindableProperty LeadingIconCommandProperty = BindableProperty.Create(nameof(LeadingIconCommand), typeof(ICommand), typeof(MaterialTopAppBar), defaultValue: DefaultLeadingIconCommand, BindingMode.OneWay, propertyChanged: (bindable, _, _) =>
         {
             if (bindable is MaterialTopAppBar self)
             {
@@ -227,7 +230,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// <summary>
         /// The backing store for the <see cref="IconTintColor">IconTintColor</see> bindable property.
         /// </summary>
-        public static readonly BindableProperty IconTintColorProperty = BindableProperty.Create(nameof(IconTintColor), typeof(Color), typeof(MaterialTopAppBar), defaultValueCreator: DefaultIconTintColorColor, defaultBindingMode: BindingMode.OneTime);
+        public static readonly BindableProperty IconTintColorProperty = BindableProperty.Create(nameof(IconTintColor), typeof(Color), typeof(MaterialTopAppBar), defaultValueCreator: DefaultIconTintColorColor, defaultBindingMode: BindingMode.OneWay);
 
         /// <summary>
         /// The backing store for the <see cref="TrailingIcons">TrailingIcons</see> bindable property.
@@ -308,10 +311,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// <see cref="MaterialTopAppBarType.CenterAligned">MaterialTopAppBarType.CenterAligned</see>
         /// </default>
         /// <remarks>
-        /// <para>CenterAligned: Center and aligned headline.</para>
-        /// <para>Small: Small headline below the leading icon.</para>
-        /// <para>Medium: Medium headline below the leading icon.</para>
-        /// <para>Large: Large headline below the leading icon.</para>
+        /// <para>CenterAligned: center-aligned headline.</para>
+        /// <para>Small: small, start-aligned headline next to the leading icon.</para>
+        /// <para>Medium: medium headline below the leading icon.</para>
+        /// <para>Large: large headline below the leading icon.</para>
         /// </remarks>
         public MaterialTopAppBarType Type
         {
@@ -324,7 +327,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public string Headline
         {
@@ -333,11 +336,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="Color">color</see> for the headline text of the top app bar. 
+        /// Gets or sets the <see cref="Color">color</see> for the headline text of the top app bar.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// Theme: Light = <see cref="MaterialLightTheme.Text">MaterialLightTheme.Text</see> - Dark = <see cref="MaterialDarkTheme.Text">MaterialDarkTheme.Text</see>
+        /// Light: <see cref="MaterialLightTheme.Text">MaterialLightTheme.Text</see> - Dark: <see cref="MaterialDarkTheme.Text">MaterialDarkTheme.Text</see>
         /// </default>
         public Color HeadlineColor
         {
@@ -346,12 +349,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the size of the font for the headline text of this top app bar. 
+        /// Gets or sets the size of the font for the headline text of this top app bar.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see cref="MaterialFontSize.LabelLarge">MaterialFontSize.LabelLarge</see> / Tablet: 14 - Phone: 11
+        /// <see cref="MaterialFontSize.HeadlineLarge">MaterialFontSize.HeadlineLarge</see> / Tablet: 44 - Phone: 32
         /// </default>
+        /// <remarks>The <see cref="MaterialTopAppBarType.Medium">Medium</see> and <see cref="MaterialTopAppBarType.Large">Large</see> types set the headline size to <see cref="MaterialFontSize.HeadlineSmall">MaterialFontSize.HeadlineSmall</see> and <see cref="MaterialFontSize.HeadlineMedium">MaterialFontSize.HeadlineMedium</see>, respectively.</remarks>
         [System.ComponentModel.TypeConverter(typeof(FontSizeConverter))]
         public double HeadlineFontSize
         {
@@ -360,7 +364,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the font family for the headline text of this top app bar. 
+        /// Gets or sets the font family for the headline text of this top app bar.
         /// This is a bindable property.
         /// </summary>
         /// <default>
@@ -386,10 +390,10 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Allows you to adjust the margins of the headline text. 
+        /// Gets or sets an adjustment for the margins of the headline text.
         /// This is a bindable property.
         /// </summary>
-        /// <remarks>This property does not take into account the Left and Right of the set <see cref="Thickness">Thickness</see>, it only applies the Top and Bottom values.</remarks>
+        /// <remarks>Only the Top and Bottom values are applied; the Left and Right values of the <see cref="Thickness">Thickness</see> are ignored.</remarks>
         /// <default>
         /// <see cref="Thickness">default(Thickness)</see>
         /// </default>
@@ -400,11 +404,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the description text displayed on the top app bar.   
+        /// Gets or sets the description text displayed on the top app bar.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public string Description
         {
@@ -413,11 +417,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="Color">color</see> for the description text of the top app bar. 
+        /// Gets or sets the <see cref="Color">color</see> for the description text of the top app bar.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// Theme: Light = <see cref="MaterialLightTheme.Text">MaterialLightTheme.Text</see> - Dark = <see cref="MaterialDarkTheme.Text">MaterialDarkTheme.Text</see>
+        /// Light: <see cref="MaterialLightTheme.Text">MaterialLightTheme.Text</see> - Dark: <see cref="MaterialDarkTheme.Text">MaterialDarkTheme.Text</see>
         /// </default>
         public Color DescriptionColor
         {
@@ -426,11 +430,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the size of the font for the description text of this top app bar. 
+        /// Gets or sets the size of the font for the description text of this top app bar.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see cref="MaterialFontSize.BodyMedium">MaterialFontSize.BodyMedium</see> / Tablet = 17 / Phone = 14
+        /// <see cref="MaterialFontSize.BodyMedium">MaterialFontSize.BodyMedium</see> / Tablet: 17 - Phone: 14
         /// </default>
         [System.ComponentModel.TypeConverter(typeof(FontSizeConverter))]
         public double DescriptionFontSize
@@ -440,7 +444,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the font family for the description text of this top app bar. 
+        /// Gets or sets the font family for the description text of this top app bar.
         /// This is a bindable property.
         /// </summary>
         /// <default>
@@ -466,12 +470,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Allows you to adjust the margins of the description text. 
+        /// Gets or sets an adjustment for the margins of the description text.
         /// This is a bindable property.
         /// </summary>
-        /// <remarks>This property does not take into account Left and Right values of <see cref="Thickness">Thickness</see>, it only applies the Top and Bottom values.</remarks>
+        /// <remarks>Only the Top and Bottom values are applied; the Left and Right values of the <see cref="Thickness">Thickness</see> are ignored.</remarks>
         /// <default>
-        /// new Thickness(10, 8, 10, 16)
+        /// <see cref="Thickness">Thickness(10, 8, 10, 16)</see>
         /// </default>
         public Thickness DescriptionMarginAdjustment
         {
@@ -493,11 +497,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Allows you to display an icon button on the left side of the top app bar. 
+        /// Gets or sets the icon of the button displayed on the left side of the top app bar.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public ImageSource LeadingIcon
         {
@@ -506,12 +510,13 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the command to invoke when the leading icon button is clicked. 
+        /// Gets or sets the command to invoke when the leading icon button is tapped.
+        /// The command runs only when <see cref="ICommand.CanExecute(object)">ICommand.CanExecute</see> returns <see langword="true"/>.
         /// This is a bindable property.
         /// </summary>
-        /// <remarks>This property is used to associate a command with an instance of a top app bar. This property is most often set in the MVVM pattern to bind callbacks back into the ViewModel.</remarks>
+        /// <remarks>This property is used to associate a command with the leading icon button. It's most often set in the MVVM pattern to bind callbacks back into the ViewModel.</remarks>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public ICommand LeadingIconCommand
         {
@@ -520,11 +525,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets if the leading icon button is on busy state (executing Command).        
+        /// Gets or sets whether the leading icon button is in a busy state (for example, while <see cref="LeadingIconCommand">LeadingIconCommand</see> is running).
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="false">False</see>
+        /// <see langword="false"/>
         /// </default>
         public bool LeadingIconIsBusy
         {
@@ -533,12 +538,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Allows you to display a list of icon buttons on the right side of the top app bar. 
+        /// Gets or sets the list of <see cref="TrailingIcon">TrailingIcon</see> items displayed as icon buttons on the right side of the top app bar.
         /// This is a bindable property.
         /// </summary>
-        /// <remarks>This property supports a maximum of 3 icon buttons.</remarks>
+        /// <remarks>This property supports a maximum of 3 icon buttons; only the first 3 are displayed.</remarks>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public IList TrailingIcons
         {
@@ -564,7 +569,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// 12
+        /// <see cref="Thickness">Thickness(12)</see>
         /// </default>
         public Thickness IconPadding
         {
@@ -573,11 +578,11 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the tint color of <see cref="MaterialTopAppBar.IconTintColor">leading</see> and <see cref="MaterialTopAppBar.IconTintColor">trailing</see> icons for the top app bar.
+        /// Gets or sets the tint color of <see cref="MaterialTopAppBar.LeadingIcon">leading</see> and <see cref="MaterialTopAppBar.TrailingIcons">trailing</see> icons for the top app bar.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// Theme: Light = <see cref="MaterialLightTheme.OnSurfaceVariant">MaterialLightTheme.OnSurfaceVariant</see> - Dark = <see cref="MaterialDarkTheme.OnSurfaceVariant">MaterialDarkTheme.OnSurfaceVariant</see>
+        /// Light: <see cref="MaterialLightTheme.OnSurfaceVariant">MaterialLightTheme.OnSurfaceVariant</see> - Dark: <see cref="MaterialDarkTheme.OnSurfaceVariant">MaterialDarkTheme.OnSurfaceVariant</see>
         /// </default>
         public Color IconTintColor
         {
@@ -586,11 +591,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets an animation to be executed when leading and trailing icon button are clicked.
+        /// Gets or sets the animation to be executed when the leading or a trailing icon button is touched.
+        /// The animation runs when the icon button is pressed and reverts when it's released.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see>
+        /// <see cref="MaterialAnimation.TouchAnimationType">MaterialAnimation.TouchAnimationType</see> (<see cref="TouchAnimationTypes.Fade">TouchAnimationTypes.Fade</see> unless configured)
         /// </default>
         public TouchAnimationTypes IconButtonTouchAnimationType
         {
@@ -599,11 +605,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets a custom animation to be executed when leading and trailing icon button are clicked.        
+        /// Gets or sets a custom animation to be executed when the leading or a trailing icon button is touched.
+        /// When set, it overrides <see cref="IconButtonTouchAnimationType">IconButtonTouchAnimationType</see>.
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public ITouchAnimation IconButtonTouchAnimation
         {
@@ -616,7 +623,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// Theme: Light = <see cref="MaterialLightTheme.Primary">MaterialLightTheme.Primary</see> - Dark = <see cref="MaterialDarkTheme.Primary">MaterialDarkTheme.Primary</see>
+        /// Light: <see cref="MaterialLightTheme.Primary">MaterialLightTheme.Primary</see> - Dark: <see cref="MaterialDarkTheme.Primary">MaterialDarkTheme.Primary</see>
         /// </default>
         public Color BusyIndicatorColor
         {
@@ -642,7 +649,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// This is a bindable property.
         /// </summary>
         /// <default>
-        /// <see langword="null">Null</see>
+        /// <see langword="null"/>
         /// </default>
         public string ScrollViewName
         {
@@ -651,7 +658,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
 
         /// <summary>
-        /// Gets or sets the duration of the collapse or expand animation bound to the <see cref="ScrollView">ScrollView</see> element. 
+        /// Gets or sets the duration, in milliseconds, of the collapse or expand animation bound to the <see cref="ScrollView">ScrollView</see> element.
         /// This is a bindable property.
         /// </summary>
         /// <default>
@@ -664,9 +671,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
         }
         
         /// <summary>
-        /// Indicates if app bar is collapsed or not. 
-        /// This is a bindable property.
+        /// Gets whether the top app bar is collapsed by the scroll of the <see cref="ScrollViewName">linked ScrollView</see>.
+        /// This is a bindable property; its default binding mode is <see cref="BindingMode.OneWayToSource">OneWayToSource</see>.
         /// </summary>
+        /// <default>
+        /// <see langword="false"/>
+        /// </default>
         public bool IsCollapsed
         {
             get => (bool)GetValue(IsCollapsedProperty);
@@ -675,6 +685,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         
         /// <summary>
         /// Gets or sets a value that allows the automation framework to find and interact with this element.
+        /// This is a bindable property.
         /// </summary>
         /// <remarks>
         /// This value may only be set once on an element.
@@ -685,7 +696,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
         /// - The leading icon button uses the identifier "{AutomationId}_LeadingIcon".
         /// - The leading icon button's busy indicator uses the identifier "{AutomationId}_LeadingIconBusyIndicator".
         /// - Trailing icon buttons use the identifier "{AutomationId}_TrailingIcon_{index}".
-        /// - Trailing icon buttons' busy indicators uses the identifier "{AutomationId}_TrailingIconBusyIndicator_{index}".
+        /// - Trailing icon buttons' busy indicators use the identifier "{AutomationId}_TrailingIconBusyIndicator_{index}".
         /// 
         /// This convention allows automated tests and accessibility tools to consistently locate all subelements of the control.
         /// </remarks>
@@ -705,13 +716,16 @@ namespace HorusStudio.Maui.MaterialDesignControls
         private MaterialProgressIndicator _leadingActivityIndicator = null!;
         private List<MaterialIconButton>? _trailingIconButtons = null!;
         private List<MaterialProgressIndicator>? _trailingActivityIndicators = null!;
-        private ColumnDefinition _secondTrailingColumnDefinition = null!;
-        private ColumnDefinition _thirdTrailingColumnDefinition = null!;
+        private ColumnDefinition? _secondTrailingColumnDefinition;
+        private ColumnDefinition? _thirdTrailingColumnDefinition;
 
         #endregion Layout
 
         #region Constructors
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaterialTopAppBar">MaterialTopAppBar</see> class.
+        /// </summary>
         public MaterialTopAppBar()
         {
             this.SetAppTheme(HeadlineColorProperty, ((AppThemeBindingExtension)DefaultHeadlineColor.Invoke(this)).Light, ((AppThemeBindingExtension)DefaultHeadlineColor.Invoke(this)).Dark);
@@ -812,6 +826,12 @@ namespace HorusStudio.Maui.MaterialDesignControls
 
         private void UpdateLayoutAfterTypeChanged(MaterialTopAppBarType type)
         {
+            if (_headlineLabel is null)
+            {
+                // Layout not created yet
+                return;
+            }
+
             switch (type)
             {
                 case MaterialTopAppBarType.Small:
@@ -955,6 +975,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
                 new Thickness(0);
         }
         
+        /// <inheritdoc />
         protected override void OnBindingContextChanged()
         {
             base.OnBindingContextChanged();
@@ -1188,7 +1209,8 @@ namespace HorusStudio.Maui.MaterialDesignControls
             }
         }
 
-        protected override void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        /// <inheritdoc />
+        protected override void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             if (propertyName == nameof(Window)
                 && Window != null)
@@ -1270,7 +1292,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
             }
 
             var animationManager = Application.Current?.Handler?.MauiContext?.Services.GetService<Microsoft.Maui.Animations.IAnimationManager>();
-            if (animationManager is null) return;
+            if (animationManager is null || _headlineLabel is null) return;
             
             var mainAnimation = new Animation();
             mainAnimation.Add(0, 1, new Animation(v => RowDefinitions[0].Height = new GridLength(v), minHeight, maxHeight, Easing.Linear));
@@ -1289,7 +1311,7 @@ namespace HorusStudio.Maui.MaterialDesignControls
             }
 
             var animationManager = Application.Current?.Handler?.MauiContext?.Services.GetService<Microsoft.Maui.Animations.IAnimationManager>();
-            if (animationManager is null) return;
+            if (animationManager is null || _headlineLabel is null) return;
             
             var mainAnimation = new Animation();
             mainAnimation.Add(0, 1, new Animation(v => RowDefinitions[0].Height = new GridLength(v), maxHeight, minHeight, Easing.Linear));

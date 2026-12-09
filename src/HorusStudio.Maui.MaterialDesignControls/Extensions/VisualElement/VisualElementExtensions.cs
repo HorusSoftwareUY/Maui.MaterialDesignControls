@@ -6,7 +6,7 @@ namespace Microsoft.Maui.Controls;
 
 static class VisualElementExtensions
 {
-	public static void PrintVisualStates(this VisualElement visualElement, [CallerFilePath] string callerFilePath = null, [CallerMemberName] string callerName = null)
+	public static void PrintVisualStates(this VisualElement visualElement, [CallerFilePath] string? callerFilePath = null, [CallerMemberName] string? callerName = null)
 	{
         var builder = new StringBuilder();
         builder.AppendLine();
@@ -37,7 +37,7 @@ static class VisualElementExtensions
         Logger.Debug(builder.ToString(), callerFilePath, callerName);
     }
     
-    public static void DebugTreeView(this IElement element, [CallerFilePath] string callerFilePath = null, [CallerMemberName] string callerName = null)
+    public static void DebugTreeView(this IElement element, [CallerFilePath] string? callerFilePath = null, [CallerMemberName] string? callerName = null)
     {
         var parentElements = element.GetParentElements();
         var tree = parentElements.Select(e => e.GetType().Name).Reverse();

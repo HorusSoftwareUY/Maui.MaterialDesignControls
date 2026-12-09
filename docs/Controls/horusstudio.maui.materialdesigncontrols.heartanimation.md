@@ -12,7 +12,7 @@ Inherits from: HeartAnimation → [Object](https://learn.microsoft.com/en-us/dot
 
 ### <a id="properties-duration"/>**Duration**
 
-Gets or sets the duration of the animation in milliseconds.
+Gets or sets the duration of the animation in milliseconds. ErrorAnimationTypes.Heart uses 1200 ms.
 
 Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32)<br>
 
@@ -20,7 +20,7 @@ Property type: [Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32
 
 ### <a id="properties-scale"/>**Scale**
 
-Gets or sets the scale of the animation.
+Gets or sets the peak scale factor of each beat, relative to the scale of the view when the animation starts.
 
 Property type: [Double](https://learn.microsoft.com/en-us/dotnet/api/system.double)<br>
 
